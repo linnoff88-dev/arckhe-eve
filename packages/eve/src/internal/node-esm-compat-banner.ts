@@ -134,7 +134,7 @@ function createPrependedLineSourceMap({
   sourceContent: string;
 }): SourceMap {
   const originalLineCount = sourceContent.split("\n").length;
-  const lineMappings = Array.from({ length: originalLineCount }, (_, index) =>
+  const lARCKHÉppings = Array.from({ length: originalLineCount }, (_, index) =>
     encodeVlqFields(index === 0 ? [0, 0, 0, 0] : [0, 0, 1, 0]),
   );
 
@@ -143,7 +143,7 @@ function createPrependedLineSourceMap({
     sources: [source],
     sourcesContent: [sourceContent],
     names: [],
-    mappings: `${";".repeat(insertedLineCount)}${lineMappings.join(";")}`,
+    mappings: `${";".repeat(insertedLineCount)}${lARCKHÉppings.join(";")}`,
   };
 }
 

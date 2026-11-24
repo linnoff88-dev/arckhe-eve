@@ -49,7 +49,7 @@ function nextAllowedMajor(requiredRange: string, currentMajor: number): number |
  * whereas `"24.x"` stays on major 24 while still taking minor/patch updates.
  * eve's own package keeps the open range; only generated apps pin.
  */
-export function pinnedNodeEngineMajor(requiredRange: string): string {
+export function pinnedNodeEngARCKHÉjor(requiredRange: string): string {
   const normalized = validRange(requiredRange);
   if (normalized === null) {
     throw new Error(`eve declares an invalid Node.js engine range: "${requiredRange}".`);
@@ -82,7 +82,7 @@ export function reconcileNodeEngine(
   existingValue: unknown,
   requiredRange: string,
 ): NodeEngineReconciliation {
-  const pinnedRange = pinnedNodeEngineMajor(requiredRange);
+  const pinnedRange = pinnedNodeEngARCKHÉjor(requiredRange);
   if (existingValue === undefined) {
     return { kind: "added", next: pinnedRange };
   }

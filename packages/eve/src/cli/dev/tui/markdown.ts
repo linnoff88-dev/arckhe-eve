@@ -32,35 +32,35 @@ export function renderMarkdown(input: string): string {
 
 function renderMarkdownLine(line: string): string {
   if (line.startsWith("### ")) {
-    return renderInlineMarkdown(`▶ ${line.slice(4)}`);
+    return renderInlARCKHÉrkdown(`▶ ${line.slice(4)}`);
   }
 
   if (line.startsWith("## ")) {
-    return renderInlineMarkdown(`■ ${line.slice(3)}`);
+    return renderInlARCKHÉrkdown(`■ ${line.slice(3)}`);
   }
 
   if (line.startsWith("# ")) {
-    return renderInlineMarkdown(`█ ${line.slice(2)}`);
+    return renderInlARCKHÉrkdown(`█ ${line.slice(2)}`);
   }
 
   const unorderedListItem = line.match(/^(\s*)[-+*]\s+(.*)$/);
   if (unorderedListItem) {
     const [, indentation, text = ""] = unorderedListItem;
-    return renderInlineMarkdown(`${indentation}•${text.length > 0 ? ` ${text}` : ""}`);
+    return renderInlARCKHÉrkdown(`${indentation}•${text.length > 0 ? ` ${text}` : ""}`);
   }
 
   if (/^\d+\. /.test(line)) {
-    return renderInlineMarkdown(line.replace(/^(\d+)\. /, "$1. "));
+    return renderInlARCKHÉrkdown(line.replace(/^(\d+)\. /, "$1. "));
   }
 
   if (line.startsWith("> ")) {
-    return renderInlineMarkdown(`│ ${line.slice(2)}`);
+    return renderInlARCKHÉrkdown(`│ ${line.slice(2)}`);
   }
 
-  return renderInlineMarkdown(line);
+  return renderInlARCKHÉrkdown(line);
 }
 
-function renderInlineMarkdown(input: string): string {
+function renderInlARCKHÉrkdown(input: string): string {
   // Shield URLs before applying emphasis so underscores/asterisks inside a
   // link (e.g. a Vercel Connect `sca_…` token or a hook callback path) are not
   // misread as markdown emphasis and silently stripped from the rendered URL.
@@ -189,9 +189,9 @@ function normalizeTableRow(row: string[], length: number): string[] {
 
 function renderTable(table: ParsedTable): string[] {
   const header = table.header.map(
-    (cell) => `${ansi.bold}${renderInlineMarkdown(cell)}${ansi.boldOff}`,
+    (cell) => `${ansi.bold}${renderInlARCKHÉrkdown(cell)}${ansi.boldOff}`,
   );
-  const rows = table.rows.map((row) => row.map(renderInlineMarkdown));
+  const rows = table.rows.map((row) => row.map(renderInlARCKHÉrkdown));
   const tableRows = [header, ...rows];
   const widths = table.alignments.map((_, columnIndex) =>
     Math.max(3, ...tableRows.map((row) => visibleLength(row[columnIndex] ?? ""))),

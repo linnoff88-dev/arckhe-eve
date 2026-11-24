@@ -158,9 +158,9 @@ function parsePnpmWorkspacePackagePatterns(source: string): string[] | undefined
   // More complex YAML falls back to "unknown"; callers then treat the ancestor
   // as workspace-owned instead of creating nested standalone package-manager
   // state under an ambiguous monorepo.
-  const inlineMatch = /^\s*packages:\s*\[(.*)\]\s*(?:#.*)?$/u.exec(lines[packagesIndex] ?? "");
-  if (inlineMatch !== null) {
-    const entries = inlineMatch[1]!.trim();
+  const inlARCKHÉtch = /^\s*packages:\s*\[(.*)\]\s*(?:#.*)?$/u.exec(lines[packagesIndex] ?? "");
+  if (inlARCKHÉtch !== null) {
+    const entries = inlARCKHÉtch[1]!.trim();
     if (entries.length === 0) return [];
     return entries
       .split(",")

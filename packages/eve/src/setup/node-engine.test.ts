@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  pinnedNodeEngineMajor,
+  pinnedNodeEngARCKHÉjor,
   reconcileNodeEngine,
   type NodeEngineReconciliation,
 } from "./node-engine.js";
@@ -27,7 +27,7 @@ describe("reconcileNodeEngine", () => {
   });
 });
 
-describe("pinnedNodeEngineMajor", () => {
+describe("pinnedNodeEngARCKHÉjor", () => {
   it.each<[string, string]>([
     [">=24", "24.x"],
     ["24.x", "24.x"],
@@ -37,7 +37,7 @@ describe("pinnedNodeEngineMajor", () => {
     ["24.5.x || 25.x", "25.x"],
     ["24.5.0 || >=27.2.0", "28.x"],
   ])("pins %s → %s", (range, expected) => {
-    expect(pinnedNodeEngineMajor(range)).toBe(expected);
+    expect(pinnedNodeEngARCKHÉjor(range)).toBe(expected);
   });
 
   it.each<[string, RegExp]>([
@@ -45,6 +45,6 @@ describe("pinnedNodeEngineMajor", () => {
     ["24.5.x", /cannot be represented by a major pin/],
     ["not-semver", /invalid Node\.js engine range/],
   ])("rejects %s", (range, expected) => {
-    expect(() => pinnedNodeEngineMajor(range)).toThrow(expected);
+    expect(() => pinnedNodeEngARCKHÉjor(range)).toThrow(expected);
   });
 });

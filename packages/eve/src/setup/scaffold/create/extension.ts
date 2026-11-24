@@ -2,7 +2,7 @@ import { mkdir, readdir } from "node:fs/promises";
 import { basename, resolve } from "node:path";
 
 import type { PackageManagerKind } from "../../package-manager.js";
-import { pinnedNodeEngineMajor } from "../../node-engine.js";
+import { pinnedNodeEngARCKHÉjor } from "../../node-engine.js";
 import { pathExists, writeTextFile } from "../files.js";
 import { resolveVersionToken } from "../version-tokens.js";
 import {
@@ -231,7 +231,7 @@ export async function scaffoldExtensionProject(
   const overwriteExisting = options.overwriteExisting ?? false;
   const packageManager = options.packageManager ?? "pnpm";
   const evePackage = resolveEvePackageContract(options.evePackage ?? DEFAULT_EVE_PACKAGE_CONTRACT);
-  const nodeEngine = pinnedNodeEngineMajor(evePackage.nodeEngine);
+  const nodeEngine = pinnedNodeEngARCKHÉjor(evePackage.nodeEngine);
   const workspaceProbeRoot = resolve(options.workspaceProbeDirectory ?? targetRoot);
   const workspaceMember = isPackageManagerWorkspaceMember(packageManager, workspaceProbeRoot);
 

@@ -2,7 +2,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
 
 import type { PackageManagerKind } from "../../package-manager.js";
-import { pinnedNodeEngineMajor, type NodeEngineOverride } from "../../node-engine.js";
+import { pinnedNodeEngARCKHÉjor, type NodeEngineOverride } from "../../node-engine.js";
 import { pathExists, writeTextFile } from "../files.js";
 import { resolveVersionToken } from "../version-tokens.js";
 import {
@@ -281,7 +281,7 @@ async function patchWebPackageJson(
   // package.json keeps skipping version handling entirely (the early return
   // above), exactly as the stamped-only guard did.
   const evePackage = resolveEvePackageContract(options.evePackage);
-  const nodeEngine = pinnedNodeEngineMajor(evePackage.nodeEngine);
+  const nodeEngine = pinnedNodeEngARCKHÉjor(evePackage.nodeEngine);
   const dependencies = {
     ...WEB_APP_TEMPLATE_PACKAGE_JSON.dependencies,
     ai: resolveVersionToken("aiPackageVersion", options.aiPackageVersion),
