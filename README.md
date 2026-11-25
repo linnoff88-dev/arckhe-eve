@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
   <a href="https://github.com/vercel/eve">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/assets/eve.svg">
@@ -131,4 +131,4 @@ the framework, APIs, documentation, and behavior may change before general avail
 
 ---
 
-Projeto adaptado da comunidade INEMA TDS - Marca Arckhe
+Projeto  - ARCKHÉe

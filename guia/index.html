@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>eve — Framework filesystem-first para agentes de IA</title>
-<meta name="description" content="eve é um framework filesystem-first para agentes de IA duráveis: você escreve o agente como uma pasta no disco — instruções, tools, skills, canais e schedules são arquivos — e o eve compila e roda.">
+<meta name="description" content="eve é um framework filesystem-first para agentes de IA duráveis: você escreve o agente como uma pasta no disco — instruções, tools, skills, canais e schedules sêo arquivos — e o eve compila e roda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -113,7 +113,7 @@
     <div>
       <span class="chip">Framework de agentes de IA · filesystem-first</span>
       <h1>Seu agente de IA é uma <span class="amb">pasta no disco</span>.</h1>
-      <p class="lead">eve é um framework filesystem-first para agentes de IA duráveis: instruções, tools, skills, canais e schedules são todos arquivos. Você escreve a pasta, o eve compila e roda.</p>
+      <p class="lead">eve é um framework filesystem-first para agentes de IA duráveis: instruções, tools, skills, canais e schedules sêo todos arquivos. Você escreve a pasta, o eve compila e roda.</p>
       <div class="cta">
         <a class="btn" href="#guia">Começar o guia</a>
         <a class="btn ghost" href="https://github.com/linnoff88-dev/eve" target="_blank" rel="noopener">Ver no GitHub</a>
@@ -126,18 +126,18 @@
 <section id="oque"><div class="wrap">
   <span class="chip">O que é</span>
   <h2>O sistema de arquivos é a interface de autoria</h2>
-  <p class="sub">As capacidades centrais do agente vivem em locais convencionais no disco, então os projetos ficam mais fáceis de inspecionar, estender e operar. Sem mágica escondida — o que você vê na pasta é o agente.</p>
+  <p class="sub">As capacidades centrais do agente vivem em locais convencionais no disco, entêo os projetos ficam mais fáceis de inspecionar, estender e operar. Sem mágica escondida — o que você vê na pasta é o agente.</p>
   <div class="grid g3">
-    <div class="card"><h3>📂 Tudo é arquivo</h3><p>Instruções (<code>instructions.md</code>), tools, skills, canais e schedules são arquivos numa pasta <code>agent/</code>. O nome vem do caminho — sem config redundante.</p></div>
-    <div class="card"><h3>🛠️ Tools tipadas</h3><p>Cada tool é uma função TypeScript com schema Zod. O modelo chama; você controla entrada e saída com tipos de verdade.</p></div>
-    <div class="card"><h3>⚡ Durável e operável</h3><p>Canais (HTTP, Slack, Discord), subagentes e cron schedules já fazem parte do modelo. Escala do exemplo mínimo ao agente de produção.</p></div>
+    <div class="card"><h3>📂 Tudo é arquivo</h3><p>Instruções (<code>instructions.md</code>), tools, skills, canais e schedules sêo arquivos numa pasta <code>agent/</code>. O nome vem do caminho — sem config redundante.</p></div>
+    <div class="card"><h3>🛠️ Tools tipadas</h3><p>Cada tool é uma funçêo TypeScript com schema Zod. O modelo chama; você controla entrada e saída com tipos de verdade.</p></div>
+    <div class="card"><h3>⚡ Durável e operável</h3><p>Canais (HTTP, Slack, Discord), subagentes e cron schedules já fazem parte do modelo. Escala do exemplo mínimo ao agente de produçêo.</p></div>
   </div>
 </div></section>
 
 <section id="fluxo"><div class="wrap">
   <span class="chip">Como funciona</span>
   <h2>Da pasta ao agente rodando</h2>
-  <p class="sub">Você descreve o agente como arquivos; o eve lê a convenção da pasta, compila e sobe a UI de terminal interativa (ou o canal que você configurar).</p>
+  <p class="sub">Você descreve o agente como arquivos; o eve lê a convençêo da pasta, compila e sobe a UI de terminal interativa (ou o canal que você configurar).</p>
   <div class="flow">
     <span>eve init</span><span class="arr">→</span>
     <span>agent/instructions.md</span><span class="arr">→</span>
@@ -153,7 +153,7 @@
   <h2>O que precisa</h2>
   <p class="sub">É um projeto Node/TypeScript. Você só precisa do Node e de uma credencial do provedor de modelo que for usar (ex.: Anthropic).</p>
   <div class="grid g3">
-    <div class="card"><h3>Node.js</h3><p>Node 18+ com npm (ou pnpm). O <code>init</code> instala as dependências.</p><pre><span class="c"># conferir versão</span>
+    <div class="card"><h3>Node.js</h3><p>Node 18+ com npm (ou pnpm). O <code>init</code> instala as dependências.</p><pre><span class="c"># conferir versêo</span>
 node -v</pre></div>
     <div class="card"><h3>Credencial do modelo</h3><p>Chave do provedor escolhido em <code>agent.ts</code> (ex.: <code>anthropic/claude-sonnet-5</code>).</p><pre><span class="c"># variável de ambiente</span>
 export ANTHROPIC_API_KEY=...</pre></div>
@@ -234,8 +234,8 @@ You are a concise weather demo assistant. Tell users that the weather data is mo
   <span class="chip">Status</span>
   <h2>Onde o eve está</h2>
   <p class="sub">Projeto open source da Vercel (licença MIT), atualmente em beta — APIs e comportamento podem mudar antes do GA. Este repo é um fork/estudo no ecossistema ARCKHÉ.</p>
-  <div class="phase"><div class="tag">Beta</div><div class="d"><strong>Framework em evolução</strong><span>Sujeito aos termos de beta da Vercel; framework, APIs, docs e comportamento podem mudar antes da disponibilidade geral.</span></div></div>
-  <div class="phase"><div class="tag">Docs</div><div class="d"><strong>Documentação embutida</strong><span>O pacote <code>eve</code> traz a documentação completa — agentes de código conseguem ler localmente de <code>node_modules/eve/docs</code>.</span></div></div>
+  <div class="phase"><div class="tag">Beta</div><div class="d"><strong>Framework em evoluçêo</strong><span>Sujeito aos termos de beta da Vercel; framework, APIs, docs e comportamento podem mudar antes da disponibilidade geral.</span></div></div>
+  <div class="phase"><div class="tag">Docs</div><div class="d"><strong>Documentaçêo embutida</strong><span>O pacote <code>eve</code> traz a documentaçêo completa — agentes de código conseguem ler localmente de <code>node_modules/eve/docs</code>.</span></div></div>
   <div class="phase"><div class="tag">Comunidade</div><div class="d"><strong>GitHub Discussions</strong><span>Perguntas, ideias e o que a comunidade está construindo vivem nas Discussions do repositório original.</span></div></div>
 </div></section>
 
