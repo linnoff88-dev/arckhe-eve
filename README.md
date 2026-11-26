@@ -19,7 +19,7 @@ conventional locations, so projects are easier to inspect, extend, and operate.
 
 ## ðŸ“– Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/eve/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-/guia/**
 
 ## The filesystem is the authoring interface
 
