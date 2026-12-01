@@ -1,3 +1,5 @@
+**Idiomas:** [Português](README.pt.md)
+
 [![arckhe-eve — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-eve/)
 
 <div align="center">
