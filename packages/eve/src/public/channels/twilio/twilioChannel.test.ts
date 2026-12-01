@@ -203,7 +203,7 @@ describe("twilioChannel() inbound text pipeline", () => {
       To: "+15557654321",
     });
 
-    const { response, send } = await firePost(channel, "/eve/v1/twilio/messages", params);
+    const { response, send } = await firePost(channel, "/arckhe-eve/v1/twilio/messages", params);
 
     expect(response.status).toBe(200);
     expect(await response.text()).toBe("<Response></Response>");
@@ -240,7 +240,7 @@ describe("twilioChannel() inbound text pipeline", () => {
       To: "+15557654321",
     });
 
-    const { response, send } = await fireGet(channel, "/eve/v1/twilio/messages", params);
+    const { response, send } = await fireGet(channel, "/arckhe-eve/v1/twilio/messages", params);
 
     expect(response.status).toBe(200);
     expect(send).toHaveBeenCalledTimes(1);
@@ -268,7 +268,7 @@ describe("twilioChannel() inbound text pipeline", () => {
       To: "+15557654321",
     });
 
-    await firePost(channel, "/eve/v1/twilio/messages", params);
+    await firePost(channel, "/arckhe-eve/v1/twilio/messages", params);
 
     expect(onText).toHaveBeenCalledTimes(1);
     expect(onText.mock.calls[0]![1]).toMatchObject({
@@ -290,7 +290,7 @@ describe("twilioChannel() inbound text pipeline", () => {
       To: "+15557654321",
     });
 
-    const { response, send } = await firePost(channel, "/eve/v1/twilio/messages", params);
+    const { response, send } = await firePost(channel, "/arckhe-eve/v1/twilio/messages", params);
 
     expect(response.status).toBe(403);
     expect(send).not.toHaveBeenCalled();
@@ -304,7 +304,7 @@ describe("twilioChannel() inbound text pipeline", () => {
       To: "+15557654321",
     });
 
-    const { response, send } = await firePost(channel, "/eve/v1/twilio/messages", params);
+    const { response, send } = await firePost(channel, "/arckhe-eve/v1/twilio/messages", params);
 
     expect(response.status).toBe(200);
     expect(send).toHaveBeenCalledTimes(1);
@@ -319,7 +319,7 @@ describe("twilioChannel() inbound text pipeline", () => {
       To: "+15557654321",
     });
 
-    const { response, send } = await firePost(channel, "/eve/v1/twilio/messages", params);
+    const { response, send } = await firePost(channel, "/arckhe-eve/v1/twilio/messages", params);
 
     expect(response.status).toBe(200);
     expect(allowFrom).toHaveBeenCalledTimes(1);
@@ -334,7 +334,7 @@ describe("twilioChannel() inbound text pipeline", () => {
       To: "+15557654321",
     });
 
-    const { send } = await firePost(channel, "/eve/v1/twilio/messages", params);
+    const { send } = await firePost(channel, "/arckhe-eve/v1/twilio/messages", params);
 
     expect(send).not.toHaveBeenCalled();
   });
@@ -342,13 +342,13 @@ describe("twilioChannel() inbound text pipeline", () => {
   it("rejects inbound text with a bad signature", async () => {
     const channel = twilioChannel({ allowFrom: "*" });
     const compiled = asCompiled(channel);
-    const post = compiled.routes.find((r) => r.path === "/eve/v1/twilio/messages");
+    const post = compiled.routes.find((r) => r.path === "/arckhe-eve/v1/twilio/messages");
     if (!post || !isHttpRouteDefinition(post)) {
       throw new Error("Expected Twilio messages route.");
     }
     const send = vi.fn();
     const response = await post.handler(
-      new Request("https://example.com/eve/v1/twilio/messages", {
+      new Request("https://example.com/arckhe-eve/v1/twilio/messages", {
         body: new URLSearchParams({ Body: "hello", From: "+15551234567" }),
         headers: {
           "content-type": "application/x-www-form-urlencoded",
@@ -374,7 +374,7 @@ describe("twilioChannel() inbound text pipeline", () => {
 
     const first = await firePost(
       channel,
-      "/eve/v1/twilio/messages",
+      "/arckhe-eve/v1/twilio/messages",
       new URLSearchParams({
         Body: "first",
         From: "+15551234567",
@@ -383,7 +383,7 @@ describe("twilioChannel() inbound text pipeline", () => {
     );
     const second = await firePost(
       channel,
-      "/eve/v1/twilio/messages",
+      "/arckhe-eve/v1/twilio/messages",
       new URLSearchParams({
         Body: "second",
         From: "+15551234567",
@@ -428,12 +428,12 @@ describe("twilioChannel() voice pipeline", () => {
       To: "+15557654321",
     });
 
-    const { response, send } = await firePost(channel, "/eve/v1/twilio/voice", params);
+    const { response, send } = await firePost(channel, "/arckhe-eve/v1/twilio/voice", params);
     const body = await response.text();
 
     expect(response.status).toBe(200);
     expect(body).toContain('<Gather input="speech"');
-    expect(body).toContain('action="https://public.example.com/eve/v1/twilio/voice/transcription"');
+    expect(body).toContain('action="https://public.example.com/arckhe-eve/v1/twilio/voice/transcription"');
     expect(send).not.toHaveBeenCalled();
   });
 
@@ -456,7 +456,7 @@ describe("twilioChannel() voice pipeline", () => {
       To: "+15557654321",
     });
 
-    const { response } = await firePost(channel, "/eve/v1/twilio/voice", params);
+    const { response } = await firePost(channel, "/arckhe-eve/v1/twilio/voice", params);
     const body = await response.text();
 
     expect(response.status).toBe(200);
@@ -480,7 +480,7 @@ describe("twilioChannel() voice pipeline", () => {
       To: "+15557654321",
     });
 
-    const { response, send } = await firePost(channel, "/eve/v1/twilio/voice", params);
+    const { response, send } = await firePost(channel, "/arckhe-eve/v1/twilio/voice", params);
 
     expect(response.status).toBe(403);
     expect(send).not.toHaveBeenCalled();
@@ -495,7 +495,7 @@ describe("twilioChannel() voice pipeline", () => {
       To: "+15557654321",
     });
 
-    const { response, send } = await firePost(channel, "/eve/v1/twilio/voice", params);
+    const { response, send } = await firePost(channel, "/arckhe-eve/v1/twilio/voice", params);
     const body = await response.text();
 
     expect(response.status).toBe(200);
@@ -515,7 +515,7 @@ describe("twilioChannel() voice pipeline", () => {
 
     const { response, send } = await firePost(
       channel,
-      "/eve/v1/twilio/voice/transcription",
+      "/arckhe-eve/v1/twilio/voice/transcription",
       params,
     );
 
@@ -552,7 +552,7 @@ describe("twilioChannel() voice pipeline", () => {
 
     const { response, send } = await firePost(
       channel,
-      "/eve/v1/twilio/voice/transcription",
+      "/arckhe-eve/v1/twilio/voice/transcription",
       params,
     );
 

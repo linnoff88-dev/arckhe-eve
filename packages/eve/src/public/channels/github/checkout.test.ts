@@ -150,7 +150,7 @@ describe("GitHub checkout", () => {
       repo: "eve",
     });
 
-    expect(fetchMock.mock.calls[0]?.[0]).toBe("https://github.test/repos/vercel/eve/pulls/7");
+    expect(fetchMock.mock.calls[0]?.[0]).toBe("https://github.test/repos/vercel/arckhe-eve/pulls/7");
     expect(checkout.ref).toBe("refs/pull/7/head");
     expect(sandbox.commandLog).toContain(
       "cd '/workspace' && GIT_TERMINAL_PROMPT=0 git fetch --depth 1 origin 'refs/pull/7/head'",

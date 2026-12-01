@@ -1,4 +1,4 @@
-import { defineChannel, POST } from "eve/channels";
+import { defineChannel, POST } from "arckhe-eve/channels";
 import target from "./target";
 
 /**

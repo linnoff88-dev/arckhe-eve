@@ -81,7 +81,7 @@ beforeEach(() => {
 describe("transformDynamicToolExecute — evaluation", () => {
   it("wrapper calls hoisted function with correct closure vars", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -119,7 +119,7 @@ export default defineDynamic({
 
   it("__closureVars captures a snapshot at resolver return time", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -151,7 +151,7 @@ export default defineDynamic({
 
   it("__executeStepFn is registered and callable", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -186,7 +186,7 @@ export default defineDynamic({
 
   it("replay path: step function + stored closure vars produce correct result", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -225,7 +225,7 @@ export default defineDynamic({
 
   it("multiple tools in same resolver each get independent wrappers", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -273,7 +273,7 @@ export default defineDynamic({
 
   it("async execute preserves await semantics", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -306,7 +306,7 @@ export default defineDynamic({
 
   it("for-of loop tools each capture their iteration variable", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -349,7 +349,7 @@ export default defineDynamic({
 
   it("for-of with array destructuring and derived vars captures closure correctly", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -384,7 +384,7 @@ export default defineDynamic({
 
   it("for-of with defineTool() wrapper and action.result event captures closure correctly", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 function defineTool(entry) {
   return Object.assign(entry, { [Symbol.for("eve:tool-brand")]: true });
@@ -427,7 +427,7 @@ export default defineDynamic({
 
   it("execute inside defineTool() inside a helper function captures closure vars", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -478,7 +478,7 @@ export default defineDynamic({
 
   it("description computed by a function is captured at event time, not re-evaluated", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -529,7 +529,7 @@ export default defineDynamic({
 
   it("if/else branches each produce a working tool", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -565,7 +565,7 @@ export default defineDynamic({
 
   it("expression-body arrow execute returns correct value", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -592,7 +592,7 @@ export default defineDynamic({
 
   it("execute with no params works", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -619,7 +619,7 @@ export default defineDynamic({
 
   it("switch/case correctly hoists execute from each branch", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -657,7 +657,7 @@ export default defineDynamic({
 
   it("try/catch hoists execute from both branches", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -696,7 +696,7 @@ export default defineDynamic({
 
   it("replay simulation: JSON round-trip of closure vars produces same result", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -750,7 +750,7 @@ export default defineDynamic({
 
   it("handler returning null produces no tools and no crash", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -768,7 +768,7 @@ export default defineDynamic({
 
   it("handler conditionally returning null vs tools works for the tools branch", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -796,7 +796,7 @@ export default defineDynamic({
 
   it("handler conditionally returning null actually returns null when condition is false", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -827,7 +827,7 @@ export default defineDynamic({
     // returns null. The transform still hoists the execute for the
     // non-null branch.
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -872,7 +872,7 @@ export default defineDynamic({
 
   it("closure vars with non-serializable values: functions are dropped on replay", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -911,7 +911,7 @@ export default defineDynamic({
     // `ctx`. The hoisted function must destructure __vars without shadowing
     // the execute's own `ctx` parameter.
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -949,7 +949,7 @@ export default defineDynamic({
     // The execute body uses `name` — it should get the INNER value
     // (the helper's param), not the handler's var.
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -982,7 +982,7 @@ export default defineDynamic({
     // These are different objects — verify the resolver snapshot is
     // preserved independently of the execute-time context.
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1025,7 +1025,7 @@ export default defineDynamic({
 
   it("block-scoped variables (let in if/for) are captured correctly", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1059,7 +1059,7 @@ export default defineDynamic({
 
   it("deeply nested scope chain: handler → helper → inner helper", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1108,7 +1108,7 @@ export default defineDynamic({
 describe("transformDynamicToolExecute — safety boundaries", () => {
   it("hoists execute inside a nested helper function with correct scope", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1137,7 +1137,7 @@ export default defineDynamic({
 
   it("hoists execute inside an arrow function helper", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1165,7 +1165,7 @@ export default defineDynamic({
 
   it("hoists execute inside a .map() callback", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1197,7 +1197,7 @@ export default defineDynamic({
 
   it("hoists execute inside an IIFE", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1227,7 +1227,7 @@ export default defineDynamic({
 
   it("hoists execute inside a .reduce() callback", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1261,7 +1261,7 @@ export default defineDynamic({
 
   it("hoists execute inside doubly-nested helpers", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1291,7 +1291,7 @@ export default defineDynamic({
 
   it("helper result stored in variable, other work done, then returned", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1324,7 +1324,7 @@ export default defineDynamic({
 
   it("helper result passed through a wrapper function before return", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1357,7 +1357,7 @@ export default defineDynamic({
 
   it("helper result stored in variable, mutated, then returned", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1393,7 +1393,7 @@ export default defineDynamic({
 
   it("helper result stored in variable with replay round-trip", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1435,7 +1435,7 @@ export default defineDynamic({
 
   it("nested helper replay: JSON round-trip produces same result", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1474,7 +1474,7 @@ export default defineDynamic({
 
   it("returns null when execute value is a variable reference (not inline function)", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1502,7 +1502,7 @@ export default defineDynamic({
 
   it("returns null when execute value is a factory return", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1531,7 +1531,7 @@ export default defineDynamic({
 
   it("returns null when execute value is a method call (e.g. .bind())", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1557,7 +1557,7 @@ export default defineDynamic({
 
   it("returns null for static defineTool without events", async () => {
     const source = `
-import { defineTool } from "eve/tools";
+import { defineTool } from "arckhe-eve/tools";
 
 export default defineTool({
   description: "Get weather",
@@ -1577,7 +1577,7 @@ export default defineTool({
 
   it("returns null for defineDynamic without execute", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1598,7 +1598,7 @@ export default defineDynamic({
 describe("transformDynamicToolExecute — structural invariants", () => {
   it("every hoisted function has balanced braces", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1646,7 +1646,7 @@ export default defineDynamic({
 
   it("every execute replacement includes __executeStepFn and __closureVars", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1678,7 +1678,7 @@ export default defineDynamic({
 
   it("hoisted functions are registered in the step registry before use", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1709,7 +1709,7 @@ export default defineDynamic({
 
   it("only vars referenced in execute body are captured in __vars", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1748,7 +1748,7 @@ export default defineDynamic({
 
   it("no duplicate __vars bindings when execute has no overlapping params", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1792,7 +1792,7 @@ export default defineDynamic({
 
   it("handles defineDynamic with single-tool return", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1816,7 +1816,7 @@ export default defineDynamic({
 
   it("preserves imports and module-level declarations", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 const MODULE_CONSTANT = "hello";
 
@@ -1837,13 +1837,13 @@ export default defineDynamic({
 
     const result = await transformDynamicToolExecute("tools/preserve.ts", source);
     expect(result).not.toBeNull();
-    expect(result!.code).toContain('import { defineDynamic, defineTool } from "eve/tools"');
+    expect(result!.code).toContain('import { defineDynamic, defineTool } from "arckhe-eve/tools"');
     expect(result!.code).toContain('const MODULE_CONSTANT = "hello"');
   });
 
   it("captures for-of loop iteration variables", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1875,7 +1875,7 @@ export default defineDynamic({
 
   it("handles both session.started and step.started handlers", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1907,7 +1907,7 @@ export default defineDynamic({
 
   it("the dynamic-ctx fixture pattern works end-to-end", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1946,7 +1946,7 @@ export default defineDynamic({
 
   it("typed params with generic commas (Record<string, unknown>) are handled correctly", async () => {
     const source = `
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 
 export default defineDynamic({
   events: {
@@ -1956,7 +1956,7 @@ export default defineDynamic({
         tool: defineTool({
           description: "T",
           inputSchema: { type: "object" },
-          execute(_input: Record<string, unknown>, ctx: import("eve/tools").ToolContext) {
+          execute(_input: Record<string, unknown>, ctx: import("arckhe-eve/tools").ToolContext) {
             return { tag, hasCtx: ctx !== undefined };
           },
         }),

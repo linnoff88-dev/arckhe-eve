@@ -15,8 +15,8 @@
   },
   "rewrites": [
     {
-      "source": "/eve/v1/:path*",
-      "destination": "/_eve_internal/eve/eve/v1/:path*"
+      "source": "/arckhe-eve/v1/:path*",
+      "destination": "/_eve_internal/arckhe-eve/v1/:path*"
     }
   ]
 }

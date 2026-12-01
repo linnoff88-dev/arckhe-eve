@@ -42,7 +42,7 @@ function pullRequest(overrides: Record<string, unknown> = {}): Record<string, un
       repo: { full_name: "octocat/eve" },
       sha: "head-sha",
     },
-    html_url: "https://github.test/vercel/eve/pull/7",
+    html_url: "https://github.test/vercel/arckhe-eve/pull/7",
     mergeable: true,
     number: 7,
     state: "open",
@@ -106,7 +106,7 @@ describe("SHA pinning", () => {
               {
                 additions: 1,
                 deletions: 0,
-                filename: "packages/eve/src/at-abc.ts",
+                filename: "packages/arckhe-eve/src/at-abc.ts",
                 patch: "@@ diff for abc111",
                 status: "added",
               },
@@ -135,15 +135,15 @@ describe("SHA pinning", () => {
       repo: "eve",
     });
 
-    expect(fetchMock.mock.calls[0]?.[0]).toBe("https://github.test/repos/vercel/eve/pulls/7");
+    expect(fetchMock.mock.calls[0]?.[0]).toBe("https://github.test/repos/vercel/arckhe-eve/pulls/7");
     expect(fetchMock.mock.calls[1]?.[0]).toBe(
-      `https://github.test/repos/vercel/eve/compare/${webhookBase}...${webhookHead}`,
+      `https://github.test/repos/vercel/arckhe-eve/compare/${webhookBase}...${webhookHead}`,
     );
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(text(messages)).toContain(`head_sha: ${webhookHead}`);
     expect(text(messages)).toContain(`base_sha: ${webhookBase}`);
     expect(text(messages)).not.toContain(liveHead);
-    expect(text(messages)).toContain("- packages/eve/src/at-abc.ts");
+    expect(text(messages)).toContain("- packages/arckhe-eve/src/at-abc.ts");
     expect(text(messages)).toContain("@@ diff for abc111");
     expect(text(messages)).not.toContain(liveFilesPatch);
   });
@@ -159,7 +159,7 @@ describe("GitHub pull-request context", () => {
           {
             additions: 4,
             deletions: 1,
-            filename: "packages/eve/src/github.ts",
+            filename: "packages/arckhe-eve/src/github.ts",
             patch: "@@ real patch",
             status: "modified",
           },
@@ -168,14 +168,14 @@ describe("GitHub pull-request context", () => {
 
     const messages = await build(fetchMock);
 
-    expect(fetchMock.mock.calls[0]?.[0]).toBe("https://github.test/repos/vercel/eve/pulls/7");
+    expect(fetchMock.mock.calls[0]?.[0]).toBe("https://github.test/repos/vercel/arckhe-eve/pulls/7");
     expect(fetchMock.mock.calls[1]?.[0]).toBe(
-      "https://github.test/repos/vercel/eve/pulls/7/files?per_page=50",
+      "https://github.test/repos/vercel/arckhe-eve/pulls/7/files?per_page=50",
     );
     expect(text(messages)).toContain("title: Add GitHub context");
     expect(text(messages)).toContain("head_sha: head-sha");
     expect(text(messages)).toContain("<github_pull_request_files>");
-    expect(text(messages)).toContain("- packages/eve/src/github.ts (modified, +4, -1)");
+    expect(text(messages)).toContain("- packages/arckhe-eve/src/github.ts (modified, +4, -1)");
     expect(text(messages)).toContain("@@ real patch");
   });
 

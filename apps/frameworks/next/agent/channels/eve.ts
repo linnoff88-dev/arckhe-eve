@@ -1,5 +1,5 @@
-import { type AuthFn, localDev, vercelOidc } from "eve/channels/auth";
-import { eveChannel } from "eve/channels/eve";
+import { type AuthFn, localDev, vercelOidc } from "arckhe-eve/channels/auth";
+import { eveChannel } from "arckhe-eve/channels/eve";
 import { getAuthJsSession } from "@/lib/auth";
 
 function authjsSession(): AuthFn<Request> {

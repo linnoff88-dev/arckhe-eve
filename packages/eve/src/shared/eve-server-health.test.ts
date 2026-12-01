@@ -16,7 +16,7 @@ describe("isEveServerHealthy", () => {
 
     await expect(isEveServerHealthy("http://127.0.0.1:2000")).resolves.toBe(true);
     expect(fetchMock).toHaveBeenCalledWith(
-      "http://127.0.0.1:2000/eve/v1/health",
+      "http://127.0.0.1:2000/arckhe-eve/v1/health",
       expect.objectContaining({ redirect: "error", signal: expect.any(AbortSignal) }),
     );
   });

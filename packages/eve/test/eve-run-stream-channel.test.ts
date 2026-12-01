@@ -45,7 +45,7 @@ describe("eveChannel GET stream", () => {
     const getSession = createMockGetSession(events);
 
     const response = await (getRoute as any).handler(
-      new Request("https://example.com/eve/v1/session/session_xyz/stream?startIndex=42", {
+      new Request("https://example.com/arckhe-eve/v1/session/session_xyz/stream?startIndex=42", {
         method: "GET",
       }),
       createArgs({ getSession, params: { sessionId: "session_xyz" } }),
@@ -61,7 +61,7 @@ describe("eveChannel GET stream", () => {
     const getSession = createMockGetSession(createEvents([]));
 
     const response = await (getRoute as any).handler(
-      new Request("https://example.com/eve/v1/session/session_xyz/stream", {
+      new Request("https://example.com/arckhe-eve/v1/session/session_xyz/stream", {
         method: "GET",
       }),
       createArgs({ getSession, params: { sessionId: "session_xyz" } }),
@@ -76,7 +76,7 @@ describe("eveChannel GET stream", () => {
     const getSession = createMockGetSession(createEvents([]));
 
     const response = await (getRoute as any).handler(
-      new Request("https://example.com/eve/v1/session/session_xyz/stream?startIndex=-3", {
+      new Request("https://example.com/arckhe-eve/v1/session/session_xyz/stream?startIndex=-3", {
         method: "GET",
       }),
       createArgs({ getSession, params: { sessionId: "session_xyz" } }),
@@ -91,7 +91,7 @@ describe("eveChannel GET stream", () => {
     const getSession = createMockGetSession(createEvents([]));
 
     const response = await (getRoute as any).handler(
-      new Request("https://example.com/eve/v1/session/session_xyz/stream?startIndex=banana", {
+      new Request("https://example.com/arckhe-eve/v1/session/session_xyz/stream?startIndex=banana", {
         method: "GET",
       }),
       createArgs({ getSession, params: { sessionId: "session_xyz" } }),
@@ -106,7 +106,7 @@ describe("eveChannel GET stream", () => {
     const getSession = createMockGetSession(createEvents([]));
 
     const response = await (getRoute as any).handler(
-      new Request("https://example.com/eve/v1/session//stream", { method: "GET" }),
+      new Request("https://example.com/arckhe-eve/v1/session//stream", { method: "GET" }),
       createArgs({ getSession, params: {} }),
     );
 
@@ -135,7 +135,7 @@ describe("eveChannel GET stream", () => {
     const getSession = createMockGetSession(createEvents(events));
 
     const response = await (getRoute as any).handler(
-      new Request("https://example.com/eve/v1/session/session_xyz/stream", {
+      new Request("https://example.com/arckhe-eve/v1/session/session_xyz/stream", {
         method: "GET",
       }),
       createArgs({ getSession, params: { sessionId: "session_xyz" } }),

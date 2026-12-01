@@ -1,11 +1,11 @@
-import { defineTool } from "eve/tools";
-import { once } from "eve/tools/approval";
+import { defineTool } from "arckhe-eve/tools";
+import { once } from "arckhe-eve/tools/approval";
 import { z } from "zod";
 
 export const GUARDED_SLOW_ECHO_TOKEN = "guarded-slow-echo-ok-V7K2";
 
 /**
- * HITL fixture for https://github.com/vercel/eve/issues/460. It is gated by
+ * HITL fixture for https://github.com/vercel/arckhe-eve/issues/460. It is gated by
  * `once()` and deliberately slow. The issue's repro singles out a
  * non-trivial async `execute` as the trigger. The approved call's result
  * must survive the wait before history is rebuilt and replayed.

@@ -24,7 +24,7 @@ const REMOTE_DESCRIPTOR: ScenarioAppDescriptor = {
 
 export default defineAgent({ model: "openai/gpt-5.4-mini" });
 `,
-    "agent/channels/eve.ts": `import { eveChannel } from "eve/channels/eve";
+    "agent/channels/eve.ts": `import { eveChannel } from "arckhe-eve/channels/eve";
 
 export default eveChannel({
   auth(request) {
@@ -39,7 +39,7 @@ export default eveChannel({
 });
 `,
     "agent/instructions.md": "Call explicitly requested tools.\n",
-    "agent/tools/wait-for-cancel.ts": `import { defineTool } from "eve/tools";
+    "agent/tools/wait-for-cancel.ts": `import { defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 
 export default defineTool({
@@ -77,7 +77,7 @@ export default defineAgent({
 `,
       "agent/subagents/local-sleeper/instructions.md":
         "Call wait-for-cancel immediately and do nothing else.\n",
-      "agent/subagents/local-sleeper/tools/wait-for-cancel.ts": `import { defineTool } from "eve/tools";
+      "agent/subagents/local-sleeper/tools/wait-for-cancel.ts": `import { defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 
 export default defineTool({
@@ -93,7 +93,7 @@ export default defineTool({
 });
 `,
       "agent/subagents/remote-sleeper.ts": `import { defineRemoteAgent } from "eve";
-import { bearer } from "eve/agents/auth";
+import { bearer } from "arckhe-eve/agents/auth";
 
 export default defineRemoteAgent({
   auth: bearer("${REMOTE_TOKEN}"),

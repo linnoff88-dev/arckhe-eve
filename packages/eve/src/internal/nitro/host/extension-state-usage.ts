@@ -4,12 +4,12 @@ import { dirname, join, resolve } from "node:path";
 import { SUPPORTED_AUTHORED_MODULE_FILE_EXTENSIONS } from "#discover/filesystem.js";
 import { parseWithNitroRolldownAst } from "#internal/bundler/nitro-rolldown.js";
 
-const STATE_MODULE = "eve/context";
+const STATE_MODULE = "arckhe-eve/context";
 const STATE_EXPORT = "defineState";
 
 /**
  * Detects whether an authored extension tree calls `defineState` from
- * `eve/context`. Usage is followed through local re-export barrels — aliased
+ * `arckhe-eve/context`. Usage is followed through local re-export barrels — aliased
  * re-exports, `export *`, and import-then-re-export chains — so indirect
  * usage still stamps the `state` capability requirement.
  */
@@ -173,7 +173,7 @@ function analyzeModule(ast: StateAstNode): ModuleStateShape {
 
 /**
  * Fixpoint over local modules: which of each module's exports resolve back to
- * `eve/context`'s `defineState`, under whatever names the barrels chose.
+ * `arckhe-eve/context`'s `defineState`, under whatever names the barrels chose.
  */
 function computeStateExports(
   shapes: ReadonlyMap<string, ModuleStateShape>,

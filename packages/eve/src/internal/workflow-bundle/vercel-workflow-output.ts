@@ -113,7 +113,7 @@ export async function copyNitroFunctionDirectory(input: {
  * Nitro emits generic app routes such as `index.func -> ./__server.func` for
  * eve's standalone landing page. In a multi-service Next.js deployment those
  * root aliases collide with Next's own functions. The Next integration only
- * proxies eve's `/eve/v1/**` transport routes, so Vercel output should expose
+ * proxies eve's `/arckhe-eve/v1/**` transport routes, so Vercel output should expose
  * those route functions and workflow trigger functions, not eve's root page.
  *
  * Nitro also dedupes every route function through `__server.func`. Preserve

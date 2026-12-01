@@ -1,4 +1,4 @@
-import { defineEval } from "eve/evals";
+import { defineEval } from "arckhe-eve/evals";
 
 const SEARCH_TOOL = "connection_search";
 const TFL_JOURNEY_MODES_TOOL = "tfl__Journey_Meta";

@@ -49,7 +49,7 @@ const DEV_SERVER_AGENT_DESCRIPTOR: ScenarioAppDescriptor = {
       ),
     ),
     "agent/channels/dev-generation.ts": [
-      'import { defineChannel, GET } from "eve/channels";',
+      'import { defineChannel, GET } from "arckhe-eve/channels";',
       "",
       "export default defineChannel({",
       '  routes: [GET("/dev-generation", () => new Response(process.env.EVE_SCENARIO_RELOAD ?? process.env.EVE_WEBSOCKET_RELOAD ?? "initial"))],',
@@ -63,7 +63,7 @@ const WEBSOCKET_DEV_SERVER_DESCRIPTOR: ScenarioAppDescriptor = {
   files: {
     ...DEV_SERVER_AGENT_DESCRIPTOR.files,
     "agent/channels/socket.ts": [
-      'import { defineChannel, WS } from "eve/channels";',
+      'import { defineChannel, WS } from "arckhe-eve/channels";',
       "",
       "export default defineChannel({",
       '  routes: [WS("/socket", () => ({',
@@ -112,7 +112,7 @@ const STREAM_PROMOTION_DESCRIPTOR: ScenarioAppDescriptor = {
     "agent/channels/dev-generation.ts": [
       'import { existsSync, watch } from "node:fs";',
       'import { join } from "node:path";',
-      'import { defineChannel, GET } from "eve/channels";',
+      'import { defineChannel, GET } from "arckhe-eve/channels";',
       "",
       "export default defineChannel({",
       "  routes: [",
@@ -169,7 +169,7 @@ const WORKSPACE_EXTENSION_HMR_DESCRIPTOR: ScenarioAppDescriptor = {
     "agent/extensions/workspace.mjs": 'export { default } from "@acme/workspace-extension";\n',
     "agent/instructions.md": "Test workspace extension development.\n",
     "packages/workspace-extension/extension/extension.ts": [
-      'import { defineExtension } from "eve/extension";',
+      'import { defineExtension } from "arckhe-eve/extension";',
       "export default defineExtension();",
       "",
     ].join("\n"),
@@ -211,7 +211,7 @@ const WORKSPACE_EXTENSION_HMR_DESCRIPTOR: ScenarioAppDescriptor = {
 
 function createWorkspaceExtensionToolSource(description: string): string {
   return [
-    'import { defineTool } from "eve/tools";',
+    'import { defineTool } from "arckhe-eve/tools";',
     "",
     "export default defineTool({",
     `  description: ${JSON.stringify(description)},`,
@@ -266,7 +266,7 @@ function createGenerationMarkerToolSource(marker: string, crashOnce: boolean): s
 
   return [
     ...lifecycle,
-    'import { defineTool } from "eve/tools";',
+    'import { defineTool } from "arckhe-eve/tools";',
     'import { z } from "zod";',
     "",
     "export default defineTool({",
@@ -312,7 +312,7 @@ function createOverlappingChannelSource(): string {
 
 function createTransactionalChannelSource(routeLines: readonly string[]): string {
   return [
-    'import { defineChannel, GET } from "eve/channels";',
+    'import { defineChannel, GET } from "arckhe-eve/channels";',
     "",
     "export default defineChannel({",
     "  routes: [",
@@ -992,7 +992,7 @@ describe("eve dev server", () => {
       const server = await startEveDev(app.appRoot);
 
       try {
-        const response = await fetch(new URL("/eve/v1/dev/schedules/heartbeat", server.url), {
+        const response = await fetch(new URL("/arckhe-eve/v1/dev/schedules/heartbeat", server.url), {
           method: "POST",
         });
         const body = (await response.json()) as {
@@ -1010,7 +1010,7 @@ describe("eve dev server", () => {
         expect(body.scheduleId).toBe("heartbeat");
         expect(body.sessionIds).toHaveLength(1);
 
-        const unknown = await fetch(new URL("/eve/v1/dev/schedules/missing", server.url), {
+        const unknown = await fetch(new URL("/arckhe-eve/v1/dev/schedules/missing", server.url), {
           method: "POST",
         });
         expect(unknown.status).toBe(404);

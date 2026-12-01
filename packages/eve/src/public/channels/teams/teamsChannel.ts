@@ -184,7 +184,7 @@ export interface TeamsChannelConfig {
   readonly events?: TeamsChannelEvents;
   /** Inbound attachment handling. File ingestion is off unless `enabled: true`. */
   readonly files?: TeamsFilesConfig;
-  /** Override the default webhook route path (`/eve/v1/teams`). */
+  /** Override the default webhook route path (`/arckhe-eve/v1/teams`). */
   readonly route?: string;
 
   /** Inbound message hook. Defaults to user-scoped auth and mention-gated dispatch outside personal chats. */
@@ -284,7 +284,7 @@ export function teamsChannel(config: TeamsChannelConfig = {}): TeamsChannel {
     },
 
     routes: [
-      POST<TeamsChannelState>(config.route ?? "/eve/v1/teams", async (req, { send, waitUntil }) => {
+      POST<TeamsChannelState>(config.route ?? "/arckhe-eve/v1/teams", async (req, { send, waitUntil }) => {
         const body = await verifyInbound(req, config.credentials);
         if (body === null) return new Response("unauthorized", { status: 401 });
 

@@ -1,4 +1,4 @@
-import { defineChannel, POST } from "eve/channels";
+import { defineChannel, POST } from "arckhe-eve/channels";
 
 interface MetadataProviderState {
   topic: string | null;

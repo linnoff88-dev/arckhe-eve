@@ -15,7 +15,7 @@ import { dirname, join } from "node:path";
 export function resolveEveBinaryPath(nextRoot: string): string {
   try {
     const require = createRequire(join(nextRoot, "package.json"));
-    return join(dirname(require.resolve("eve/package.json")), "bin", "eve.js");
+    return join(dirname(require.resolve("arckhe-eve/package.json")), "bin", "eve.js");
   } catch {
     return join(nextRoot, "node_modules", "eve", "bin", "eve.js");
   }

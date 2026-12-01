@@ -1,5 +1,5 @@
-import { defineOpenAPIConnection } from "eve/connections";
-import { always } from "eve/tools/approval";
+import { defineOpenAPIConnection } from "arckhe-eve/connections";
+import { always } from "arckhe-eve/tools/approval";
 
 export default defineOpenAPIConnection({
   approval: always(),

@@ -1,4 +1,4 @@
-import { Client } from "eve/client";
+import { Client } from "arckhe-eve/client";
 import { EveTUIRunner, MockScreen, MockUserInput, TerminalRenderer } from "./lib/tui.ts";
 
 import { theme } from "./lib/theme.ts";

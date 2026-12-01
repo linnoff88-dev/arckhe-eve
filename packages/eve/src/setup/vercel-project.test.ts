@@ -639,13 +639,13 @@ describe("linkProject", () => {
       ),
     ).resolves.toEqual({ projectId: "prj_new", projectName: "my-agent" });
 
-    expect(detectFrameworkIntegrationImport).toHaveBeenCalledWith("/tmp/eve-agent", "eve/next");
+    expect(detectFrameworkIntegrationImport).toHaveBeenCalledWith("/tmp/eve-agent", "arckhe-eve/next");
     expect(mockedCaptureVercel).toHaveBeenCalledTimes(2);
   });
 
   it.each([
-    { framework: "nuxtjs", importSpecifier: "eve/nuxt" },
-    { framework: "sveltekit", importSpecifier: "eve/sveltekit" },
+    { framework: "nuxtjs", importSpecifier: "arckhe-eve/nuxt" },
+    { framework: "sveltekit", importSpecifier: "arckhe-eve/sveltekit" },
   ])("keeps a detected $framework project when $importSpecifier is present", async (testCase) => {
     mockedCaptureVercel
       .mockResolvedValueOnce(
@@ -708,7 +708,7 @@ describe("linkProject", () => {
 
     expect(single).toHaveBeenCalledWith(
       expect.objectContaining({
-        message: "Vercel detected Next.js. Is this project using eve/next?",
+        message: "Vercel detected Next.js. Is this project using arckhe-eve/next?",
       }),
     );
     expect(mockedCaptureVercel).toHaveBeenCalledTimes(2);
@@ -848,7 +848,7 @@ describe("linkProject", () => {
     ).resolves.toEqual({ projectId: "prj_new", projectName: "my-agent" });
 
     expect(single).not.toHaveBeenCalled();
-    expect(detectFrameworkIntegrationImport).toHaveBeenCalledWith("/tmp/eve-agent", "eve/next");
+    expect(detectFrameworkIntegrationImport).toHaveBeenCalledWith("/tmp/eve-agent", "arckhe-eve/next");
     expect(mockedCaptureVercel).toHaveBeenNthCalledWith(
       3,
       [

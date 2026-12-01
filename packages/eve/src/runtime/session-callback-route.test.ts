@@ -40,7 +40,7 @@ describe("session callback route", () => {
     resumeHookMock.mockResolvedValue(undefined);
 
     const response = await handleSessionCallbackRequest(
-      new Request("https://app.example.com/eve/v1/callback/tok123", {
+      new Request("https://app.example.com/arckhe-eve/v1/callback/tok123", {
         body: JSON.stringify({
           callId: "call-1",
           kind: "session.completed",
@@ -71,7 +71,7 @@ describe("session callback route", () => {
     resumeHookMock.mockResolvedValue(undefined);
 
     const response = await handleSessionCallbackRequest(
-      new Request("https://app.example.com/eve/v1/callback/tok123", {
+      new Request("https://app.example.com/arckhe-eve/v1/callback/tok123", {
         body: JSON.stringify({
           callId: "call-1",
           kind: "session.completed",
@@ -104,7 +104,7 @@ describe("session callback route", () => {
     resumeHookMock.mockResolvedValue(undefined);
 
     const response = await handleSessionCallbackRequest(
-      new Request("https://app.example.com/eve/v1/callback/tok123", {
+      new Request("https://app.example.com/arckhe-eve/v1/callback/tok123", {
         body: JSON.stringify({
           callId: "call-1",
           kind: "session.completed",
@@ -140,7 +140,7 @@ describe("session callback route", () => {
     resumeHookMock.mockResolvedValue(undefined);
 
     const response = await handleSessionCallbackRequest(
-      new Request("https://app.example.com/eve/v1/callback/tok123", {
+      new Request("https://app.example.com/arckhe-eve/v1/callback/tok123", {
         body: JSON.stringify({
           callId: "call-1",
           kind: "session.completed",

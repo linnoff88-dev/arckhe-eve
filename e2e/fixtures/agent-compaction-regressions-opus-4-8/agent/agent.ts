@@ -1,4 +1,4 @@
-import { createCompactionRegressionAgent } from "@eve/e2e-compaction-regression-shared/agent";
+import { createCompactionRegressionAgent } from "@arckhe-eve/e2e-compaction-regression-shared/agent";
 import type { AgentDefinition } from "eve";
 
 const agent: AgentDefinition = createCompactionRegressionAgent({

@@ -71,7 +71,7 @@ export interface EveVercelRewriteRoute {
 
 /**
  * Build the edge-level Vercel rewrite that forwards eve transport requests
- * (`/eve/v1/**`) to the eve service prefix (`/_eve_internal/eve/eve/v1/**`).
+ * (`/arckhe-eve/v1/**`) to the eve service prefix (`/_eve_internal/arckhe-eve/v1/**`).
  *
  * Mirrors the Next.js integration's `beforeFiles` rewrite. A Nitro runtime
  * `proxy` route rule cannot reach a sibling Vercel service — the proxied

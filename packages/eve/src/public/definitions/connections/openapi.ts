@@ -77,7 +77,7 @@ export interface OpenAPIConnectionDefinition {
   /**
    * Optional per-connection approval gate for connection tool calls.
    *
-   * Use the helpers from `eve/tools/approval`:
+   * Use the helpers from `arckhe-eve/tools/approval`:
    * - `never()`: allow all tool calls without approval
    * - `once()`: require approval only the first time per session
    * - `always()`: require approval for every tool call

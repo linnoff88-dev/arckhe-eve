@@ -34,7 +34,7 @@ import type { AuthorizationCallback } from "#runtime/connections/types.js";
  * channel. The trailing method segment (`get` or `post`) keeps each
  * `(method, urlPath)` pair distinct in the channel registry.
  */
-export const HTTP_CONNECTION_CALLBACK_CHANNEL_NAME_PREFIX = "eve/v1/connections/callback";
+export const HTTP_CONNECTION_CALLBACK_CHANNEL_NAME_PREFIX = "arckhe-eve/v1/connections/callback";
 
 /**
  * HTTP methods accepted by the connection callback route.

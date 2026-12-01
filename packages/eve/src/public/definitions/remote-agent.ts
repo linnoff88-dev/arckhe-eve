@@ -33,7 +33,7 @@ export interface RemoteAgentDefinition {
   readonly outputSchema?: StandardJSONSchemaV1<unknown, unknown> | JsonObject;
   /**
    * Route eve appends to `url` for the create-session request. Defaults to the
-   * framework create-session route (`/eve/v1/session`).
+   * framework create-session route (`/arckhe-eve/v1/session`).
    */
   readonly path: string;
   /**
@@ -58,7 +58,7 @@ export type RemoteAgentDefinitionInput = Omit<RemoteAgentDefinition, "kind" | "p
  * compiler lowers it at compile time from the file path under `agent/subagents/`.
  *
  * Stamps `kind: "remote"` and, when `path` is omitted, defaults it to the
- * framework create-session route (`/eve/v1/session`) on the target `url`.
+ * framework create-session route (`/arckhe-eve/v1/session`) on the target `url`.
  */
 export function defineRemoteAgent(input: RemoteAgentDefinitionInput): RemoteAgentDefinition {
   return {

@@ -180,7 +180,7 @@ describe("Nitro route configuration", () => {
 
     const virtualSource = nitro.options.virtual[healthHandler?.handler ?? ""];
     expect(virtualSource).toContain(
-      'import handler from "file:///G:/projects/test-eve/node_modules/.pnpm/eve@0.3.0/node_modules/eve/dist/src/internal/nitro/routes/health.js";',
+      'import handler from "file:///G:/projects/test-arckhe-eve/node_modules/.pnpm/eve@0.3.0/node_modules/arckhe-eve/dist/src/internal/nitro/routes/health.js";',
     );
     expect(virtualSource).not.toContain('"G:\\');
   });
@@ -222,7 +222,7 @@ describe("Nitro route configuration", () => {
 
     const virtualSource = nitro.options.virtual[headHandler?.handler ?? ""];
     expect(virtualSource).toContain(
-      'import handler from "file:///G:/projects/test-eve/node_modules/.pnpm/eve@0.3.0/node_modules/eve/dist/src/internal/nitro/routes/health.js";',
+      'import handler from "file:///G:/projects/test-arckhe-eve/node_modules/.pnpm/eve@0.3.0/node_modules/arckhe-eve/dist/src/internal/nitro/routes/health.js";',
     );
   });
 
@@ -320,18 +320,18 @@ describe("Nitro route configuration", () => {
     await configureProductionNitroRoutes(prodNitro, createPreparedHost(), "app");
 
     expect(devNitro.options.handlers).toContainEqual({
-      handler: "#eve-route/eve/v1/dev/runtime-artifacts",
+      handler: "#eve-route/arckhe-eve/v1/dev/runtime-artifacts",
       method: "GET",
-      route: "/eve/v1/dev/runtime-artifacts",
+      route: "/arckhe-eve/v1/dev/runtime-artifacts",
     });
     expect(devNitro.options.handlers).not.toContainEqual(
       expect.objectContaining({
-        route: "/eve/v1/dev/runtime-artifacts/rebuild",
+        route: "/arckhe-eve/v1/dev/runtime-artifacts/rebuild",
       }),
     );
     expect(prodNitro.options.handlers).not.toContainEqual(
       expect.objectContaining({
-        route: "/eve/v1/dev/runtime-artifacts",
+        route: "/arckhe-eve/v1/dev/runtime-artifacts",
       }),
     );
   });

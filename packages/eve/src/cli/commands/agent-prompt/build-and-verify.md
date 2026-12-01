@@ -2,7 +2,7 @@
 
 Work from the project directory. Once eve is installed, the full docs are bundled
 with the installed package and match its version exactly. In most installs, they
-are at `node_modules/eve/docs/`. In workspaces or local package installs, resolve
+are at `node_modules/arckhe-eve/docs/`. In workspaces or local package installs, resolve
 the installed `eve` package location first and read its `docs/` directory. If
 package docs are unavailable, use https://eve.dev/docs as a fallback. Read
 `README.md` in the package docs first, then the guide for what you're adding,
@@ -12,7 +12,7 @@ for the Vercel Connect flow.
 - Put the purpose in `agent/instructions.md` (the always-on system prompt),
   replacing the scaffold's placeholder with what the user said the agent should
   do.
-- Add a first typed tool under `agent/tools/` with `defineTool` from `eve/tools`
+- Add a first typed tool under `agent/tools/` with `defineTool` from `arckhe-eve/tools`
   and a Zod `inputSchema`.
 
 `{{devCommand}}` starts eve's HMR development server and opens the agent's
@@ -23,7 +23,7 @@ terminal UI in a controllable background process instead:
     {{devCommand}} --no-ui
 
 Wait for the server URL, then exercise the HTTP API: create a session with
-`POST /eve/v1/session`, attach to `GET /eve/v1/session/:id/stream`, and send a
+`POST /arckhe-eve/v1/session`, attach to `GET /arckhe-eve/v1/session/:id/stream`, and send a
 follow-up with the returned `continuationToken`. Stop the dev process after
 verification.
 

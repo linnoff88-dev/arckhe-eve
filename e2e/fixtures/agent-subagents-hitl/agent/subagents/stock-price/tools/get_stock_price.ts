@@ -1,5 +1,5 @@
-import { defineTool } from "eve/tools";
-import { once } from "eve/tools/approval";
+import { defineTool } from "arckhe-eve/tools";
+import { once } from "arckhe-eve/tools/approval";
 import { z } from "zod";
 
 const MOCK_PRICES: Record<string, { price: number; change: number }> = {

@@ -27,7 +27,7 @@ export type TestEnvironmentKind = "local";
  * fully functional while still lacking mutable startup env.
  */
 export interface TestTargetCapabilities {
-  /** `POST /eve/v1/dev/*` routes are mounted. */
+  /** `POST /arckhe-eve/v1/dev/*` routes are mounted. */
   readonly devRoutes: boolean;
 
   /** The smoke harness owns the server process and can stop it. */

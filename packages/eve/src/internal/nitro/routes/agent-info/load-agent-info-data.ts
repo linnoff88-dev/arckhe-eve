@@ -17,7 +17,7 @@ import type {
 } from "#runtime/types.js";
 
 /**
- * Runtime data needed to build the package-owned `GET /eve/v1/info`
+ * Runtime data needed to build the package-owned `GET /arckhe-eve/v1/info`
  * inspection JSON.
  */
 export interface AgentInfoData {
@@ -32,7 +32,7 @@ export interface AgentInfoManifestData {
 }
 
 /**
- * Loads the resolved runtime data projected by `GET /eve/v1/info`.
+ * Loads the resolved runtime data projected by `GET /arckhe-eve/v1/info`.
  */
 export async function loadAgentInfoData(input: {
   readonly compiledArtifactsSource: RuntimeCompiledArtifactsSource;
@@ -62,7 +62,7 @@ export async function loadAgentInfoManifestData(input: {
 
 /**
  * Resolves the explicit runtime artifact source used by the package-owned
- * `GET /eve/v1/info` handler.
+ * `GET /arckhe-eve/v1/info` handler.
  */
 export function resolveAgentInfoCompiledArtifactsSource(
   input: NitroArtifactsConfig,

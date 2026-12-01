@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer";
 import { setTimeout as sleep } from "node:timers/promises";
 
-import { Client } from "eve/client";
+import { Client } from "arckhe-eve/client";
 import { EveTUIRunner, MockScreen, MockUserInput } from "./lib/tui.ts";
 
 import { run, type RunOptions } from "./lib/run.ts";

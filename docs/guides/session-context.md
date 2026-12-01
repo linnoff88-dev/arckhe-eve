@@ -8,7 +8,7 @@ eve exposes runtime state through the `ctx` parameter passed to tool `execute`, 
 - `ctx.session`: session metadata, turn, auth, and parent lineage
 - `ctx.getSandbox()`: live sandbox handle for the current agent
 - `ctx.getSkill(identifier)`: handle for a named skill visible to the current agent
-- `defineState(name, initial)`: typed durable state with `get()` and `update()` (imported from `eve/context`)
+- `defineState(name, initial)`: typed durable state with `get()` and `update()` (imported from `arckhe-eve/context`)
 
 These APIs work only inside active authored runtime execution, including tools, channel event handlers, and authored hooks. They throw when called outside a managed context.
 
@@ -17,7 +17,7 @@ These APIs work only inside active authored runtime execution, including tools, 
 `ctx.session` exposes durable runtime metadata about the current execution.
 
 ```ts title="agent/tools/who_called_me.ts"
-import { defineTool } from "eve/tools";
+import { defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 
 export default defineTool({
@@ -99,7 +99,7 @@ See [Skills](../skills) for the full authoring model.
 Use `defineState` when your agent needs durable typed state that tools, hooks, and channel handlers can share. State survives workflow step boundaries. Declare the handle at module scope so every importer shares it:
 
 ```ts title="agent/lib/budget.ts"
-import { defineState } from "eve/context";
+import { defineState } from "arckhe-eve/context";
 
 interface BudgetState {
   readonly count: number;

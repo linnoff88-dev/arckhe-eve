@@ -10,9 +10,9 @@ Start the Next.js app:
 pnpm --filter web-chat-next-template dev
 ```
 
-The Next.js config uses `withEve()` from `eve/next`. In local
+The Next.js config uses `withEve()` from `arckhe-eve/next`. In local
 development it starts the app-local eve agent on a random available port and
-rewrites same-origin eve endpoints like `/eve/v1/session` to that server, so
+rewrites same-origin eve endpoints like `/arckhe-eve/v1/session` to that server, so
 the client component can use `useEveAgent()` without configuring a host.
 
 Set `EVE_BASE_URL` before starting Next.js to reuse an already-running eve
@@ -30,7 +30,7 @@ filesystem routing.
 
 ## Scaffold Source
 
-`packages/eve/src/setup/scaffold/create/web-template.ts` is generated from this app for
+`packages/arckhe-eve/src/setup/scaffold/create/web-template.ts` is generated from this app for
 `eve init --web` and `eve channels add web`. Edit this app
 first, then regenerate the scaffold module:
 

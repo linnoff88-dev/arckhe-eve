@@ -209,7 +209,7 @@ export interface TwilioVoiceConfig {
 export interface TwilioChannelConfig {
   readonly credentials?: TwilioChannelCredentials;
   /**
-   * Base route for Twilio webhooks. Defaults to `/eve/v1/twilio` and
+   * Base route for Twilio webhooks. Defaults to `/arckhe-eve/v1/twilio` and
    * mounts `/messages`, `/voice`, and `/voice/transcription` below it.
    */
   readonly route?: string;
@@ -283,7 +283,7 @@ export interface TwilioChannel extends Channel<
 /** Twilio channel factory for SMS and speech-transcribed inbound calls. */
 export function twilioChannel(config: TwilioChannelConfig): TwilioChannel {
   assertAllowFromConfigured(config);
-  const routes = buildTwilioRoutes(config.route ?? "/eve/v1/twilio");
+  const routes = buildTwilioRoutes(config.route ?? "/arckhe-eve/v1/twilio");
   const onText = config.onText ?? defaultOnText;
   const onVoice = config.onVoice ?? defaultOnVoice;
   const onVoiceTranscription = config.onVoiceTranscription ?? defaultOnVoiceTranscription;

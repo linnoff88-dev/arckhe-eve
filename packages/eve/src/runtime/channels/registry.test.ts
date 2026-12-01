@@ -24,7 +24,7 @@ function makeChannelDefinition(
     name: "test",
     sourceId: "channels/test",
     sourceKind: "module",
-    urlPath: "/eve/test",
+    urlPath: "/arckhe-eve/test",
     ...overrides,
   };
 }

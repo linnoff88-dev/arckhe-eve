@@ -1,4 +1,4 @@
-import type { HandleMessageStreamEvent, InputRequest } from "eve/client";
+import type { HandleMessageStreamEvent, InputRequest } from "arckhe-eve/client";
 
 import { theme } from "./theme.ts";
 

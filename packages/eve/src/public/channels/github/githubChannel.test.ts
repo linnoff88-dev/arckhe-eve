@@ -100,7 +100,7 @@ function makeEvent<T extends HandleMessageStreamEvent["type"]>(
 
 function signedRequest(event: string, payload: Record<string, unknown>): Request {
   const body = JSON.stringify(payload);
-  return new Request("https://example.com/eve/v1/github", {
+  return new Request("https://example.com/arckhe-eve/v1/github", {
     body,
     headers: {
       "content-type": "application/json",
@@ -114,7 +114,7 @@ function signedRequest(event: string, payload: Record<string, unknown>): Request
 
 function signedRequestWithoutGitHubHeaders(payload: Record<string, unknown>): Request {
   const body = JSON.stringify(payload);
-  return new Request("https://example.com/eve/v1/github", {
+  return new Request("https://example.com/arckhe-eve/v1/github", {
     body,
     headers: {
       "content-type": "application/json",
@@ -127,7 +127,7 @@ function signedRequestWithoutGitHubHeaders(payload: Record<string, unknown>): Re
 /** Builds a webhook request carrying a deliberately invalid HMAC signature. */
 function badlySignedRequest(event: string, payload: Record<string, unknown>): Request {
   const body = JSON.stringify(payload);
-  return new Request("https://example.com/eve/v1/github", {
+  return new Request("https://example.com/arckhe-eve/v1/github", {
     body,
     headers: {
       "content-type": "application/json",
@@ -220,7 +220,7 @@ describe("githubChannel", () => {
           action: "created",
           comment: {
             body: "@testbot help me",
-            html_url: "https://github.test/vercel/eve/issues/5#issuecomment-10",
+            html_url: "https://github.test/vercel/arckhe-eve/issues/5#issuecomment-10",
             id: 10,
             user: { id: 1, login: "octocat", type: "User" },
           },
@@ -270,7 +270,7 @@ describe("githubChannel", () => {
           action: "created",
           comment: {
             body: "@testbot help me",
-            html_url: "https://github.test/vercel/eve/issues/5#issuecomment-10",
+            html_url: "https://github.test/vercel/arckhe-eve/issues/5#issuecomment-10",
             id: 10,
             user: { id: 1, login: "octocat", type: "User" },
           },
@@ -402,7 +402,7 @@ describe("githubChannel", () => {
       ),
     );
 
-    expect(fetchMock.mock.calls[0]?.[0]).toBe("https://github.test/repos/vercel/eve/pulls/7");
+    expect(fetchMock.mock.calls[0]?.[0]).toBe("https://github.test/repos/vercel/arckhe-eve/pulls/7");
     const [payload] = send.mock.calls[0]!;
     expect(payload.context?.[0]).toContain("title: Add GitHub context");
     expect(payload.context?.[0]).toContain("head_sha: head-sha");
@@ -768,7 +768,7 @@ describe("githubChannel", () => {
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock.mock.calls[0]?.[0]).toBe(
-      "https://github.test/repos/vercel/eve/issues/5/comments",
+      "https://github.test/repos/vercel/arckhe-eve/issues/5/comments",
     );
   });
 
@@ -808,7 +808,7 @@ describe("githubChannel", () => {
     );
 
     expect(fetchMock.mock.calls.map((call) => call[0])).toEqual([
-      "https://github.test/repos/vercel/eve/issues/comments/10/reactions",
+      "https://github.test/repos/vercel/arckhe-eve/issues/comments/10/reactions",
     ]);
   });
 

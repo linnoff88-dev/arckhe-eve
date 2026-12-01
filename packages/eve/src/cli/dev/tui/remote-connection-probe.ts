@@ -74,7 +74,7 @@ export function classifyRemoteError(error: unknown, phase: RemoteProbePhase): Re
  * Confirms the target is a live eve deployment via the always-public health
  * route. Used to corroborate a missing info route before declaring a connection
  * ready, so a host that simply 404s everything is not mistaken for a degraded
- * deployment whose `/eve/v1/info` is absent.
+ * deployment whose `/arckhe-eve/v1/info` is absent.
  */
 async function probeDeploymentHealth(client: Client): Promise<boolean> {
   try {
@@ -95,7 +95,7 @@ export async function probeRemoteInfo(input: {
   const { error } = probe;
   // Inspection is best-effort: an authorized response we cannot use must not
   // block the connection, since the conversation transport does not depend on
-  // `/eve/v1/info`.
+  // `/arckhe-eve/v1/info`.
   if (
     error instanceof AgentInfoResponseError ||
     (error instanceof ClientError && error.status === 404)

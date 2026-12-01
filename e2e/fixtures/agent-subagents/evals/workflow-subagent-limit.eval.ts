@@ -1,4 +1,4 @@
-import { defineEval } from "eve/evals";
+import { defineEval } from "arckhe-eve/evals";
 
 /**
  * Workflow subagent budget: the fixture configures `maxSubagents` as 2 on the

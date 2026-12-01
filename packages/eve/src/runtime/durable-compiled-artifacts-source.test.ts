@@ -9,18 +9,18 @@ import {
 
 describe("durable compiled artifact sources", () => {
   it("preserves deployed artifact sources", () => {
-    const source = createDiskRuntimeCompiledArtifactsSource("/var/task/.eve/compile");
+    const source = createDiskRuntimeCompiledArtifactsSource("/var/task/.arckhe-eve/compile");
 
     expect(serializeDurableCompiledArtifactsSource(source)).toBe(source);
   });
 
   it("persists a logical selector and resolves it from the admitted child generation", async () => {
     const original = createDiskRuntimeCompiledArtifactsSource(
-      "/app/.eve/dev-runtime/snapshots/generation-a/source/app",
+      "/app/.arckhe-eve/dev-runtime/snapshots/generation-a/source/app",
       { durableReference: "development-generation" },
     );
     const admitted = createDiskRuntimeCompiledArtifactsSource(
-      "/app/.eve/dev-runtime/snapshots/generation-b/source/app",
+      "/app/.arckhe-eve/dev-runtime/snapshots/generation-b/source/app",
     );
     const durable = serializeDurableCompiledArtifactsSource(original);
 
@@ -38,7 +38,7 @@ describe("durable compiled artifact sources", () => {
     // A custom World's deliveries never install a generation context, so
     // its payloads must pin their exact snapshot instead of a selector.
     const source = createDiskRuntimeCompiledArtifactsSource(
-      "/app/.eve/dev-runtime/snapshots/generation-a/source/app",
+      "/app/.arckhe-eve/dev-runtime/snapshots/generation-a/source/app",
       { moduleMapLoaderPath: "/pkg/loader.ts", sandboxAppRoot: "/app" },
     );
 
@@ -49,7 +49,7 @@ describe("durable compiled artifact sources", () => {
 
   it("rejects resolving a logical selector outside a generation-bound delivery", () => {
     const durable = serializeDurableCompiledArtifactsSource(
-      createDiskRuntimeCompiledArtifactsSource("/app/.eve/dev-runtime/snapshots/g/source/app", {
+      createDiskRuntimeCompiledArtifactsSource("/app/.arckhe-eve/dev-runtime/snapshots/g/source/app", {
         durableReference: "development-generation",
       }),
     );

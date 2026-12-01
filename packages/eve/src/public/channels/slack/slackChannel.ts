@@ -365,7 +365,7 @@ export interface SlackChannelConfig {
   readonly credentials?: SlackChannelCredentials;
   readonly botName?: string;
 
-  /** Override the default webhook route path (`/eve/v1/slack`). */
+  /** Override the default webhook route path (`/arckhe-eve/v1/slack`). */
   readonly route?: string;
 
   /**

@@ -3321,7 +3321,7 @@ describe("createToolLoopHarness", () => {
   });
 
   it("surfaces a terminal model-call error to the parent as a failed task result", async () => {
-    // Regression test for https://github.com/vercel/eve/issues/412 — a
+    // Regression test for https://github.com/vercel/arckhe-eve/issues/412 — a
     // delegated subagent runs in task mode; when its model id does not
     // resolve (terminal 404), the failure must reach the parent as an
     // error result, not a successful empty output.

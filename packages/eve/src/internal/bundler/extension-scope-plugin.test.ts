@@ -21,27 +21,27 @@ describe("createExtensionScopePlugin (path containment)", () => {
     expect(createExtensionScopePlugin([])).toBeNull();
   });
 
-  it("redirects eve/context to a namespaced shim for extension-owned importers", () => {
-    const id = pathPlugin().resolveId("eve/context", "/pkg/crm/extension/tools/budget.ts");
+  it("redirects arckhe-eve/context to a namespaced shim for extension-owned importers", () => {
+    const id = pathPlugin().resolveId("arckhe-eve/context", "/pkg/crm/extension/tools/budget.ts");
     expect(id).toBe("\0eve-ext-scope:context:acme-crm");
   });
 
-  it("redirects eve/extension to a namespaced shim for extension-owned importers", () => {
-    const id = pathPlugin().resolveId("eve/extension", "/pkg/crm/extension/config.ts");
+  it("redirects arckhe-eve/extension to a namespaced shim for extension-owned importers", () => {
+    const id = pathPlugin().resolveId("arckhe-eve/extension", "/pkg/crm/extension/config.ts");
     expect(id).toBe("\0eve-ext-scope:extension:acme-crm");
   });
 
   it("ignores importers outside every extension source root", () => {
-    expect(pathPlugin().resolveId("eve/context", "/app/agent/tools/local.ts")).toBeUndefined();
+    expect(pathPlugin().resolveId("arckhe-eve/context", "/app/agent/tools/local.ts")).toBeUndefined();
   });
 
   it("does not redirect a sibling directory that shares the source-root prefix", () => {
-    expect(pathPlugin().resolveId("eve/context", "/pkg/crm/extras/tool.ts")).toBeUndefined();
+    expect(pathPlugin().resolveId("arckhe-eve/context", "/pkg/crm/extras/tool.ts")).toBeUndefined();
   });
 
   it("only intercepts the scoped framework modules", () => {
     expect(
-      pathPlugin().resolveId("eve/tools", "/pkg/crm/extension/tools/budget.ts"),
+      pathPlugin().resolveId("arckhe-eve/tools", "/pkg/crm/extension/tools/budget.ts"),
     ).toBeUndefined();
     expect(pathPlugin().resolveId("zod", "/pkg/crm/extension/tools/budget.ts")).toBeUndefined();
   });
@@ -51,22 +51,22 @@ describe("createFixedNamespaceScopePlugin (dev per-module)", () => {
   it("scopes every non-virtual importer to the fixed namespace", () => {
     const plugin = createFixedNamespaceScopePlugin("acme-crm");
     // The importer path is irrelevant in fixed mode.
-    expect(plugin.resolveId("eve/context", "/anywhere/on/disk/tool.ts")).toBe(
+    expect(plugin.resolveId("arckhe-eve/context", "/anywhere/on/disk/tool.ts")).toBe(
       "\0eve-ext-scope:context:acme-crm",
     );
-    expect(plugin.resolveId("eve/extension", "/anywhere/config.ts")).toBe(
+    expect(plugin.resolveId("arckhe-eve/extension", "/anywhere/config.ts")).toBe(
       "\0eve-ext-scope:extension:acme-crm",
     );
   });
 
   it("never re-enters through virtual shim importers", () => {
     const plugin = createFixedNamespaceScopePlugin("acme-crm");
-    expect(plugin.resolveId("eve/context", "\0eve-ext-scope:context:acme-crm")).toBeUndefined();
+    expect(plugin.resolveId("arckhe-eve/context", "\0eve-ext-scope:context:acme-crm")).toBeUndefined();
   });
 
   it("only intercepts the scoped framework modules", () => {
     const plugin = createFixedNamespaceScopePlugin("acme-crm");
-    expect(plugin.resolveId("eve/tools", "/anywhere/tool.ts")).toBeUndefined();
+    expect(plugin.resolveId("arckhe-eve/tools", "/anywhere/tool.ts")).toBeUndefined();
   });
 });
 
@@ -76,7 +76,7 @@ describe("shim baking (shared)", () => {
       "\0eve-ext-scope:context:acme-crm",
     );
     expect(shim?.code).toContain(
-      `import { defineState as __eveScopedDefineState } from "eve/context"`,
+      `import { defineState as __eveScopedDefineState } from "arckhe-eve/context"`,
     );
     expect(shim?.code).toContain(`__eveScopedDefineState("acme-crm" + "." + name, initial)`);
   });
@@ -85,7 +85,7 @@ describe("shim baking (shared)", () => {
     const shim = createFixedNamespaceScopePlugin("acme-crm").load(
       "\0eve-ext-scope:extension:acme-crm",
     );
-    expect(shim?.code).toContain(`from "eve/extension"`);
+    expect(shim?.code).toContain(`from "arckhe-eve/extension"`);
     expect(shim?.code).toContain(`export function defineExtension(options, namespace)`);
     expect(shim?.code).toContain(`namespace === undefined ? "acme-crm" : namespace`);
   });

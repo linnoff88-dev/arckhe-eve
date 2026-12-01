@@ -1,11 +1,11 @@
 # Nuxt with eve demo
 
-A Nuxt 4 app with an embedded eve agent, integrated through the `eve/nuxt`
+A Nuxt 4 app with an embedded eve agent, integrated through the `arckhe-eve/nuxt`
 module:
 
 ```ts
 export default defineNuxtConfig({
-  modules: ["eve/nuxt"],
+  modules: ["arckhe-eve/nuxt"],
 });
 ```
 

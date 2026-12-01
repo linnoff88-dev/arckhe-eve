@@ -1,6 +1,6 @@
-const SESSION_API_PATH = "/eve/v1/session";
-const SESSION_STREAM_ROUTE_PREFIX = "/eve/v1/session";
-const INFO_API_PATH = "/eve/v1/info";
+const SESSION_API_PATH = "/arckhe-eve/v1/session";
+const SESSION_STREAM_ROUTE_PREFIX = "/arckhe-eve/v1/session";
+const INFO_API_PATH = "/arckhe-eve/v1/info";
 
 function createSessionContinuePath(sessionId: string): string {
   return `${SESSION_API_PATH}/${encodeURIComponent(sessionId)}`;
@@ -581,8 +581,8 @@ export async function loadAgentInformation(): Promise<AgentInformation> {
 /**
  * Starts or resumes one message turn. When `sessionId` and
  * `continuationToken` are both present the call resumes that session via
- * `POST /eve/v1/session/:sessionId`; otherwise it opens a new session via
- * `POST /eve/v1/session`.
+ * `POST /arckhe-eve/v1/session/:sessionId`; otherwise it opens a new session via
+ * `POST /arckhe-eve/v1/session`.
  */
 export async function sendMessage(input: SendMessageInput): Promise<SentMessageResult> {
   const isContinue =

@@ -118,7 +118,7 @@ const sandbox = source.extend({
   sourceHash: z.string().optional(),
 });
 
-/** Runtime contract for the complete `/eve/v1/info` response. */
+/** Runtime contract for the complete `/arckhe-eve/v1/info` response. */
 export const AgentInfoResultSchema = z.object({
   agent: z.object({
     agentRoot: z.string(),

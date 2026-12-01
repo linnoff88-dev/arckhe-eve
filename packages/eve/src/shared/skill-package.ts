@@ -57,7 +57,7 @@ export function normalizeSkillPackage(input: NamedSkillDefinition): Materializab
 /**
  * Writes a normalized package under a compiled workspace resource node root.
  *
- * For a `rootPath` of `.eve/compile/workspace-resources/__root__` and a skill
+ * For a `rootPath` of `.arckhe-eve/compile/workspace-resources/__root__` and a skill
  * named `research`, files land under `skills/research/`.
  */
 export async function writeSkillPackageDirectory(input: {

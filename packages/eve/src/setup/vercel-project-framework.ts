@@ -28,10 +28,10 @@ interface EveFrameworkIntegration {
 }
 
 const EVE_FRAMEWORK_INTEGRATIONS: Readonly<Record<string, EveFrameworkIntegration>> = {
-  nextjs: { label: "Next.js", importSpecifier: "eve/next" },
-  nuxt: { label: "Nuxt", importSpecifier: "eve/nuxt" },
-  nuxtjs: { label: "Nuxt", importSpecifier: "eve/nuxt" },
-  sveltekit: { label: "SvelteKit", importSpecifier: "eve/sveltekit" },
+  nextjs: { label: "Next.js", importSpecifier: "arckhe-eve/next" },
+  nuxt: { label: "Nuxt", importSpecifier: "arckhe-eve/nuxt" },
+  nuxtjs: { label: "Nuxt", importSpecifier: "arckhe-eve/nuxt" },
+  sveltekit: { label: "SvelteKit", importSpecifier: "arckhe-eve/sveltekit" },
 };
 
 const FRAMEWORK_INTEGRATION_SOURCE_EXTENSIONS = new Set([

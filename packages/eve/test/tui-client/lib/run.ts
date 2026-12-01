@@ -28,7 +28,7 @@ export interface RunEnvironmentContext {
  * Orchestrates one smoke test:
  *
  * 1. Resolves the named agent as a local smoke-test target.
- * 2. The local target waits for `/eve/v1/health` and verifies `/eve/v1/info`
+ * 2. The local target waits for `/arckhe-eve/v1/health` and verifies `/arckhe-eve/v1/info`
  *    identifies the requested app.
  * 3. Invokes `fn` with the resolved target.
  * 4. Tears the server down whether `fn` resolved or threw.

@@ -1,5 +1,5 @@
-import { defineTool, defineBashTool } from "eve/tools";
-import { never } from "eve/tools/approval";
+import { defineTool, defineBashTool } from "arckhe-eve/tools";
+import { never } from "arckhe-eve/tools/approval";
 
 /**
  * Bash tool exposed to the model for the sandbox-bootstrap smoke

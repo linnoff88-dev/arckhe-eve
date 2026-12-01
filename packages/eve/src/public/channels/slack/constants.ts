@@ -4,4 +4,4 @@
  * exact path or Connect-forwarded Slack events 404 against the eve
  * framework router.
  */
-export const SLACK_CHANNEL_DEFAULT_ROUTE = "/eve/v1/slack";
+export const SLACK_CHANNEL_DEFAULT_ROUTE = "/arckhe-eve/v1/slack";

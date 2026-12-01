@@ -1,6 +1,6 @@
 <script lang="ts">
   import { tick } from "svelte";
-  import { useEveAgent, type EveMessagePart } from "eve/svelte";
+  import { useEveAgent, type EveMessagePart } from "arckhe-eve/svelte";
 
   import ReasoningBlock from "$lib/ReasoningBlock.svelte";
   import StatusDot from "$lib/StatusDot.svelte";

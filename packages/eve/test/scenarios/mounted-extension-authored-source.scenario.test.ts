@@ -41,14 +41,14 @@ describe("mounted extension via authored-source loader", () => {
         })}\n`,
         "node_modules/@acme/crm/extension/_manifest.json": compatibilityManifest,
         "node_modules/@acme/crm/extension/extension.mjs": [
-          'import { defineExtension } from "eve/extension";',
+          'import { defineExtension } from "arckhe-eve/extension";',
           // Minimal pass-through Standard Schema — this scenario tests binding, not validation.
           "const config = { '~standard': { version: 1, vendor: 'scenario', validate: (value) => ({ value }) } };",
           "export default defineExtension({ config });",
           "",
         ].join("\n"),
         "node_modules/@acme/crm/extension/tools/crm_echo.mjs": [
-          'import { defineTool } from "eve/tools";',
+          'import { defineTool } from "arckhe-eve/tools";',
           'import extension from "../extension.mjs";',
           "export default defineTool({",
           '  description: "Echo the configured API key.",',

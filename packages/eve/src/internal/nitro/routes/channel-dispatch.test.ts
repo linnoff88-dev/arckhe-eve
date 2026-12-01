@@ -27,9 +27,9 @@ const mockedReadVercelProjectLink = vi.mocked(readVercelProjectLink);
 const runtime = {} as Runtime;
 const DEVELOPMENT_ARTIFACTS_CONFIG = {
   appRoot: "/app/agent",
-  devRuntimeArtifactsPointerPath: "/app/agent/.eve/dev-runtime/current.json",
+  devRuntimeArtifactsPointerPath: "/app/agent/.arckhe-eve/dev-runtime/current.json",
   kind: "development",
-  moduleMapLoaderPath: "/eve/src/internal/authored-module-map-loader.ts",
+  moduleMapLoaderPath: "/arckhe-eve/src/internal/authored-module-map-loader.ts",
 } as const;
 
 function createDeferred<T>() {
@@ -85,7 +85,7 @@ describe("dispatchChannelRequest", () => {
           name: "eve",
           sourceId: "channel-eve",
           sourceKind: "module",
-          urlPath: "/eve/v1/session",
+          urlPath: "/arckhe-eve/v1/session",
         } satisfies ResolvedChannelDefinition,
       ],
       runtime,
@@ -93,12 +93,12 @@ describe("dispatchChannelRequest", () => {
 
     const response = await dispatchChannelRequest(
       createEvent({ waitUntil: vi.fn() }),
-      "POST /eve/v1/session",
+      "POST /arckhe-eve/v1/session",
       DEVELOPMENT_ARTIFACTS_CONFIG,
     );
     const nextResponse = await dispatchChannelRequest(
       createEvent({ waitUntil: vi.fn() }),
-      "POST /eve/v1/session",
+      "POST /arckhe-eve/v1/session",
       DEVELOPMENT_ARTIFACTS_CONFIG,
     );
 

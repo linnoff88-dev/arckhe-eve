@@ -1,4 +1,4 @@
-import { defineEval } from "eve/evals";
+import { defineEval } from "arckhe-eve/evals";
 
 import { GUARDED_ECHO_TOKEN } from "./shared";
 

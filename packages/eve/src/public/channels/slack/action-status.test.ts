@@ -28,7 +28,7 @@ describe("describeActionRequest", () => {
     expect(
       describeActionRequest(
         toolCall("read_file", {
-          filePath: "/workspace/eve/packages/eve/src/runtime/actions/executor-registry.ts",
+          filePath: "/workspace/arckhe-eve/packages/arckhe-eve/src/runtime/actions/executor-registry.ts",
         }),
       ),
     ).toBe("read_file actions/executor-registry.ts");

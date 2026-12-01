@@ -3,12 +3,12 @@ import { describe, expect, it, vi } from "vitest";
 import { ensureBuiltCli, runEveCli } from "../bin/eve.js";
 
 const bootstrapOptions = {
-  cliEntrypointPath: "/workspace/packages/eve/dist/src/cli/run.js",
+  cliEntrypointPath: "/workspace/packages/arckhe-eve/dist/src/cli/run.js",
   packageRoot: "/workspace/packages/eve",
   postBuildScriptPaths: [
-    "/workspace/packages/eve/scripts/copy-compiled-assets.mjs",
-    "/workspace/packages/eve/scripts/copy-docs.mjs",
-    "/workspace/packages/eve/scripts/stamp-version-tokens.mjs",
+    "/workspace/packages/arckhe-eve/scripts/copy-compiled-assets.mjs",
+    "/workspace/packages/arckhe-eve/scripts/copy-docs.mjs",
+    "/workspace/packages/arckhe-eve/scripts/stamp-version-tokens.mjs",
   ],
   tscCliPath: "/workspace/node_modules/typescript/bin/tsc",
 };
@@ -106,7 +106,7 @@ describe("eve CLI bootstrap", () => {
     });
 
     expect(runCommand).not.toHaveBeenCalled();
-    expect(importModule).toHaveBeenCalledWith("file:///workspace/packages/eve/dist/src/cli/run.js");
+    expect(importModule).toHaveBeenCalledWith("file:///workspace/packages/arckhe-eve/dist/src/cli/run.js");
     expect(runCli).toHaveBeenCalledWith(["info"]);
   });
 
@@ -165,7 +165,7 @@ describe("eve CLI bootstrap", () => {
         cwd: bootstrapOptions.packageRoot,
       },
     );
-    expect(importModule).toHaveBeenCalledWith("file:///workspace/packages/eve/dist/src/cli/run.js");
+    expect(importModule).toHaveBeenCalledWith("file:///workspace/packages/arckhe-eve/dist/src/cli/run.js");
     expect(runCli).toHaveBeenCalledWith(["build"]);
   });
 
@@ -219,7 +219,7 @@ describe("eve CLI bootstrap", () => {
         cwd: bootstrapOptions.packageRoot,
       },
     );
-    expect(importModule).toHaveBeenCalledWith("file:///workspace/packages/eve/dist/src/cli/run.js");
+    expect(importModule).toHaveBeenCalledWith("file:///workspace/packages/arckhe-eve/dist/src/cli/run.js");
     expect(runCli).toHaveBeenCalledWith(["dev"]);
   });
 
@@ -244,7 +244,7 @@ describe("eve CLI bootstrap", () => {
     expect(getLatestBuildInputMtimeMs).not.toHaveBeenCalled();
     expect(getPathMtimeMs).not.toHaveBeenCalled();
     expect(runCommand).not.toHaveBeenCalled();
-    expect(importModule).toHaveBeenCalledWith("file:///workspace/packages/eve/dist/src/cli/run.js");
+    expect(importModule).toHaveBeenCalledWith("file:///workspace/packages/arckhe-eve/dist/src/cli/run.js");
     expect(runCli).toHaveBeenCalledWith(["info"]);
   });
 

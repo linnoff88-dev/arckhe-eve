@@ -6,12 +6,12 @@ import {
   defineInteractiveAuthorization,
   defineMcpClientConnection,
   type McpClientConnectionDefinition,
-} from "eve/connections";
+} from "arckhe-eve/connections";
 
 /**
  * Smoke-test fixture: a user-principal MCP client connection that
  * drives a real OAuth 2.1 + PKCE flow against an external IdP. Used
- * by `packages/eve/test/tui-client/tui-connection-auth-user.ts` to prove the
+ * by `packages/arckhe-eve/test/tui-client/tui-connection-auth-user.ts` to prove the
  * `authorization.*` lifecycle end-to-end through the live
  * runtime, with an actual token exchange.
  *
@@ -61,7 +61,7 @@ const pendingTokenExchanges = new Map<string, Promise<string>>();
 /**
  * Module-level cache of `principalId → access_token`. The runtime's
  * built-in cache is per-step (see
- * `packages/eve/src/runtime/connections/authorization-tokens.ts:7-9`),
+ * `packages/arckhe-eve/src/runtime/connections/authorization-tokens.ts:7-9`),
  * so cross-step reuse is the connection author's responsibility, in
  * production via a refresh-token grant or upstream provider cache. For
  * the smoke we just hold the token in memory keyed by the resolved

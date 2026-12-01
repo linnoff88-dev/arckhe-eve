@@ -69,7 +69,7 @@ describe("resolveDevelopmentClientOptions", () => {
     expect(options.auth).toBeUndefined();
 
     const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(null));
-    await new Client(options).fetch("/eve/v1/info");
+    await new Client(options).fetch("/arckhe-eve/v1/info");
 
     const headers = new Headers(fetchMock.mock.calls[0]?.[1]?.headers);
     expect(headers.get("authorization")).toBe("Basic dGVzdDpzZWNyZXQ=");
@@ -87,7 +87,7 @@ describe("resolveDevelopmentClientOptions", () => {
     });
 
     const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(null));
-    await new Client(options).fetch("/eve/v1/info");
+    await new Client(options).fetch("/arckhe-eve/v1/info");
 
     const headers = new Headers(fetchMock.mock.calls[0]?.[1]?.headers);
     expect(headers.get("authorization")).toBe("Bearer user-oidc-token");

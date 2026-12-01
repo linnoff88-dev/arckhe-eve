@@ -25,7 +25,7 @@ Unless you configure stricter controls, eve agents may operate with permissive s
 - Markdown-first authoring for instructions and procedures
 - TypeScript where typed runtime behavior matters
 - Durable message runs and follow-up turns
-- Inspectable compiled artifacts under `.eve/`
+- Inspectable compiled artifacts under `.arckhe-eve/`
 - Per-agent sandbox with optional authored overrides
 - A stable HTTP protocol with explicit `continuationToken` and `sessionId` contracts
 - A runtime model that keeps channels, harnesses, and workflow execution separate
@@ -58,22 +58,22 @@ Every authored directory has a typed helper. Import each from the matching subpa
 | Helper                                                                                                              | Subpath                               | Authored Location                                |
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------ |
 | `defineAgent(...)`                                                                                                  | `eve`                                 | `agent.ts`, `subagents/<id>/agent.ts`            |
-| `defineInstructions(...)`                                                                                           | `eve/instructions`                    | `instructions.ts` (or `instructions.md`)         |
-| `defineTool(...)`, `defineBashTool(...)`, `defineReadFileTool(...)`, `defineWriteFileTool(...)`, `disableTool(...)` | `eve/tools`                           | `tools/<name>.ts`                                |
-| `defineSkill(...)`, `getSkill(...)`                                                                                 | `eve/skills`                          | `skills/<name>.ts` (or `skills/<name>.md`)       |
-| `defineHook(...)`                                                                                                   | `eve/hooks`                           | `hooks/<slug>.ts`                                |
-| `defineChannel(...)`, `POST`, `GET`                                                                                 | `eve/channels`                        | `channels/<name>.ts`                             |
-| `eveChannel(...)`, `slackChannel(...)`, `vercelOidc(...)`                                                           | `eve/channels/eve`, `/slack`, `/auth` | reused from `channels/<name>.ts`                 |
-| `defineSandbox(...)`                                                                                                | `eve/sandbox`                         | `sandbox.ts` (or `sandbox/sandbox.ts`)           |
-| `defineSchedule(...)`                                                                                               | `eve/schedules`                       | `schedules/<name>.ts` (or `schedules/<name>.md`) |
-| `defineEval(...)`, `defineEvalConfig(...)`                                                                          | `eve/evals`                           | `evals/<name>.eval.ts`, `evals/evals.config.ts`  |
+| `defineInstructions(...)`                                                                                           | `arckhe-eve/instructions`                    | `instructions.ts` (or `instructions.md`)         |
+| `defineTool(...)`, `defineBashTool(...)`, `defineReadFileTool(...)`, `defineWriteFileTool(...)`, `disableTool(...)` | `arckhe-eve/tools`                           | `tools/<name>.ts`                                |
+| `defineSkill(...)`, `getSkill(...)`                                                                                 | `arckhe-eve/skills`                          | `skills/<name>.ts` (or `skills/<name>.md`)       |
+| `defineHook(...)`                                                                                                   | `arckhe-eve/hooks`                           | `hooks/<slug>.ts`                                |
+| `defineChannel(...)`, `POST`, `GET`                                                                                 | `arckhe-eve/channels`                        | `channels/<name>.ts`                             |
+| `eveChannel(...)`, `slackChannel(...)`, `vercelOidc(...)`                                                           | `arckhe-eve/channels/eve`, `/slack`, `/auth` | reused from `channels/<name>.ts`                 |
+| `defineSandbox(...)`                                                                                                | `arckhe-eve/sandbox`                         | `sandbox.ts` (or `sandbox/sandbox.ts`)           |
+| `defineSchedule(...)`                                                                                               | `arckhe-eve/schedules`                       | `schedules/<name>.ts` (or `schedules/<name>.md`) |
+| `defineEval(...)`, `defineEvalConfig(...)`                                                                          | `arckhe-eve/evals`                           | `evals/<name>.eval.ts`, `evals/evals.config.ts`  |
 
 Runtime accessors live on the subpath that owns the concern:
 
-- `getSession()` — current session, turn, auth, parent lineage (`eve/context`)
-- `getSandbox()` — live sandbox handle for the current agent (`eve/sandbox`)
-- `getSkill(identifier)` — handle for a named skill visible to the current agent (`eve/skills`)
-- `getContext(key)`, `requireContext(key)`, `hasContext(key)`, `setContext(key)`, `ensureContext(key, factory)` — unified context helpers (`eve/context`)
+- `getSession()` — current session, turn, auth, parent lineage (`arckhe-eve/context`)
+- `getSandbox()` — live sandbox handle for the current agent (`arckhe-eve/sandbox`)
+- `getSkill(identifier)` — handle for a named skill visible to the current agent (`arckhe-eve/skills`)
+- `getContext(key)`, `requireContext(key)`, `hasContext(key)`, `setContext(key)`, `ensureContext(key, factory)` — unified context helpers (`arckhe-eve/context`)
 
 The complete API reference, including types and lower-level runtime primitives, is in the [TypeScript API documentation](https://eve.dev/docs/reference/typescript-api).
 
@@ -88,7 +88,7 @@ You are a weather-focused assistant. Be concise, accurate, and explicit when you
 `agent/tools/get_weather.ts`
 
 ```ts
-import { defineTool } from "eve/tools";
+import { defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 
 export default defineTool({
@@ -132,7 +132,7 @@ CLI commands:
 
 - `eve init <name>` — create a new agent
 - `eve info` — discovery results and compiled artifacts
-- `eve build` — compile `.eve/` and build the host output
+- `eve build` — compile `.arckhe-eve/` and build the host output
 - `eve start` — serve the built `.output/` app
 - `eve dev` — start the local runtime and REPL
 - `eve extension init <name>` — create a new extension package
@@ -144,7 +144,7 @@ eve is built to be durable. The runtime is Nitro + Workflows. Read the [deployme
 
 ## Read Next
 
-These files ship inside the installed package at `node_modules/eve/docs/`:
+These files ship inside the installed package at `node_modules/arckhe-eve/docs/`:
 
 - [Full docs index](https://eve.dev/docs) — recommended entry point
 - [Getting Started](https://eve.dev/docs/getting-started) — install, scaffold, and run locally
@@ -174,4 +174,4 @@ That split is why the public HTTP protocol separates two distinct identifiers:
 
 ## Changelog
 
-See [`./CHANGELOG.md`](./CHANGELOG.md) for the release history. The changelog ships inside the published package so agents can read it directly from `node_modules/eve/CHANGELOG.md` to evaluate upgrades.
+See [`./CHANGELOG.md`](./CHANGELOG.md) for the release history. The changelog ships inside the published package so agents can read it directly from `node_modules/arckhe-eve/CHANGELOG.md` to evaluate upgrades.

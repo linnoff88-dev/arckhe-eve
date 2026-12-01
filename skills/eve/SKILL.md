@@ -16,10 +16,10 @@ skill for guidance — always read the bundled docs, which match the installed
 version exactly:
 
 ```
-node_modules/eve/docs/
+node_modules/arckhe-eve/docs/
 ```
 
-Start with `node_modules/eve/docs/README.md`. It contains the full
+Start with `node_modules/arckhe-eve/docs/README.md`. It contains the full
 index and recommended reading order. Before writing any eve code, read the
 relevant guide there first.
 

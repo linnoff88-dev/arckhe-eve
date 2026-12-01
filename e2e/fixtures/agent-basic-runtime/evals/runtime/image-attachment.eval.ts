@@ -1,6 +1,6 @@
 import { join } from "node:path";
 
-import { defineEval } from "eve/evals";
+import { defineEval } from "arckhe-eve/evals";
 
 /**
  * Core session-route runtime behavior: multimodal attachments.

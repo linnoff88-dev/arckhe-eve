@@ -68,10 +68,10 @@ describe("createCompiledModuleMapSource", () => {
     });
 
     expect(source).toContain(
-      'import * as module_0 from "file:///G:/projects/eve/apps/fixtures/kitchen-sink-fixture/agent/tools/echo.ts";',
+      'import * as module_0 from "file:///G:/projects/arckhe-eve/apps/fixtures/kitchen-sink-fixture/agent/tools/echo.ts";',
     );
     expect(source).not.toContain(
-      '"G:/projects/eve/apps/fixtures/kitchen-sink-fixture/agent/tools/echo.ts"',
+      '"G:/projects/arckhe-eve/apps/fixtures/kitchen-sink-fixture/agent/tools/echo.ts"',
     );
     expect(source).toContain(`"${ROOT_COMPILED_AGENT_NODE_ID}"`);
   });
@@ -158,7 +158,7 @@ describe("collectModuleRefsForManifest", () => {
           logicalPath: "subagents/weather.ts",
           name: "weather",
           nodeId: "subagents/weather.ts",
-          path: "/eve/v1/session",
+          path: "/arckhe-eve/v1/session",
           rootPath: "/agent",
           sourceId: "subagents/weather.ts",
           sourceKind: "module",

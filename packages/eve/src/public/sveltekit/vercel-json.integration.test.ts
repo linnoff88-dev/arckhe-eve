@@ -44,8 +44,8 @@ describe("ensureEveVercelJson", () => {
       },
       rewrites: [
         {
-          source: "/eve/v1/:path*",
-          destination: `${EVE_SVELTEKIT_SERVICE_PREFIX}/eve/v1/:path*`,
+          source: "/arckhe-eve/v1/:path*",
+          destination: `${EVE_SVELTEKIT_SERVICE_PREFIX}/arckhe-eve/v1/:path*`,
         },
       ],
     });
@@ -104,8 +104,8 @@ describe("ensureEveVercelJson", () => {
       },
       rewrites: [
         {
-          source: "/eve/v1/:path*",
-          destination: "/private/agent/eve/v1/:path*",
+          source: "/arckhe-eve/v1/:path*",
+          destination: "/private/agent/arckhe-eve/v1/:path*",
         },
       ],
     };
@@ -144,8 +144,8 @@ describe("ensureEveVercelJson", () => {
       },
       rewrites: [
         {
-          source: "/eve/v1/:path*",
-          destination: `${EVE_SVELTEKIT_SERVICE_PREFIX}/eve/v1/:path*`,
+          source: "/arckhe-eve/v1/:path*",
+          destination: `${EVE_SVELTEKIT_SERVICE_PREFIX}/arckhe-eve/v1/:path*`,
         },
       ],
     });

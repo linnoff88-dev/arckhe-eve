@@ -85,7 +85,7 @@ gather evidence first, then answer.`,
     NavIcon: IconWorkflow,
     description:
       "Drop a TypeScript file in tools/ and the model can call it — the filename becomes the tool name, no registration required.",
-    code: `import { defineTool } from "eve/tools";
+    code: `import { defineTool } from "arckhe-eve/tools";
 import z from "zod";
 
 export default defineTool({
@@ -111,7 +111,7 @@ export default defineTool({
     description:
       "Every agent includes an isolated sandbox. Add sandbox/sandbox.ts to swap in any backend or customize its setup.",
     code: `import { defineSandbox } from
-  "eve/sandbox";
+  "arckhe-eve/sandbox";
 
 export default defineSandbox({
   async bootstrap({ sandbox }) {
@@ -129,7 +129,7 @@ export default defineSandbox({
     NavIcon: IconMessage,
     description: "Add channel files to use the same agent in Slack, Discord, Teams, or the web.",
     code: `import { slackChannel } from
-  "eve/channels/slack";
+  "arckhe-eve/channels/slack";
 
 export default slackChannel({
   botName: "my-agent",
@@ -144,7 +144,7 @@ export default slackChannel({
     description:
       "Connections handle auth for services like GitHub, Stripe, and Linear, so tools can call them without managing tokens.",
     code: `import { defineMcpClientConnection }
-  from "eve/connections";
+  from "arckhe-eve/connections";
 
 export default defineMcpClientConnection({
   url: "https://mcp.linear.app/mcp",

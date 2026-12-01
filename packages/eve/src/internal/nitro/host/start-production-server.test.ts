@@ -116,7 +116,7 @@ describe("startProductionServer", () => {
       },
     );
     expect(globalThis.fetch).toHaveBeenCalledWith(
-      "http://127.0.0.1:4321/eve/v1/health",
+      "http://127.0.0.1:4321/arckhe-eve/v1/health",
       expect.any(Object),
     );
 

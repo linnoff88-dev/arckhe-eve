@@ -16,7 +16,7 @@ import {
 // declarations with TypeScript, so these publishing-contract checks are scenario tier.
 async function createExtensionPackage(pkg?: Record<string, unknown>): Promise<string> {
   const root = await mkdtemp(join(tmpdir(), "eve-ext-scenario-"));
-  const evePackageRoot = dirname(createRequire(import.meta.url).resolve("eve/package.json"));
+  const evePackageRoot = dirname(createRequire(import.meta.url).resolve("arckhe-eve/package.json"));
   await writeFile(
     join(root, "package.json"),
     JSON.stringify({
@@ -34,7 +34,7 @@ async function createExtensionPackage(pkg?: Record<string, unknown>): Promise<st
   await mkdir(join(root, "extension", "tools"), { recursive: true });
   await writeFile(
     join(root, "extension", "extension.ts"),
-    'import { defineExtension } from "eve/extension";\nexport default defineExtension();\n',
+    'import { defineExtension } from "arckhe-eve/extension";\nexport default defineExtension();\n',
     "utf8",
   );
   await writeFile(
@@ -67,7 +67,7 @@ describe("extension build output", () => {
     const index = await readFile(join(outDir, "index.mjs"), "utf8");
     expect(index).toMatch(/from\s+["']\.\/extension\/extension\.mjs["']/);
 
-    // `eve/*` stays external so the mount resolves to the consumer's eve.
+    // `arckhe-eve/*` stays external so the mount resolves to the consumer's eve.
     const extensionModule = await readFile(join(outDir, "extension", "extension.mjs"), "utf8");
     expect(extensionModule).toMatch(/from\s+["']eve\/extension["']/);
 
@@ -138,7 +138,7 @@ describe("extension build output", () => {
     await writeFile(
       join(root, "extension", "hooks", "audit.ts"),
       [
-        'import { defineHook } from "eve/hooks";',
+        'import { defineHook } from "arckhe-eve/hooks";',
         "",
         "export default defineHook({",
         "  events: {",
@@ -166,7 +166,7 @@ describe("extension build output", () => {
     await writeFile(
       join(root, "extension", "extension.ts"),
       [
-        'import { defineExtension } from "eve/extension";',
+        'import { defineExtension } from "arckhe-eve/extension";',
         'const config = { "~standard": { version: 1, vendor: "test", validate: (value: unknown) => ({ value }) } } as const;',
         "export default defineExtension({ config });",
         "",
@@ -177,7 +177,7 @@ describe("extension build output", () => {
     await writeFile(
       join(root, "extension", "lib", "budget.ts"),
       [
-        'import { defineState as state } from "eve/context";',
+        'import { defineState as state } from "arckhe-eve/context";',
         'export const budget = state("budget", () => 1);',
         "",
       ].join("\n"),
@@ -186,7 +186,7 @@ describe("extension build output", () => {
     await writeFile(
       join(root, "extension", "tools", "crm_search.ts"),
       [
-        'import { defineDynamic, defineTool } from "eve/tools";',
+        'import { defineDynamic, defineTool } from "arckhe-eve/tools";',
         "export default defineDynamic({",
         "  events: {",
         '    "session.started": async () => defineTool({',
@@ -235,7 +235,7 @@ describe("extension build output", () => {
       join(outDir, "extension", "tools", "crm_search.d.ts"),
       "utf8",
     );
-    expect(dynamicToolDeclaration).toContain('import("eve/tools").DynamicSentinel');
+    expect(dynamicToolDeclaration).toContain('import("arckhe-eve/tools").DynamicSentinel');
     expect(dynamicToolDeclaration).not.toContain("node_modules");
     expect(
       await readFile(

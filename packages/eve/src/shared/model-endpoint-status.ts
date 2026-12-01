@@ -1,7 +1,7 @@
 /**
  * How the agent reaches its model and whether it's ready: the build-time
  * {@link ModelRouting} composed with runtime credential presence. A client (the
- * dev TUI status bar, or any other consumer of `/eve/v1/info`) shows and gates
+ * dev TUI status bar, or any other consumer of `/arckhe-eve/v1/info`) shows and gates
  * on three states:
  *
  * - `external`: a direct provider endpoint, not the gateway. eve makes no

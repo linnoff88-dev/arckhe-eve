@@ -31,7 +31,7 @@ describe("development sandbox prewarm coordination", () => {
     const prewarm = createDeferred<void>();
     mocks.prewarmAppSandboxes.mockReturnValueOnce(prewarm.promise);
     const appRoot = "/tmp/eve-app";
-    const snapshotRoot = "/tmp/eve-app/.eve/dev-runtime/snapshots/current";
+    const snapshotRoot = "/tmp/eve-app/.arckhe-eve/dev-runtime/snapshots/current";
     const compiledArtifactsSource = createDiskRuntimeCompiledArtifactsSource(snapshotRoot);
 
     startDevelopmentSandboxPrewarmInBackground({
@@ -69,7 +69,7 @@ describe("development sandbox prewarm coordination", () => {
     const prewarm = createDeferred<void>();
     mocks.prewarmAppSandboxes.mockReturnValueOnce(prewarm.promise);
     const appRoot = "/tmp/eve-app";
-    const snapshotRoot = "/tmp/eve-app/.eve/dev-runtime/snapshots/current/app";
+    const snapshotRoot = "/tmp/eve-app/.arckhe-eve/dev-runtime/snapshots/current/app";
     const compiledArtifactsSource = createDiskRuntimeCompiledArtifactsSource(snapshotRoot, {
       moduleMapLoaderPath: "/tmp/eve-package/authored-module-map-loader.ts",
       sandboxAppRoot: appRoot,

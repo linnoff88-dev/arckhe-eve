@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { UseEveAgentStatus } from "eve/vue";
+import type { UseEveAgentStatus } from "arckhe-eve/vue";
 
 const props = defineProps<{
   status?: UseEveAgentStatus;

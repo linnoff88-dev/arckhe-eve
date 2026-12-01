@@ -9,7 +9,7 @@ import {
   type AuthorizationCompletedStreamEvent,
   type AuthorizationRequiredStreamEvent,
   type HandleMessageStreamEvent,
-} from "eve/client";
+} from "arckhe-eve/client";
 
 import { startMcpStubServer } from "./lib/mcp-stub-server.ts";
 import { runEnvironment } from "./lib/run.ts";
@@ -30,7 +30,7 @@ import { theme } from "./lib/theme.ts";
  *     surface with PKCE verification. The picker page is bypassed by
  *     POSTing the form fields directly to `/authorize/callback`,
  *     mirroring the package's own test pattern.
- *   - `packages/eve/test/tui-client/lib/mcp-stub-server.ts` started with
+ *   - `packages/arckhe-eve/test/tui-client/lib/mcp-stub-server.ts` started with
  *     `requireBearer: true`, proves the OAuth-issued token actually
  *     reaches MCP (otherwise the assistant's tool call would 401).
  *   - `apps/fixtures/agent-tui-client/agent/connections/stub-mcp-user.ts`, the

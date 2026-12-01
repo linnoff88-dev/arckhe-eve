@@ -1,4 +1,4 @@
-import { defineEval } from "eve/evals";
+import { defineEval } from "arckhe-eve/evals";
 
 import { SANDBOX_CLI_NAME, SANDBOX_CLI_TOKEN } from "./shared";
 

@@ -90,7 +90,7 @@ describe("ClientSession", () => {
     expect(session.state.sessionId).toBe("session_1");
     expect(cancelled).toEqual({ sessionId: "session_1", status: "accepted" });
     expect(requests).toHaveLength(2);
-    expect(new URL(requests[1]!.url).pathname).toBe("/eve/v1/session/session_1/cancel");
+    expect(new URL(requests[1]!.url).pathname).toBe("/arckhe-eve/v1/session/session_1/cancel");
     expect(requests[1]!.method).toBe("POST");
     expect(requests[1]!.headers.get("authorization")).toBe("Bearer token-2");
   });
@@ -199,7 +199,7 @@ describe("ClientSession", () => {
 
     expect(fetchMock).toHaveBeenCalledTimes(3);
     const postRequests = requests.filter((request) => request.method === "POST");
-    expect(new URL(postRequests[1]!.url).pathname).toBe("/eve/v1/session/session_1");
+    expect(new URL(postRequests[1]!.url).pathname).toBe("/arckhe-eve/v1/session/session_1");
     expect(postRequests[1]!.body).toEqual({
       continuationToken: "eve:rekeyed",
       message: "second",
@@ -264,7 +264,7 @@ describe("ClientSession", () => {
 
     expect(fetchMock).toHaveBeenCalledTimes(3);
     const postRequests = requests.filter((request) => request.method === "POST");
-    expect(new URL(postRequests[1]!.url).pathname).toBe("/eve/v1/session");
+    expect(new URL(postRequests[1]!.url).pathname).toBe("/arckhe-eve/v1/session");
     expect(postRequests[1]!.body).toEqual({
       message: "second",
     });
@@ -295,7 +295,7 @@ describe("ClientSession", () => {
 
     expect(fetchMock).toHaveBeenCalledTimes(3);
     const postRequests = requests.filter((request) => request.method === "POST");
-    expect(new URL(postRequests[1]!.url).pathname).toBe("/eve/v1/session/session_1");
+    expect(new URL(postRequests[1]!.url).pathname).toBe("/arckhe-eve/v1/session/session_1");
     expect(postRequests[1]!.body).toEqual({
       continuationToken: "eve:test",
       message: "second",

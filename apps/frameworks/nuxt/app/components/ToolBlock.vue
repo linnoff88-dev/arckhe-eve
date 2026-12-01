@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { EveDynamicToolPart } from "eve/vue";
+import type { EveDynamicToolPart } from "arckhe-eve/vue";
 
 const props = defineProps<{
   part: EveDynamicToolPart;

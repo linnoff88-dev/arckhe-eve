@@ -23,11 +23,11 @@ const CONTENT_HASH = "a".repeat(64);
 function createMetadataFixture(generatorVersion: string): CompileMetadata {
   return {
     compile: {
-      moduleMap: { path: ".eve/compile/module-map.mjs", sha256: "b".repeat(64) },
+      moduleMap: { path: ".arckhe-eve/compile/module-map.mjs", sha256: "b".repeat(64) },
     },
     discovery: {
-      diagnostics: { path: ".eve/discovery/diagnostics.json", sha256: "c".repeat(64) },
-      manifest: { path: ".eve/discovery/agent-discovery-manifest.json", sha256: "d".repeat(64) },
+      diagnostics: { path: ".arckhe-eve/discovery/diagnostics.json", sha256: "c".repeat(64) },
+      manifest: { path: ".arckhe-eve/discovery/agent-discovery-manifest.json", sha256: "d".repeat(64) },
       sourceGraphHash: "e".repeat(64),
       summary: { errors: 0, warnings: 0 },
     },

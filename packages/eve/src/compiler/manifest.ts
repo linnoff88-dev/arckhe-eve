@@ -91,7 +91,7 @@ interface DisabledCompiledChannelEntry {
  * Serializable runtime model reference preserved in the compiled manifest.
  *
  * Carries {@link ModelRouting} — decided at compile time from the authored model
- * value — so consumers (the dev server's `/eve/v1/info`, the TUI) can tell how
+ * value — so consumers (the dev server's `/arckhe-eve/v1/info`, the TUI) can tell how
  * the model is reached without re-resolving it. Runtime model resolution uses
  * the routing-free {@link InternalAgentModelDefinition}; routing is a
  * compiled-output concern only.
@@ -699,7 +699,7 @@ export interface CompiledExtensionMount {
   /**
    * Absolute path to the extension's source root on disk. The extension-scope
    * bundler plugin treats any module under this root as extension-owned and
-   * rewrites its `eve/context`/`eve/extension` imports to bake in the namespace.
+   * rewrites its `arckhe-eve/context`/`arckhe-eve/extension` imports to bake in the namespace.
    */
   readonly sourceRoot: string;
   readonly mountSourceId: string;

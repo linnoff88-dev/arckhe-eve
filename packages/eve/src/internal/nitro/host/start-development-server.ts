@@ -586,7 +586,7 @@ async function startNitroDevelopmentServer(
  *
  * Authored schedules are never registered with Nitro's cron scheduler in dev
  * mode. To fire one authored schedule on demand, `POST` the dev-only
- * `/eve/v1/dev/schedules/:scheduleId` route — the handler returns
+ * `/arckhe-eve/v1/dev/schedules/:scheduleId` route — the handler returns
  * `{ scheduleId, sessionIds }` so callers can subscribe to the existing
  * per-session stream route.
  */

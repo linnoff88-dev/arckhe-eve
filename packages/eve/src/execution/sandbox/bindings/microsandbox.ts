@@ -32,7 +32,7 @@ export const MICROSANDBOX_BACKEND_NAME = "microsandbox";
 /**
  * Construction input for {@link createMicrosandboxSandboxBackend}.
  * Internal — the public surface is the `microsandbox()` factory
- * under `eve/sandbox`.
+ * under `arckhe-eve/sandbox`.
  */
 export interface CreateMicrosandboxSandboxBackendInput {
   readonly createOptions?: MicrosandboxSandboxCreateOptions;

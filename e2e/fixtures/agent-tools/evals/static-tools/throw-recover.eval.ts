@@ -1,4 +1,4 @@
-import { defineEval } from "eve/evals";
+import { defineEval } from "arckhe-eve/evals";
 
 // An authored tool throw surfaces as a failed action result (no turn.failed),
 // and the session stays responsive for a follow-up.

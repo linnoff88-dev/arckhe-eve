@@ -485,7 +485,7 @@ describe("provisionSlackbot", () => {
         "slack/my-agent",
         "--triggers",
         "--trigger-path",
-        "/eve/v1/slack",
+        "/arckhe-eve/v1/slack",
         "--yes",
       ],
       expect.objectContaining({ cwd: "/tmp/eve-agent", nonInteractive: true }),

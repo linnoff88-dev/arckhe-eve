@@ -69,8 +69,8 @@ export function createRouteContext(input: {
  * Canonical URL for the HTTP message route. Hoisted into a constant so
  * tests stay independent of the actual mount path constant.
  */
-export const HTTP_CREATE_ROUTE_URL = "https://example.com/eve/v1/session";
-export const HTTP_CONTINUE_ROUTE_URL = "https://example.com/eve/v1/session";
+export const HTTP_CREATE_ROUTE_URL = "https://example.com/arckhe-eve/v1/session";
+export const HTTP_CONTINUE_ROUTE_URL = "https://example.com/arckhe-eve/v1/session";
 
 /**
  * Builds a JSON POST `Request` for the HTTP message route.

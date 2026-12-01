@@ -98,7 +98,7 @@ function signedRequest(input: {
   const signature = sign(null, Buffer.from(`${timestamp}${input.body}`), input.privateKey).toString(
     "hex",
   );
-  return new Request("https://example.com/eve/v1/discord", {
+  return new Request("https://example.com/arckhe-eve/v1/discord", {
     body: input.body,
     headers: {
       "content-type": "application/json",
@@ -171,7 +171,7 @@ describe("discordChannel() inbound route", () => {
   it("mounts the default Discord interaction route", () => {
     expect(
       discordChannel().routes.map((route) => ({ method: route.method, path: route.path })),
-    ).toEqual([{ method: "POST", path: "/eve/v1/discord" }]);
+    ).toEqual([{ method: "POST", path: "/arckhe-eve/v1/discord" }]);
   });
 
   it("responds to Discord PING interactions", async () => {

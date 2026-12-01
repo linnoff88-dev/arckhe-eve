@@ -26,7 +26,7 @@ agent/
 Never accept a tenant or user id from the model. Read both from verified session context:
 
 ```ts title="agent/lib/tenant.ts"
-import type { SessionContext } from "eve/context";
+import type { SessionContext } from "arckhe-eve/context";
 
 export interface TenantCaller {
   tenantId: string;
@@ -52,7 +52,7 @@ export function requireTenantCaller(ctx: SessionContext): TenantCaller {
 Resolve on `turn.started` so later turns in the same session see memories written by earlier turns:
 
 ```ts title="agent/instructions/memory.ts"
-import { defineDynamic, defineInstructions } from "eve/instructions";
+import { defineDynamic, defineInstructions } from "arckhe-eve/instructions";
 import { memoryStore } from "../lib/memory-store";
 import { requireTenantCaller } from "../lib/tenant";
 
@@ -86,7 +86,7 @@ For a large corpus, replace `list` with semantic retrieval using the current mes
 The model chooses the memory key and value. The executor chooses the tenant and user.
 
 ```ts title="agent/tools/remember.ts"
-import { defineTool } from "eve/tools";
+import { defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 import { memoryStore } from "../lib/memory-store";
 import { requireTenantCaller } from "../lib/tenant";
@@ -108,7 +108,7 @@ export default defineTool({
 ```
 
 ```ts title="agent/tools/list_memories.ts"
-import { defineTool } from "eve/tools";
+import { defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 import { memoryStore } from "../lib/memory-store";
 import { requireTenantCaller } from "../lib/tenant";
@@ -123,8 +123,8 @@ export default defineTool({
 ```
 
 ```ts title="agent/tools/forget.ts"
-import { defineTool } from "eve/tools";
-import { always } from "eve/tools/approval";
+import { defineTool } from "arckhe-eve/tools";
+import { always } from "arckhe-eve/tools/approval";
 import { z } from "zod";
 import { memoryStore } from "../lib/memory-store";
 import { requireTenantCaller } from "../lib/tenant";

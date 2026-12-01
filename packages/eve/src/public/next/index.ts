@@ -16,7 +16,7 @@ export const EVE_NEXT_SERVICE_PREFIX = "/_eve_internal/eve";
 const EVE_NEXT_PRODUCTION_ORIGIN_ENV = "EVE_NEXT_PRODUCTION_ORIGIN";
 const EVE_NEXT_PRODUCTION_PORT_ENV = "EVE_NEXT_PRODUCTION_PORT";
 const DEFAULT_EVE_NEXT_PRODUCTION_PORT = 4274;
-const EVE_NAMED_AGENT_ROUTE_PREFIX = "/eve/agents";
+const EVE_NAMED_AGENT_ROUTE_PREFIX = "/arckhe-eve/agents";
 const AGENT_NAME_PATTERN = /^[a-z0-9][a-z0-9_-]*$/;
 
 type ArrayElement<T> = T extends readonly (infer TElement)[] ? TElement : never;
@@ -113,11 +113,11 @@ export interface WithEveOptions {
    */
   readonly eveRoot?: string;
   /**
-   * Named eve agents to mount under `/eve/agents/<name>/eve/v1/*`.
+   * Named eve agents to mount under `/arckhe-eve/agents/<name>/arckhe-eve/v1/*`.
    *
    * Use this when one Next.js app needs to talk to multiple eve agents. When
    * set, do not also set {@link eveRoot}; the single-agent form remains the
-   * shorthand for one unnamed agent mounted at `/eve/v1/*`.
+   * shorthand for one unnamed agent mounted at `/arckhe-eve/v1/*`.
    */
   readonly agents?: WithEveAgentsConfig;
   /**

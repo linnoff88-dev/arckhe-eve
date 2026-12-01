@@ -14,17 +14,17 @@ Start with route auth.
 
 The route-auth policy lives on the HTTP channel factory (`agent/channels/eve.ts`) and guards three routes:
 
-- `POST /eve/v1/session`
-- `POST /eve/v1/session/:sessionId`
-- `GET /eve/v1/session/:sessionId/stream`
+- `POST /arckhe-eve/v1/session`
+- `POST /arckhe-eve/v1/session/:sessionId`
+- `GET /arckhe-eve/v1/session/:sessionId/stream`
 
 These routes are protected by the channel's auth policy. eve fails closed by default: production browser traffic is rejected unless you configure an authenticator that accepts it, and anonymous access requires an explicit `none()`.
 
-`GET /eve/v1/health` is always public and skips the walk entirely, so load balancers and uptime monitors can probe it without credentials.
+`GET /arckhe-eve/v1/health` is always public and skips the walk entirely, so load balancers and uptime monitors can probe it without credentials.
 
 ```ts title="agent/channels/eve.ts"
-import { eveChannel } from "eve/channels/eve";
-import { localDev, vercelOidc } from "eve/channels/auth";
+import { eveChannel } from "arckhe-eve/channels/eve";
+import { localDev, vercelOidc } from "arckhe-eve/channels/auth";
 
 export default eveChannel({
   auth: [vercelOidc(), localDev()],
@@ -44,8 +44,8 @@ export default eveChannel({
 If every entry skips, the request gets a `401`. An empty array `auth: []` rejects everything.
 
 ```ts
-import { type AuthFn, localDev, vercelOidc } from "eve/channels/auth";
-import { eveChannel } from "eve/channels/eve";
+import { type AuthFn, localDev, vercelOidc } from "arckhe-eve/channels/auth";
+import { eveChannel } from "arckhe-eve/channels/eve";
 import { getSession } from "@/lib/auth";
 
 function appSession(): AuthFn<Request> {
@@ -71,7 +71,7 @@ Put your own providers ahead of the catch-all helpers. `localDev()` is the final
 To reject with a precise status instead of skipping, throw:
 
 ```ts
-import { ForbiddenError, UnauthenticatedError } from "eve/channels/auth";
+import { ForbiddenError, UnauthenticatedError } from "arckhe-eve/channels/auth";
 
 throw new UnauthenticatedError({
   code: "authentication_required",
@@ -80,11 +80,11 @@ throw new UnauthenticatedError({
 throw new ForbiddenError({ message: "Not allowed on this workspace." }); // 403
 ```
 
-Any other thrown error follows the normal channel failure path. When building a custom channel on `defineChannel`, call `routeAuth(request, auth)` from `eve/channels/auth` to reuse the same walk semantics.
+Any other thrown error follows the normal channel failure path. When building a custom channel on `defineChannel`, call `routeAuth(request, auth)` from `arckhe-eve/channels/auth` to reuse the same walk semantics.
 
 ## Verifier helpers
 
-`eve/channels/auth` ships these channel-auth helpers:
+`arckhe-eve/channels/auth` ships these channel-auth helpers:
 
 | Helper           | Use when                                                                  |
 | ---------------- | ------------------------------------------------------------------------- |
@@ -115,7 +115,7 @@ Auth fails closed: routes reject unauthenticated traffic by default, and the OID
 Each `subjects` entry is matched against the token's `sub` claim, which Vercel shapes as `owner:<team>:project:<name>:environment:<env>`. Hand-writing that string is a footgun: a typo silently rejects every caller, and an over-broad `*` wildcard silently lets unrelated ones in. Build the pattern with `vercelSubject(...)` instead. It rejects malformed input at construction time, and defaults `environment` to `"production"` when you omit it, so an unspecified environment cannot silently accept preview or development tokens:
 
 ```ts
-import { vercelOidc, vercelSubject } from "eve/channels/auth";
+import { vercelOidc, vercelSubject } from "arckhe-eve/channels/auth";
 
 vercelOidc({
   subjects: [
@@ -142,7 +142,7 @@ When none of the shipped helpers fit, write your own `AuthFn` (the array example
 Pull the token with `extractBearerToken(request.headers.get("authorization"))` before you hand it to the JWT/OIDC verifiers. The configs (`VerifyJwtHmacConfig`, `VerifyJwtEcdsaConfig`, `VerifyOidcConfig`) take `issuer`, `audiences`, the signing material (`secret` / `publicKey` / `discoveryUrl`), and optional `subjects` / `claims` matchers.
 
 ```ts
-import { extractBearerToken, verifyJwtHmac, type AuthFn } from "eve/channels/auth";
+import { extractBearerToken, verifyJwtHmac, type AuthFn } from "arckhe-eve/channels/auth";
 
 function hmacAuth(): AuthFn<Request> {
   return async (request) => {
@@ -163,8 +163,8 @@ function hmacAuth(): AuthFn<Request> {
 If a `defineChannel` route handler runs its own checks instead of `routeAuth`, it can still emit a framework-shaped failure with `createUnauthorizedResponse(...)`. You get back a `Response` with `cache-control: no-store`, a `{ ok: false, code, error }` JSON body, and one `www-authenticate` header per challenge:
 
 ```ts title="agent/channels/intake.ts"
-import { defineChannel, POST } from "eve/channels";
-import { createUnauthorizedResponse } from "eve/channels/auth";
+import { defineChannel, POST } from "arckhe-eve/channels";
+import { createUnauthorizedResponse } from "arckhe-eve/channels/auth";
 
 export default defineChannel({
   routes: [
@@ -186,15 +186,15 @@ export default defineChannel({
 
 ## Network policy
 
-`eve/channels/auth` exports `createIpAllowList(...)` and `isIpAllowed(...)` for cutting off requests before any model work starts. A request that fails the network policy is dropped ahead of both auth and runtime execution.
+`arckhe-eve/channels/auth` exports `createIpAllowList(...)` and `isIpAllowed(...)` for cutting off requests before any model work starts. A request that fails the network policy is dropped ahead of both auth and runtime execution.
 
 ## Replace `placeholderAuth` before production
 
 `eve init` scaffolds `agent/channels/eve.ts` with a `placeholderAuth()` guardrail:
 
 ```ts
-import { eveChannel } from "eve/channels/eve";
-import { localDev, placeholderAuth, vercelOidc } from "eve/channels/auth";
+import { eveChannel } from "arckhe-eve/channels/eve";
+import { localDev, placeholderAuth, vercelOidc } from "arckhe-eve/channels/auth";
 
 export default eveChannel({
   auth: [vercelOidc(), localDev(), placeholderAuth()],
@@ -241,8 +241,8 @@ auth: connect("linear/myagent");
 For user-scoped auth in a browser app, the route-auth entry for the eve channel should verify your app session and return a user principal:
 
 ```ts title="agent/channels/eve.ts"
-import { eveChannel } from "eve/channels/eve";
-import { localDev, type AuthFn } from "eve/channels/auth";
+import { eveChannel } from "arckhe-eve/channels/eve";
+import { localDev, type AuthFn } from "arckhe-eve/channels/auth";
 import { getSession } from "@/lib/auth";
 
 function appSession(): AuthFn<Request> {
@@ -277,8 +277,8 @@ Attach `connect()` from `@vercel/connect/eve` to the connection:
 
 ```ts title="agent/connections/linear.ts"
 import { connect } from "@vercel/connect/eve";
-import { defineMcpClientConnection } from "eve/connections";
-import { once } from "eve/tools/approval";
+import { defineMcpClientConnection } from "arckhe-eve/connections";
+import { once } from "arckhe-eve/tools/approval";
 
 export default defineMcpClientConnection({
   url: "https://mcp.linear.app/mcp",
@@ -295,7 +295,7 @@ The first call that needs a user-scoped connection kicks off an OAuth sign-in, s
 When one tool calls a service behind OAuth, keep the auth provider at the call site and skip the separate connection. Providers take the same shapes as connection `auth`: `connect("...")` for Vercel Connect-backed OAuth, a custom interactive definition, or a plain `{ getToken }` for static credentials.
 
 ```ts title="agent/tools/list_okta_groups.ts"
-import { defineTool } from "eve/tools";
+import { defineTool } from "arckhe-eve/tools";
 import { connect } from "@vercel/connect/eve";
 import { z } from "zod";
 
@@ -318,7 +318,7 @@ This same inline shape naturally handles tools that need more than one credentia
 
 ```ts title="agent/tools/sync_ticket.ts"
 import { connect } from "@vercel/connect/eve";
-import { defineTool } from "eve/tools";
+import { defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 
 const githubAuth = connect("github/myagent");

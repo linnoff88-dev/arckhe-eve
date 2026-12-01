@@ -527,7 +527,7 @@ describe("EveTUIRunner development session continuity", () => {
         const method = init?.method ?? "GET";
         requests.push({ method, url });
 
-        if (url.pathname.startsWith("/eve/v1/dev/runtime-artifacts")) {
+        if (url.pathname.startsWith("/arckhe-eve/v1/dev/runtime-artifacts")) {
           const revision = revisions[Math.min(nextRevision, revisions.length - 1)] ?? "revision";
           nextRevision += 1;
           return Response.json({ revision });
@@ -535,7 +535,7 @@ describe("EveTUIRunner development session continuity", () => {
 
         if (method === "POST") {
           const sessionId =
-            url.pathname === "/eve/v1/session"
+            url.pathname === "/arckhe-eve/v1/session"
               ? `session-${String(++nextSession)}`
               : (url.pathname.split("/").at(-1) ?? `session-${String(++nextSession)}`);
           return Response.json({
@@ -587,10 +587,10 @@ describe("EveTUIRunner development session continuity", () => {
       requests
         .filter(
           (request) =>
-            request.method === "POST" && request.url.pathname.startsWith("/eve/v1/session"),
+            request.method === "POST" && request.url.pathname.startsWith("/arckhe-eve/v1/session"),
         )
         .map((request) => request.url.pathname),
-    ).toEqual(["/eve/v1/session", "/eve/v1/session/session-1"]);
+    ).toEqual(["/arckhe-eve/v1/session", "/arckhe-eve/v1/session/session-1"]);
   });
 
   it("starts a fresh session only after an explicit /new command", async () => {
@@ -1929,7 +1929,7 @@ describe("EveTUIRunner Vercel status line", () => {
     expect(
       requests.some(
         (url) =>
-          url.pathname === "/eve/v1/dev/runtime-artifacts/rebuild" &&
+          url.pathname === "/arckhe-eve/v1/dev/runtime-artifacts/rebuild" &&
           url.searchParams.get("force") === "1",
       ),
     ).toBe(true);
@@ -1981,7 +1981,7 @@ describe("EveTUIRunner Vercel status line", () => {
     expect(
       requests.some(
         (url) =>
-          url.pathname === "/eve/v1/dev/runtime-artifacts/rebuild" &&
+          url.pathname === "/arckhe-eve/v1/dev/runtime-artifacts/rebuild" &&
           url.searchParams.get("force") === "1",
       ),
     ).toBe(true);

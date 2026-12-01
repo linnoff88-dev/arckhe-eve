@@ -88,7 +88,7 @@ void (async () => {
     // Imported by file URL: the harness is not on the package's `exports`
     // map, and the point is to load the *installed* module graph — every
     // bare specifier in it resolves against the consumer's node_modules.
-    const harnessPath = join(consumerRoot, "node_modules/eve/dist/src/cli/dev/tui/test/index.js");
+    const harnessPath = join(consumerRoot, "node_modules/arckhe-eve/dist/src/cli/dev/tui/test/index.js");
     const { EveTUIRunner, MockScreen, MockUserInput, createPromptCommandHandler } = (await import(
       pathToFileURL(harnessPath).href
     )) as PackedTuiHarness;

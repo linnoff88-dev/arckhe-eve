@@ -21,7 +21,7 @@ Tenant policy storage remains yours. It might be a few columns in PostgreSQL, a 
 The current caller and initiating caller are both available on the session. This example requires them to belong to the same tenant before consulting policy:
 
 ```ts title="agent/lib/tenant-approval.ts"
-import type { ApprovalContext, ApprovalStatus } from "eve/tools";
+import type { ApprovalContext, ApprovalStatus } from "arckhe-eve/tools";
 import { approvalPolicies } from "./approval-policies";
 
 type Surface = "connection" | "tool";
@@ -75,7 +75,7 @@ The callback deliberately does not treat `approvedTools` as a session-wide grant
 Approval runs before `execute`. The executor must still derive and enforce tenancy again because approval is a gate, not authorization:
 
 ```ts title="agent/tools/transfer_funds.ts"
-import { defineTool } from "eve/tools";
+import { defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 import { transferFunds } from "../../lib/payments";
 import { decideTenantApproval } from "../lib/tenant-approval";
@@ -110,7 +110,7 @@ Use an application idempotency key for side effects. Human approval and replay s
 The same callback gates every generated operation. The qualified operation name lets tenant policy distinguish reads from writes:
 
 ```ts title="agent/connections/billing.ts"
-import { defineOpenAPIConnection } from "eve/connections";
+import { defineOpenAPIConnection } from "arckhe-eve/connections";
 import { decideTenantApproval } from "../lib/tenant-approval";
 
 export default defineOpenAPIConnection({
@@ -134,7 +134,7 @@ The allow-list limits what the model can discover. Approval independently decide
 ## Apply it to an MCP connection
 
 ```ts title="agent/connections/support.ts"
-import { defineMcpClientConnection } from "eve/connections";
+import { defineMcpClientConnection } from "arckhe-eve/connections";
 import { decideTenantApproval } from "../lib/tenant-approval";
 
 export default defineMcpClientConnection({
@@ -187,8 +187,8 @@ Policy lookup failures should throw or deny, never silently allow. Recheck autho
 
 An approval durably pauses the session and a later request resumes it. Your HTTP boundary must ensure a caller cannot continue or stream a session owned by another tenant. Persist session ownership in your application and check it before proxying:
 
-- `POST /eve/v1/session/:sessionId`, including `inputResponses`;
-- `GET /eve/v1/session/:sessionId/stream`.
+- `POST /arckhe-eve/v1/session/:sessionId`, including `inputResponses`;
+- `GET /arckhe-eve/v1/session/:sessionId/stream`.
 
 Built-in approval confirms that a human with access to the session approved the call. It is not a four-eyes workflow that proves a different person or role approved it. For that requirement, create an application-owned approval request, notify eligible approvers through a channel, and have policy return allow only after that request records an authorized decision.
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { EveDynamicToolPart, EveMessagePart } from "eve/vue";
+import type { EveDynamicToolPart, EveMessagePart } from "arckhe-eve/vue";
 
 const { data, status, error, send, stop } = useEveAgent();
 

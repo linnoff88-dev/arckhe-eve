@@ -6,7 +6,7 @@ import type { RuntimeSubagentResultActionResult } from "#runtime/actions/types.j
 import type { JsonValue } from "#shared/json.js";
 import { tokenUsageSchema, type TokenUsage } from "#shared/token-usage.js";
 
-export const HTTP_SESSION_CALLBACK_CHANNEL_NAME_PREFIX = "eve/v1/callback";
+export const HTTP_SESSION_CALLBACK_CHANNEL_NAME_PREFIX = "arckhe-eve/v1/callback";
 
 const HANDLED_METHODS: readonly ChannelMethod[] = ["POST"];
 

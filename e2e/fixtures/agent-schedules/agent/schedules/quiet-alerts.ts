@@ -1,4 +1,4 @@
-import { defineSchedule } from "eve/schedules";
+import { defineSchedule } from "arckhe-eve/schedules";
 
 import quietSink from "../channels/quiet-sink";
 

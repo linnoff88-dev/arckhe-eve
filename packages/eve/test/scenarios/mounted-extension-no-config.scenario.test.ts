@@ -37,12 +37,12 @@ describe("mounted extension without config", () => {
         })}\n`,
         "node_modules/@acme/widget/extension/_manifest.json": compatibilityManifest,
         "node_modules/@acme/widget/extension/extension.mjs": [
-          'import { defineExtension } from "eve/extension";',
+          'import { defineExtension } from "arckhe-eve/extension";',
           "export default defineExtension();",
           "",
         ].join("\n"),
         "node_modules/@acme/widget/extension/tools/widget_ping.mjs": [
-          'import { defineTool } from "eve/tools";',
+          'import { defineTool } from "arckhe-eve/tools";',
           "export default defineTool({",
           '  description: "Return a fixed widget token.",',
           "  inputSchema: { type: 'object', properties: {}, additionalProperties: false },",

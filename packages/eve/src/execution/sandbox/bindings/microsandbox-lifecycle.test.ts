@@ -215,7 +215,7 @@ describe("prewarmMicrosandboxTemplate", () => {
   it("replaces stale template metadata after rebuilding a missing snapshot", async () => {
     runtimeMocks.createPreparedMicrosandbox.mockResolvedValue(createFakeMicrosandboxVm("template"));
     const appRoot = "/tmp/eve-app";
-    const templateRootPath = "/tmp/eve-app/.eve/sandbox-cache/microsandbox/templates/template-key";
+    const templateRootPath = "/tmp/eve-app/.arckhe-eve/sandbox-cache/microsandbox/templates/template-key";
 
     const result = await prewarmMicrosandboxTemplate({
       backendName: "microsandbox",

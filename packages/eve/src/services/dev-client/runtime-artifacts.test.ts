@@ -57,7 +57,7 @@ describe("rebuildDevelopmentRuntimeArtifacts", () => {
     );
 
     expect(fetchMock).toHaveBeenCalledWith(
-      new URL("/eve/v1/dev/runtime-artifacts/rebuild", SERVER_URL),
+      new URL("/arckhe-eve/v1/dev/runtime-artifacts/rebuild", SERVER_URL),
       expect.objectContaining({ method: "POST" }),
     );
   });

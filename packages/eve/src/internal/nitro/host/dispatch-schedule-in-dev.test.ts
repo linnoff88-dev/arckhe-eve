@@ -4,9 +4,9 @@ import { dispatchScheduleInDev } from "#internal/nitro/host/dispatch-schedule-in
 
 const mocks = vi.hoisted(() => {
   const activeGeneration = {
-    appRoot: "/app/.eve/dev-runtime/snapshots/active/runtime",
+    appRoot: "/app/.arckhe-eve/dev-runtime/snapshots/active/runtime",
     kind: "disk" as const,
-    moduleMapLoaderPath: "/app/node_modules/eve/module-map-loader.js",
+    moduleMapLoaderPath: "/app/node_modules/arckhe-eve/module-map-loader.js",
     sandboxAppRoot: "/app",
   };
   return {
@@ -50,9 +50,9 @@ vi.mock("#internal/nitro/routes/schedule-task.js", () => ({
 
 const ARTIFACTS_CONFIG = {
   appRoot: "/app",
-  devRuntimeArtifactsPointerPath: "/app/.eve/dev-runtime/current.json",
+  devRuntimeArtifactsPointerPath: "/app/.arckhe-eve/dev-runtime/current.json",
   kind: "development",
-  moduleMapLoaderPath: "/app/node_modules/eve/module-map-loader.js",
+  moduleMapLoaderPath: "/app/node_modules/arckhe-eve/module-map-loader.js",
 } as const;
 
 beforeEach(() => {

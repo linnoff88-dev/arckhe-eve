@@ -246,9 +246,9 @@ describe("createCompiledRuntimeModelCatalogLoader", () => {
     expect(limits).toBeNull();
   });
 
-  it("returns cache path under .eve/cache", () => {
+  it("returns cache path under .arckhe-eve/cache", () => {
     expect(resolveCompiledRuntimeModelCatalogCachePath("/app")).toBe(
-      "/app/.eve/cache/model-catalog.json",
+      "/app/.arckhe-eve/cache/model-catalog.json",
     );
   });
 });

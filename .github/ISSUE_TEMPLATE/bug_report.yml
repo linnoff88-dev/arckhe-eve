@@ -7,9 +7,9 @@ body:
       value: |
         Thanks for taking the time to file a bug report. Before opening a new issue:
 
-        - [Search existing issues](https://github.com/vercel/eve/issues) and upvote instead of duplicating — it gets bugs fixed faster.
+        - [Search existing issues](https://github.com/vercel/arckhe-eve/issues) and upvote instead of duplicating — it gets bugs fixed faster.
         - Verify the bug still reproduces on the **latest** eve release; it may already be fixed.
-        - For questions or help with your own project, use [Discussions](https://github.com/vercel/eve/discussions) instead.
+        - For questions or help with your own project, use [Discussions](https://github.com/vercel/arckhe-eve/discussions) instead.
   - type: input
     id: reproduction
     attributes:

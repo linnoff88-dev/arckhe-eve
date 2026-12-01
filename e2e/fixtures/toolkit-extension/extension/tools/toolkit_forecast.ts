@@ -1,4 +1,4 @@
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 
 import { stamp } from "../lib/brand";

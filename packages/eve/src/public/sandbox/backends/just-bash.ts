@@ -4,7 +4,7 @@ import type { JustBashSandboxCreateOptions } from "#public/sandbox/just-bash-san
 
 /**
  * Constructs the just-bash sandbox backend: a pure-JS bash interpreter
- * over a virtual filesystem stored under `.eve/sandbox-cache/`. It
+ * over a virtual filesystem stored under `.arckhe-eve/sandbox-cache/`. It
  * needs no daemon or VM, but commands run in a simulated shell — no
  * real binaries (`git`, `node`, package managers) and no network
  * isolation.

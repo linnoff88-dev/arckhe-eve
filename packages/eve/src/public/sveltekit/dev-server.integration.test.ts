@@ -42,7 +42,7 @@ describe("resolveSharedEveDevServer", () => {
     expect(handle).toEqual({ origin: "http://127.0.0.1:49152" });
     expect(handle.process).toBeUndefined();
     expect(process.env[EVE_BASE_URL_ENV]).toBe("http://127.0.0.1:49152");
-    expect(fetchMock).toHaveBeenCalledWith("http://127.0.0.1:49152/eve/v1/health", {
+    expect(fetchMock).toHaveBeenCalledWith("http://127.0.0.1:49152/arckhe-eve/v1/health", {
       signal: expect.any(AbortSignal),
     });
   });

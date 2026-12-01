@@ -1,4 +1,4 @@
-import { defineDynamic, defineTool } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 
 export const MODEL_OUTPUT_TOKEN = "projected-X9K3";

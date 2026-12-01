@@ -76,7 +76,7 @@ function renderTestCase(result: EveEvalResult): string {
 
 /**
  * Compact failure payload for the XML body. Full event streams stay in the
- * `.eve/evals/` artifacts; CI annotations only need the verdict and why.
+ * `.arckhe-eve/evals/` artifacts; CI annotations only need the verdict and why.
  */
 function buildFailureDetail(result: EveEvalResult): Record<string, unknown> {
   return {

@@ -1,4 +1,4 @@
-import { defineDynamic, defineInstructions } from "eve/instructions";
+import { defineDynamic, defineInstructions } from "arckhe-eve/instructions";
 
 export const DYNAMIC_INSTRUCTIONS_TOKEN = "dynamic-instructions-ok-M3K8";
 

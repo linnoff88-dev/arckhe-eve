@@ -87,8 +87,8 @@ describe("withEve", () => {
     const [eveRewrite] = getBeforeFiles(rewrites);
 
     expect(eveRewrite).toEqual({
-      destination: `https://agent.example.com${EVE_NEXT_SERVICE_PREFIX}/eve/v1/:path+`,
-      source: "/eve/v1/:path+",
+      destination: `https://agent.example.com${EVE_NEXT_SERVICE_PREFIX}/arckhe-eve/v1/:path+`,
+      source: "/arckhe-eve/v1/:path+",
     });
     expect(eveRewrite).not.toHaveProperty("basePath");
   });
@@ -101,8 +101,8 @@ describe("withEve", () => {
     const rewrites = await config.rewrites?.();
 
     expect(getBeforeFiles(rewrites)).toContainEqual({
-      destination: `https://agent.example.com${EVE_NEXT_SERVICE_PREFIX}/eve/v1/:path+`,
-      source: "/eve/v1/:path+",
+      destination: `https://agent.example.com${EVE_NEXT_SERVICE_PREFIX}/arckhe-eve/v1/:path+`,
+      source: "/arckhe-eve/v1/:path+",
     });
   });
 
@@ -115,8 +115,8 @@ describe("withEve", () => {
     const beforeFiles = getBeforeFiles(rewrites);
 
     expect(beforeFiles.map((rewrite) => rewrite.source)).not.toContain("/");
-    expect(beforeFiles.map((rewrite) => rewrite.source)).not.toContain("/eve/v1");
-    expect(beforeFiles.every((rewrite) => rewrite.source.startsWith("/eve/v1/"))).toBe(true);
+    expect(beforeFiles.map((rewrite) => rewrite.source)).not.toContain("/arckhe-eve/v1");
+    expect(beforeFiles.every((rewrite) => rewrite.source.startsWith("/arckhe-eve/v1/"))).toBe(true);
   });
 
   it("rewrites authored channel routes under the eve protocol prefix", async () => {
@@ -127,8 +127,8 @@ describe("withEve", () => {
     const rewrites = await config.rewrites?.();
 
     expect(getBeforeFiles(rewrites)).toContainEqual({
-      destination: `https://agent.example.com${EVE_NEXT_SERVICE_PREFIX}/eve/v1/:path+`,
-      source: "/eve/v1/:path+",
+      destination: `https://agent.example.com${EVE_NEXT_SERVICE_PREFIX}/arckhe-eve/v1/:path+`,
+      source: "/arckhe-eve/v1/:path+",
     });
   });
 
@@ -140,8 +140,8 @@ describe("withEve", () => {
     const rewrites = await config.rewrites?.();
 
     expect(getBeforeFiles(rewrites)).toContainEqual({
-      destination: "http://127.0.0.1:49152/eve/v1/:path+",
-      source: "/eve/v1/:path+",
+      destination: "http://127.0.0.1:49152/arckhe-eve/v1/:path+",
+      source: "/arckhe-eve/v1/:path+",
     });
   });
 
@@ -193,8 +193,8 @@ describe("withEve", () => {
     }
 
     expect(rewrites.beforeFiles).toContainEqual({
-      destination: `https://agent.example.com${EVE_NEXT_SERVICE_PREFIX}/eve/v1/:path+`,
-      source: "/eve/v1/:path+",
+      destination: `https://agent.example.com${EVE_NEXT_SERVICE_PREFIX}/arckhe-eve/v1/:path+`,
+      source: "/arckhe-eve/v1/:path+",
     });
     expect(rewrites.afterFiles).toContainEqual({
       destination: "/legacy",
@@ -234,8 +234,8 @@ describe("withEve", () => {
     }
 
     expect(rewrites.beforeFiles?.at(0)).toEqual({
-      destination: `https://agent.example.com${EVE_NEXT_SERVICE_PREFIX}/eve/v1/:path+`,
-      source: "/eve/v1/:path+",
+      destination: `https://agent.example.com${EVE_NEXT_SERVICE_PREFIX}/arckhe-eve/v1/:path+`,
+      source: "/arckhe-eve/v1/:path+",
     });
     expect(rewrites.beforeFiles).toContainEqual({
       destination: "/before",
@@ -264,8 +264,8 @@ describe("withEve", () => {
     const rewrites = await config.rewrites?.();
 
     expect(getBeforeFiles(rewrites)).toContainEqual({
-      destination: "https://agent.example.com/internal/eve/eve/v1/:path+",
-      source: "/eve/v1/:path+",
+      destination: "https://agent.example.com/internal/arckhe-eve/v1/:path+",
+      source: "/arckhe-eve/v1/:path+",
     });
   });
 
@@ -277,8 +277,8 @@ describe("withEve", () => {
     const rewrites = await config.rewrites?.();
 
     expect(getBeforeFiles(rewrites)).toContainEqual({
-      destination: `https://agent.example.com${EVE_NEXT_SERVICE_PREFIX}/eve/v1/:path+`,
-      source: "/eve/v1/:path+",
+      destination: `https://agent.example.com${EVE_NEXT_SERVICE_PREFIX}/arckhe-eve/v1/:path+`,
+      source: "/arckhe-eve/v1/:path+",
     });
   });
 
@@ -291,8 +291,8 @@ describe("withEve", () => {
     const rewrites = await config.rewrites?.();
 
     expect(getBeforeFiles(rewrites)).toContainEqual({
-      destination: "http://127.0.0.1:4274/eve/v1/:path+",
-      source: "/eve/v1/:path+",
+      destination: "http://127.0.0.1:4274/arckhe-eve/v1/:path+",
+      source: "/arckhe-eve/v1/:path+",
     });
   });
 
@@ -306,8 +306,8 @@ describe("withEve", () => {
     const rewrites = await config.rewrites?.();
 
     expect(getBeforeFiles(rewrites)).toContainEqual({
-      destination: "http://127.0.0.1:51234/eve/v1/:path+",
-      source: "/eve/v1/:path+",
+      destination: "http://127.0.0.1:51234/arckhe-eve/v1/:path+",
+      source: "/arckhe-eve/v1/:path+",
     });
   });
 
@@ -335,12 +335,12 @@ describe("withEve", () => {
     expect(getBeforeFiles(rewrites)).toEqual(
       expect.arrayContaining([
         {
-          destination: `https://agent.example.com${EVE_NEXT_SERVICE_PREFIX}/support/eve/v1/:path+`,
-          source: "/eve/agents/support/eve/v1/:path+",
+          destination: `https://agent.example.com${EVE_NEXT_SERVICE_PREFIX}/support/arckhe-eve/v1/:path+`,
+          source: "/arckhe-eve/agents/support/arckhe-eve/v1/:path+",
         },
         {
-          destination: "https://agent.example.com/_eve_internal/billing/eve/v1/:path+",
-          source: "/eve/agents/billing/eve/v1/:path+",
+          destination: "https://agent.example.com/_eve_internal/billing/arckhe-eve/v1/:path+",
+          source: "/arckhe-eve/agents/billing/arckhe-eve/v1/:path+",
         },
       ]),
     );
@@ -350,14 +350,14 @@ describe("withEve", () => {
           appRoot: expect.stringContaining("/agents/billing"),
           buildCommand: "pnpm build:billing-agent",
           name: "billing",
-          publicRoutePrefix: "/eve/agents/billing",
+          publicRoutePrefix: "/arckhe-eve/agents/billing",
           servicePrefix: "/_eve_internal/billing",
         },
         {
           appRoot: expect.stringContaining("/agents/support"),
-          buildCommand: "node '../../node_modules/eve/bin/eve.js' build",
+          buildCommand: "node '../../node_modules/arckhe-eve/bin/eve.js' build",
           name: "support",
-          publicRoutePrefix: "/eve/agents/support",
+          publicRoutePrefix: "/arckhe-eve/agents/support",
           servicePrefix: `${EVE_NEXT_SERVICE_PREFIX}/support`,
         },
       ],
@@ -384,12 +384,12 @@ describe("withEve", () => {
     expect(getBeforeFiles(rewrites)).toEqual(
       expect.arrayContaining([
         {
-          destination: "http://127.0.0.1:4274/eve/v1/:path+",
-          source: "/eve/agents/billing/eve/v1/:path+",
+          destination: "http://127.0.0.1:4274/arckhe-eve/v1/:path+",
+          source: "/arckhe-eve/agents/billing/arckhe-eve/v1/:path+",
         },
         {
-          destination: "http://127.0.0.1:4275/eve/v1/:path+",
-          source: "/eve/agents/support/eve/v1/:path+",
+          destination: "http://127.0.0.1:4275/arckhe-eve/v1/:path+",
+          source: "/arckhe-eve/agents/support/arckhe-eve/v1/:path+",
         },
       ]),
     );

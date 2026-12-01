@@ -7,7 +7,7 @@ import {
 
 describe("verifyTelegramRequest", () => {
   it("returns the raw body when the secret-token header matches", async () => {
-    const request = new Request("https://example.com/eve/v1/telegram", {
+    const request = new Request("https://example.com/arckhe-eve/v1/telegram", {
       body: JSON.stringify({ update_id: 1 }),
       headers: { "x-telegram-bot-api-secret-token": "secret" },
       method: "POST",
@@ -19,7 +19,7 @@ describe("verifyTelegramRequest", () => {
   });
 
   it("rejects when the secret-token header is missing or different", async () => {
-    const missing = new Request("https://example.com/eve/v1/telegram", {
+    const missing = new Request("https://example.com/arckhe-eve/v1/telegram", {
       body: "{}",
       method: "POST",
     });
@@ -27,7 +27,7 @@ describe("verifyTelegramRequest", () => {
       /missing Telegram secret-token header/,
     );
 
-    const mismatch = new Request("https://example.com/eve/v1/telegram", {
+    const mismatch = new Request("https://example.com/arckhe-eve/v1/telegram", {
       body: "{}",
       headers: { "x-telegram-bot-api-secret-token": "wrong" },
       method: "POST",
@@ -39,7 +39,7 @@ describe("verifyTelegramRequest", () => {
 
   it("delegates to a custom verifier and can substitute the body", async () => {
     const verifier: TelegramWebhookVerifier = vi.fn(() => '{"ok":true}');
-    const request = new Request("https://example.com/eve/v1/telegram", {
+    const request = new Request("https://example.com/arckhe-eve/v1/telegram", {
       body: "{}",
       method: "POST",
     });
@@ -54,7 +54,7 @@ describe("verifyTelegramRequest", () => {
   });
 
   it("rejects when the custom verifier returns a falsy value", async () => {
-    const request = new Request("https://example.com/eve/v1/telegram", {
+    const request = new Request("https://example.com/arckhe-eve/v1/telegram", {
       body: "{}",
       method: "POST",
     });

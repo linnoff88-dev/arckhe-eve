@@ -1,4 +1,4 @@
-import type { EveEvalTargetHandle } from "eve/evals";
+import type { EveEvalTargetHandle } from "arckhe-eve/evals";
 
 export async function postChannel<T>(
   target: EveEvalTargetHandle,

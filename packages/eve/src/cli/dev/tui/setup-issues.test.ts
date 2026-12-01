@@ -17,7 +17,7 @@ function context(overrides: Partial<BootDetectionContext> = {}): BootDetectionCo
 
 type AgentInfo = NonNullable<BootDetectionContext["info"]>;
 
-/** A minimal but fully-typed `/eve/v1/info` payload carrying a routing decision. */
+/** A minimal but fully-typed `/arckhe-eve/v1/info` payload carrying a routing decision. */
 function infoWithRouting(
   routing: AgentInfo["agent"]["model"]["routing"],
   endpoint?: AgentInfo["agent"]["model"]["endpoint"],

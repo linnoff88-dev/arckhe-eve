@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { EveDynamicToolPart } from "eve/svelte";
+  import type { EveDynamicToolPart } from "arckhe-eve/svelte";
 
   type InputResponses = readonly {
     readonly optionId?: string;

@@ -42,11 +42,11 @@ const PORTABILITY_CASES: readonly PortabilityCase[] = [
   {
     descriptor: {
       files: {
-        "agent/sandbox.ts": `import { defaultBackend, defineSandbox } from "eve/sandbox";
-import { docker } from "eve/sandbox/docker";
-import { justbash } from "eve/sandbox/just-bash";
-import { microsandbox } from "eve/sandbox/microsandbox";
-import { vercel } from "eve/sandbox/vercel";
+        "agent/sandbox.ts": `import { defaultBackend, defineSandbox } from "arckhe-eve/sandbox";
+import { docker } from "arckhe-eve/sandbox/docker";
+import { justbash } from "arckhe-eve/sandbox/just-bash";
+import { microsandbox } from "arckhe-eve/sandbox/microsandbox";
+import { vercel } from "arckhe-eve/sandbox/vercel";
 
 const fallback = defaultBackend({
   docker: { image: "ghcr.io/vercel/eve:latest" },

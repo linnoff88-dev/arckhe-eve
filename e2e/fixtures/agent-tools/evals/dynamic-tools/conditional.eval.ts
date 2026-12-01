@@ -1,4 +1,4 @@
-import { defineEval } from "eve/evals";
+import { defineEval } from "arckhe-eve/evals";
 
 // The resolver increments a state counter and branches on it. If it
 // truly runs once per session, both turns see { branch: "first" }; a

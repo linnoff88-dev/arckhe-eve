@@ -307,7 +307,7 @@ describe("Client.info", () => {
     const result = await client.info();
 
     expect(result).toEqual(payload);
-    expect(String(fetchMock.mock.calls[0]?.[0])).toBe("http://localhost:3000/eve/v1/info");
+    expect(String(fetchMock.mock.calls[0]?.[0])).toBe("http://localhost:3000/arckhe-eve/v1/info");
   });
 
   it("throws ClientError on non-200 response", async () => {

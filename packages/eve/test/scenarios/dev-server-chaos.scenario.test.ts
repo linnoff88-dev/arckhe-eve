@@ -30,7 +30,7 @@ const CHAOS_SCENARIO_TIMEOUT_MS = 360_000;
 
 const CHAOS_CHANNEL_SOURCE = [
   'import { randomUUID } from "node:crypto";',
-  'import { defineChannel, GET } from "eve/channels";',
+  'import { defineChannel, GET } from "arckhe-eve/channels";',
   "",
   "const workerId = randomUUID();",
   "",
@@ -73,7 +73,7 @@ const CHAOS_DESCRIPTOR: ScenarioAppDescriptor = {
 
 function toolSource(marker: string): string {
   return [
-    'import { defineTool } from "eve/tools";',
+    'import { defineTool } from "arckhe-eve/tools";',
     'import { z } from "zod";',
     "",
     "export default defineTool({",
@@ -355,7 +355,7 @@ describe("eve dev server chaos", () => {
       const server = await startEveDev(app.appRoot);
 
       try {
-        const worldCall = await fetch(new URL("/eve/v1/dev/internal/workflow-world", server.url), {
+        const worldCall = await fetch(new URL("/arckhe-eve/v1/dev/internal/workflow-world", server.url), {
           body: "{}",
           method: "POST",
         });

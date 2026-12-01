@@ -1,5 +1,5 @@
-import { defineEval } from "eve/evals";
-import { equals } from "eve/evals/expect";
+import { defineEval } from "arckhe-eve/evals";
+import { equals } from "arckhe-eve/evals/expect";
 
 const SESSION_COUNT = 50;
 const TURNS_PER_SESSION = 2;

@@ -1,5 +1,5 @@
 import { readDynamicImportMarker } from "@eve-e2e/dynamic-import-dependency";
-import { defineTool } from "eve/tools";
+import { defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 
 export default defineTool({

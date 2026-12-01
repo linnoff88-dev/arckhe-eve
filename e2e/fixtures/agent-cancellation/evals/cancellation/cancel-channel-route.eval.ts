@@ -1,5 +1,5 @@
-import { defineEval, type EveEvalTargetHandle } from "eve/evals";
-import { satisfies } from "eve/evals/expect";
+import { defineEval, type EveEvalTargetHandle } from "arckhe-eve/evals";
+import { satisfies } from "arckhe-eve/evals/expect";
 
 const TOOL_NAME = "wait-for-cancellation";
 

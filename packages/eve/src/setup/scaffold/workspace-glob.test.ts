@@ -12,8 +12,8 @@ describe("workspace glob helpers", () => {
     ["./apps/*", "apps/web", true],
     ["apps/*", "apps/web/nested", false],
     ["apps/**", "apps/web/nested", true],
-    ["packages/*/fixtures", "packages/eve/fixtures", true],
-    ["packages/*/fixtures", "packages/eve/test/fixtures", false],
+    ["packages/*/fixtures", "packages/arckhe-eve/fixtures", true],
+    ["packages/*/fixtures", "packages/arckhe-eve/test/fixtures", false],
   ] as const)("checks whether pattern %j claims %j", (pattern, relativePath, expected) => {
     expect(workspacePatternClaimsRelativePath(pattern, relativePath)).toBe(expected);
   });
@@ -37,7 +37,7 @@ describe("workspace glob helpers", () => {
 
   it("derives the sibling package pattern for a nested project path", () => {
     expect(workspacePatternForProject("/repo", "/repo/agents/my-agent")).toBe("agents/*");
-    expect(workspacePatternForProject("/repo", "/repo/apps/eve/my-agent")).toBe("apps/eve/*");
+    expect(workspacePatternForProject("/repo", "/repo/apps/arckhe-eve/my-agent")).toBe("apps/arckhe-eve/*");
     expect(workspacePatternForProject("/repo", "/repo/my-agent")).toBe("my-agent");
   });
 });

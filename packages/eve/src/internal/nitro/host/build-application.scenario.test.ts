@@ -34,10 +34,10 @@ const buildNitroMock = vi.fn(async (nitro: Nitro) => {
       {
         routes: [
           { handle: "filesystem" },
-          { dest: "/eve/v1/health", src: "/eve/v1/health" },
+          { dest: "/arckhe-eve/v1/health", src: "/arckhe-eve/v1/health" },
           {
-            dest: "/eve/v1/session/[sessionId]/stream",
-            src: "^/eve/v1/session/(?<sessionId>[^/]+)/stream$",
+            dest: "/arckhe-eve/v1/session/[sessionId]/stream",
+            src: "^/arckhe-eve/v1/session/(?<sessionId>[^/]+)/stream$",
           },
           { dest: "/index", src: "/" },
           { dest: "/__server", src: "/(.*)" },
@@ -485,10 +485,10 @@ describe("buildApplication", () => {
     ).resolves.toContain("export default");
     expect(vercelConfig.routes).toEqual([
       { handle: "filesystem" },
-      { dest: "/eve/__server", src: "/eve/v1/health" },
+      { dest: "/arckhe-eve/__server", src: "/arckhe-eve/v1/health" },
       {
-        dest: "/eve/__server",
-        src: "^/eve/v1/session/(?<sessionId>[^/]+)/stream$",
+        dest: "/arckhe-eve/__server",
+        src: "^/arckhe-eve/v1/session/(?<sessionId>[^/]+)/stream$",
       },
     ]);
     await expect(readFile(staleFlowOutputPath, "utf8")).resolves.toBe("stale\n");
@@ -590,8 +590,8 @@ describe("buildApplication", () => {
       routes: unknown[];
     };
     expect(vercelConfig.routes).toContainEqual({
-      dest: "/eve/__server",
-      src: "/eve/v1/health",
+      dest: "/arckhe-eve/__server",
+      src: "/arckhe-eve/v1/health",
     });
   });
 
@@ -622,7 +622,7 @@ describe("buildApplication", () => {
               framework: "eve",
               name: "eve-support",
               root: ".",
-              routePrefix: "/eve/agents/support",
+              routePrefix: "/arckhe-eve/agents/support",
             },
           ],
         },
@@ -640,8 +640,8 @@ describe("buildApplication", () => {
       routes: unknown[];
     };
     expect(vercelConfig.routes).toContainEqual({
-      dest: "/eve/__server",
-      src: "/eve/v1/health",
+      dest: "/arckhe-eve/__server",
+      src: "/arckhe-eve/v1/health",
     });
   });
 
@@ -681,7 +681,7 @@ describe("buildApplication", () => {
             "eve-support": {
               framework: "eve",
               root: "agents/support",
-              routePrefix: "/eve/agents/support",
+              routePrefix: "/arckhe-eve/agents/support",
             },
           },
           version: 3,
@@ -700,8 +700,8 @@ describe("buildApplication", () => {
       routes: unknown[];
     };
     expect(vercelConfig.routes).toContainEqual({
-      dest: "/eve/__server",
-      src: "/eve/v1/health",
+      dest: "/arckhe-eve/__server",
+      src: "/arckhe-eve/v1/health",
     });
   });
 
@@ -750,8 +750,8 @@ describe("buildApplication", () => {
       routes: unknown[];
     };
     expect(vercelConfig.routes).toContainEqual({
-      dest: "/eve/__server",
-      src: "/eve/v1/health",
+      dest: "/arckhe-eve/__server",
+      src: "/arckhe-eve/v1/health",
     });
   });
 

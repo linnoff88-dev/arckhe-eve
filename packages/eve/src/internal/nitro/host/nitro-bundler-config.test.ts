@@ -36,7 +36,7 @@ describe("createNitroBundlerConfig", () => {
       "warn",
       {
         loc: {
-          file: "/repo/packages/eve/.generated/compiled/gray-matter/index.js",
+          file: "/repo/packages/arckhe-eve/.generated/compiled/gray-matter/index.js",
         },
         message: "generated compiled dependency implementation detail",
       },
@@ -45,7 +45,7 @@ describe("createNitroBundlerConfig", () => {
     onLog(
       "warn",
       {
-        id: "/repo/packages/eve/dist/src/compiled/gray-matter/index.js",
+        id: "/repo/packages/arckhe-eve/dist/src/compiled/gray-matter/index.js",
         message: "dist compiled dependency implementation detail",
       },
       defaultHandler,
@@ -53,7 +53,7 @@ describe("createNitroBundlerConfig", () => {
     onLog(
       "warn",
       {
-        id: "/repo/packages/eve/src/internal/nitro/host/create-application-nitro.ts",
+        id: "/repo/packages/arckhe-eve/src/internal/nitro/host/create-application-nitro.ts",
         message: "eve build warning",
       },
       defaultHandler,
@@ -61,7 +61,7 @@ describe("createNitroBundlerConfig", () => {
     onLog(
       "error",
       {
-        id: "/repo/packages/eve/dist/src/compiled/gray-matter/index.js",
+        id: "/repo/packages/arckhe-eve/dist/src/compiled/gray-matter/index.js",
         message: "dependency build failure",
       },
       defaultHandler,

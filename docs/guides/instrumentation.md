@@ -23,7 +23,7 @@ The two configurable surfaces send AI SDK spans to your OpenTelemetry backend. W
 
 ```ts title="agent/instrumentation.ts"
 import { BraintrustExporter } from "@braintrust/otel";
-import { defineInstrumentation } from "eve/instrumentation";
+import { defineInstrumentation } from "arckhe-eve/instrumentation";
 import { registerOTel } from "@vercel/otel";
 
 export default defineInstrumentation({
@@ -65,7 +65,7 @@ _Runtime context_ is an [AI SDK concept](https://ai-sdk.dev/docs/reference/ai-sd
 Use it when the values depend on the current session, turn, step, channel, or model input:
 
 ```ts
-import { defineInstrumentation, isChannel } from "eve/instrumentation";
+import { defineInstrumentation, isChannel } from "arckhe-eve/instrumentation";
 import supportChannel from "./channels/support";
 
 export default defineInstrumentation({
@@ -144,7 +144,7 @@ Note: By default, telemetry records full message history and model outputs You m
 
 ## Debugging
 
-`eve info` is the fastest way to see what eve actually picked up: the active tools, skills, subagents, schedules, routes, and discovery diagnostics. eve also writes inspectable artifacts under `.eve/`, kept even when discovery hits errors:
+`eve info` is the fastest way to see what eve actually picked up: the active tools, skills, subagents, schedules, routes, and discovery diagnostics. eve also writes inspectable artifacts under `.arckhe-eve/`, kept even when discovery hits errors:
 
 | Artifact                        | Tells you                                   |
 | ------------------------------- | ------------------------------------------- |
@@ -159,11 +159,11 @@ When `eve build` fails on discovery errors, the CLI prints the full diagnostics 
 
 | Symptom                                       | Likely cause and fix                                                                                                                                                                                                                                                        |
 | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tool not discovered (the model never sees it) | Run `eve info`. Confirm the file is in the right slot (`agent/tools/<name>.ts`) and default-exports `defineTool(...)`, and check `.eve/diagnostics.json` for shape errors. `schedules/` are root-only.                                                                      |
+| Tool not discovered (the model never sees it) | Run `eve info`. Confirm the file is in the right slot (`agent/tools/<name>.ts`) and default-exports `defineTool(...)`, and check `.arckhe-eve/diagnostics.json` for shape errors. `schedules/` are root-only.                                                                      |
 | Model won't call a tool it should             | Tighten the tool `description` and `inputSchema`; put procedural guidance in a [skill](../skills), not the description. Confirm it's in the active set with `eve info`.                                                                                                     |
 | Stuck on `session.waiting`                    | The turn is parked on an approval, a question, or a connection sign-in. Answer it, or POST a follow-up with the `continuationToken` (a stale token is rejected).                                                                                                            |
 | 401 on production routes                      | Expected: auth fails closed. Replace `placeholderAuth()` with your route policy. Use `vercelOidc()` only for Vercel-issued tokens; otherwise configure `httpBasic()`, JWT/OIDC helpers, or a custom `AuthFn`. See [Auth and route protection](./auth-and-route-protection). |
-| Build fails with discovery errors             | Read the printed diagnostics and `.eve/diagnostics.json`; confirm the root-vs-subagent boundary is valid and secrets come from env vars.                                                                                                                                    |
+| Build fails with discovery errors             | Read the printed diagnostics and `.arckhe-eve/diagnostics.json`; confirm the root-vs-subagent boundary is valid and secrets come from env vars.                                                                                                                                    |
 
 ## What to read next
 

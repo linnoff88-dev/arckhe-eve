@@ -8,7 +8,7 @@ import { workflowEntryReference } from "#execution/workflow-runtime.js";
  * balancers and uptime monitors can probe it without credentials.
  * Channels that need authenticated health probes should author their own
  * channel file with the verifier helpers from
- * `eve/channels/auth`.
+ * `arckhe-eve/channels/auth`.
  */
 export default async (_event: H3Event<{ body: unknown }>): Promise<Response> => {
   return Response.json({

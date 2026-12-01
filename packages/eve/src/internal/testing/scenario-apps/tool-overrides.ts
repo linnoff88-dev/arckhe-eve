@@ -20,14 +20,14 @@ export default defineAgent({
 `,
     "agent/instructions.md": `A fixture agent that exercises every framework-tool override pattern: wrap, disable, and replace.
 `,
-    "agent/tools/agent.ts": `import { disableTool } from "eve/tools";
+    "agent/tools/agent.ts": `import { disableTool } from "arckhe-eve/tools";
 
 // Removes the root-only recursive self-copy tool.
 export default disableTool();
 `,
-    "agent/tools/bash.ts": `import { defineTool } from "eve/tools";
-import { always } from "eve/tools/approval";
-import { bash } from "eve/tools/defaults";
+    "agent/tools/bash.ts": `import { defineTool } from "arckhe-eve/tools";
+import { always } from "arckhe-eve/tools/approval";
+import { bash } from "arckhe-eve/tools/defaults";
 
 // Wraps the framework \`bash\` tool: spread the default and replace \`execute\`
 // with a thin pre-hook that delegates to the original. The framework's
@@ -41,8 +41,8 @@ export default defineTool({
   },
 });
 `,
-    "agent/tools/todo.ts": `import { defineState } from "eve/context";
-import { defineTool } from "eve/tools";
+    "agent/tools/todo.ts": `import { defineState } from "arckhe-eve/context";
+import { defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 
 interface NoteListState {
@@ -66,14 +66,14 @@ export default defineTool({
   },
 });
 `,
-    "agent/tools/web_fetch.ts": `import { disableTool } from "eve/tools";
+    "agent/tools/web_fetch.ts": `import { disableTool } from "arckhe-eve/tools";
 
 // Removes the framework \`web_fetch\` tool from this agent's resolved tool set.
 // The compiler reads the filename slug ("web_fetch") to determine which
 // framework default this sentinel disables.
 export default disableTool();
 `,
-    "agent/tools/web_search.ts": `import { disableTool } from "eve/tools";
+    "agent/tools/web_search.ts": `import { disableTool } from "arckhe-eve/tools";
 
 // Removes the framework \`web_search\` tool from this agent's resolved tool set.
 // The compiler reads the filename slug ("web_search") to determine which

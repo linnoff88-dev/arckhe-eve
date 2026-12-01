@@ -207,11 +207,11 @@ describe("ensureChannel", () => {
     const tsconfig = JSON.parse(await readFile(join(projectRoot, "tsconfig.json"), "utf8")) as {
       include?: string[];
     };
-    expect(tsconfig.include).not.toContain(".eve/**/*.d.ts");
+    expect(tsconfig.include).not.toContain(".arckhe-eve/**/*.d.ts");
     await expect(readFile(join(projectRoot, "pnpm-workspace.yaml"), "utf8")).resolves.toBe(
       PNPM_WORKSPACE_CONTENT,
     );
-    // withEve() generates the eve service + /eve/v1/* routes into
+    // withEve() generates the eve service + /arckhe-eve/v1/* routes into
     // .vercel/output/config.json at build time, so the scaffold only writes a
     // minimal vercel.json rather than a services block the platform rejects.
     await expect(readFile(join(projectRoot, "vercel.json"), "utf8")).resolves.toBe(
@@ -771,7 +771,7 @@ describe("scaffoldExtensionProject", () => {
     expect(packageJson.scripts?.dev).toBeUndefined();
 
     const extensionSource = await readFile(join(projectRoot, "extension/extension.ts"), "utf8");
-    expect(extensionSource).toContain('from "eve/extension"');
+    expect(extensionSource).toContain('from "arckhe-eve/extension"');
     expect(extensionSource).toContain("defineExtension");
     expect(extensionSource).toContain("apiKey");
     await expect(pathExists(join(projectRoot, "extension/tools"))).resolves.toBe(false);
@@ -836,7 +836,7 @@ describe("scaffoldBaseProject", () => {
     );
     const agentsMd = await readFile(join(projectRoot, "AGENTS.md"), "utf8");
     expect(agentsMd).toContain("installed eve package docs");
-    expect(agentsMd).toContain("node_modules/eve/docs/");
+    expect(agentsMd).toContain("node_modules/arckhe-eve/docs/");
     expect(agentsMd).toContain("resolve the\ninstalled `eve` package location");
     // `vercel deploy` uploads everything a .vercelignore doesn't exclude, and
     // the platform default-ignores only the .env.local variants — eve's dev

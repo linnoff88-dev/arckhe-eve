@@ -47,14 +47,14 @@ const OVERRIDE_AUTH: SessionAuthContext = {
 };
 
 /**
- * Creates a POST handler test harness for the create route (POST /eve/v1/session).
+ * Creates a POST handler test harness for the create route (POST /arckhe-eve/v1/session).
  * Returns a `fetch(req)` function and a `send` mock so tests can inspect
  * what the handler passed through.
  */
 function createEveCreateHandler(input: EveChannelInput) {
   const channel = eveChannel(input);
   const createRoute = channel.routes.find(
-    (r) => r.method === "POST" && r.path === "/eve/v1/session",
+    (r) => r.method === "POST" && r.path === "/arckhe-eve/v1/session",
   );
   if (!createRoute) throw new Error("No create POST route found");
 
@@ -88,12 +88,12 @@ function createEveCreateHandler(input: EveChannelInput) {
 
 /**
  * Creates a POST handler test harness for the continue route
- * (POST /eve/v1/session/:sessionId).
+ * (POST /arckhe-eve/v1/session/:sessionId).
  */
 function createEveContinueHandler(input: EveChannelInput) {
   const channel = eveChannel(input);
   const continueRoute = channel.routes.find(
-    (r) => r.method === "POST" && r.path === "/eve/v1/session/:sessionId",
+    (r) => r.method === "POST" && r.path === "/arckhe-eve/v1/session/:sessionId",
   );
   if (!continueRoute) throw new Error("No continue POST route found");
 
@@ -130,12 +130,12 @@ function createEveContinueHandler(input: EveChannelInput) {
 
 /**
  * Creates a POST handler test harness for the cancel-turn route
- * (POST /eve/v1/session/:sessionId/cancel).
+ * (POST /arckhe-eve/v1/session/:sessionId/cancel).
  */
 function createEveCancelHandler(input: EveChannelInput) {
   const channel = eveChannel(input);
   const cancelRoute = channel.routes.find(
-    (r) => r.method === "POST" && r.path === "/eve/v1/session/:sessionId/cancel",
+    (r) => r.method === "POST" && r.path === "/arckhe-eve/v1/session/:sessionId/cancel",
   );
   if (!cancelRoute) throw new Error("No cancel POST route found");
 
@@ -163,7 +163,7 @@ function createEveCancelHandler(input: EveChannelInput) {
 }
 
 function cancelRequest(body?: unknown): Request {
-  return new Request("https://example.com/eve/v1/session/test-session-id/cancel", {
+  return new Request("https://example.com/arckhe-eve/v1/session/test-session-id/cancel", {
     ...(body === undefined
       ? {}
       : {
@@ -178,7 +178,7 @@ function cancelRequest(body?: unknown): Request {
 function createEveStreamHandler(input: EveChannelInput) {
   const channel = eveChannel(input);
   const streamRoute = channel.routes.find(
-    (route) => route.method === "GET" && route.path === "/eve/v1/session/:sessionId/stream",
+    (route) => route.method === "GET" && route.path === "/arckhe-eve/v1/session/:sessionId/stream",
   );
   if (!streamRoute) throw new Error("No session stream GET route found");
 
@@ -373,7 +373,7 @@ describe("eveChannel — stream cursor", () => {
     const handler = createEveStreamHandler({ auth: none() });
 
     const response = await handler.fetch(
-      "https://eve.test/eve/v1/session/test-session-id/stream?startIndex=-1",
+      "https://eve.test/arckhe-eve/v1/session/test-session-id/stream?startIndex=-1",
     );
 
     expect(response.status).toBe(200);
@@ -385,7 +385,7 @@ describe("eveChannel — stream cursor", () => {
     async (startIndex) => {
       const handler = createEveStreamHandler({ auth: none() });
       const response = await handler.fetch(
-        `https://eve.test/eve/v1/session/test-session-id/stream?startIndex=${encodeURIComponent(startIndex)}`,
+        `https://eve.test/arckhe-eve/v1/session/test-session-id/stream?startIndex=${encodeURIComponent(startIndex)}`,
       );
 
       expect(response.status).toBe(400);
@@ -400,7 +400,7 @@ describe("eveChannel — onMessage", () => {
       expect(ctx.eve.caller).toEqual(ACCEPTED_AUTH);
       expect(defaultEveAuth(ctx)).toEqual(ACCEPTED_AUTH);
       expect(ctx.eve.sessionId).toBeUndefined();
-      expect(ctx.eve.request.url).toBe("https://example.com/eve/v1/session");
+      expect(ctx.eve.request.url).toBe("https://example.com/arckhe-eve/v1/session");
       expect(message).toBe("What word is selected?");
       return { auth: defaultEveAuth(ctx), context: ["Authenticated caller profile: enterprise"] };
     });
@@ -591,7 +591,7 @@ describe("eveChannel — create session (text)", () => {
           callId: "call-1",
           subagentName: "research",
           token: "tok123",
-          url: "https://caller.example.com/eve/v1/callback/tok123",
+          url: "https://caller.example.com/arckhe-eve/v1/callback/tok123",
         },
         message: "hi",
         mode: "task",
@@ -605,7 +605,7 @@ describe("eveChannel — create session (text)", () => {
         callId: "call-1",
         subagentName: "research",
         token: "tok123",
-        url: "https://caller.example.com/eve/v1/callback/tok123",
+        url: "https://caller.example.com/arckhe-eve/v1/callback/tok123",
       },
       mode: "task",
     });
@@ -619,7 +619,7 @@ describe("eveChannel — create session (text)", () => {
         callback: {
           subagentName: "research",
           token: "tok123",
-          url: "https://caller.example.com/eve/v1/callback/tok123",
+          url: "https://caller.example.com/arckhe-eve/v1/callback/tok123",
         },
         message: "hi",
         mode: "task",
@@ -642,7 +642,7 @@ describe("eveChannel — create session (text)", () => {
           callId: "call-1",
           subagentName: "research",
           token: "tok123",
-          url: "https://caller.example.com/eve/v1/callback/other-token",
+          url: "https://caller.example.com/arckhe-eve/v1/callback/other-token",
         },
         message: "hi",
         mode: "task",
@@ -666,7 +666,7 @@ describe("eveChannel — create session (text)", () => {
           extra: true,
           subagentName: "research",
           token: "tok123",
-          url: "https://caller.example.com/eve/v1/callback/tok123",
+          url: "https://caller.example.com/arckhe-eve/v1/callback/tok123",
         },
         message: "hi",
         mode: "task",
@@ -800,7 +800,7 @@ describe("eveChannel — create session (text)", () => {
     const handler = createEveCreateHandler({ auth: none() });
 
     const response = await handler.fetch(
-      new Request("https://example.com/eve/v1/session", {
+      new Request("https://example.com/arckhe-eve/v1/session", {
         body: "not-json",
         headers: { "content-type": "application/json" },
         method: "POST",

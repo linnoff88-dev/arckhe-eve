@@ -1,6 +1,6 @@
 "use client";
 
-import { useEveAgent } from "eve/react";
+import { useEveAgent } from "arckhe-eve/react";
 import { type FormEvent, type JSX, useEffect, useMemo, useRef, useState } from "react";
 
 import { traceReducer } from "./trace-reducer";

@@ -14,9 +14,9 @@ const VERCEL_JSON_FILE_NAME = "vercel.json";
 const VERCEL_OUTPUT_CONFIG_FILE_NAME = ".vercel/output/config.json";
 const VERCEL_BUILD_OUTPUT_VERSION = 3;
 const EVE_SERVICE_NAME = "eve";
-const EVE_SERVICE_ROUTE_SRC = "^/eve/v1/(.*)$";
-const EVE_SERVICE_ROUTE_PATH = "/eve/v1/$1";
-const EVE_VERCEL_SERVICES_DIRECTORY = ".eve/vercel-services";
+const EVE_SERVICE_ROUTE_SRC = "^/arckhe-eve/v1/(.*)$";
+const EVE_SERVICE_ROUTE_PATH = "/arckhe-eve/v1/$1";
+const EVE_VERCEL_SERVICES_DIRECTORY = ".arckhe-eve/vercel-services";
 
 interface VercelServiceMount {
   readonly path?: string;
@@ -350,7 +350,7 @@ function createEveServiceRouteSrc(publicRoutePrefix: string): string {
   const normalizedPrefix = publicRoutePrefix.startsWith("/")
     ? publicRoutePrefix
     : `/${publicRoutePrefix}`;
-  return `^${escapeRegExp(normalizedPrefix)}/eve/v1/(.*)$`;
+  return `^${escapeRegExp(normalizedPrefix)}/arckhe-eve/v1/(.*)$`;
 }
 
 function escapeRegExp(value: string): string {

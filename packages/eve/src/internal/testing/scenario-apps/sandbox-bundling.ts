@@ -19,8 +19,8 @@ export default defineAgent({
   model: "openai/gpt-5.4-mini",
 });
 `,
-    "agent/channels/eve.ts": `import { none } from "eve/channels/auth";
-import { eveChannel } from "eve/channels/eve";
+    "agent/channels/eve.ts": `import { none } from "arckhe-eve/channels/auth";
+import { eveChannel } from "arckhe-eve/channels/eve";
 
 export default eveChannel({ auth: none() });
 `,

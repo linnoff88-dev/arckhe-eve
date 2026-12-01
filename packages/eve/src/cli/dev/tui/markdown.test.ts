@@ -12,7 +12,7 @@ describe("renderMarkdown", () => {
   it("preserves underscores across multiple URLs on one line", () => {
     const challenge = "https://connect.vercel.com/authorize/sca_token_value";
     const hook =
-      "http://localhost:3000/eve/v1/connections/whoami_token/callback/wrun_01KTAJ%3Aauth";
+      "http://localhost:3000/arckhe-eve/v1/connections/whoami_token/callback/wrun_01KTAJ%3Aauth";
     const rendered = renderMarkdown(`${challenge} ${hook}`);
     expect(rendered).toContain(challenge);
     expect(rendered).toContain(hook);

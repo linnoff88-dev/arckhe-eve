@@ -1,5 +1,5 @@
-import { defineEval } from "eve/evals";
-import { equals } from "eve/evals/expect";
+import { defineEval } from "arckhe-eve/evals";
+import { equals } from "arckhe-eve/evals/expect";
 
 /**
  * Session token limits over HTTP: a conversation session that crosses its

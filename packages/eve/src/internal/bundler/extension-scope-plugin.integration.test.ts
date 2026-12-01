@@ -15,7 +15,7 @@ import {
 const externalizeEvePlugin = {
   name: "test-externalize-eve",
   resolveId(source: string) {
-    return source.startsWith("eve/") ? { id: source, external: true } : undefined;
+    return source.startsWith("arckhe-eve/") ? { id: source, external: true } : undefined;
   },
 };
 
@@ -43,7 +43,7 @@ async function bundle(input: string, plugins: unknown[]): Promise<string> {
 }
 
 const STATE_MODULE = [
-  'import { defineState } from "eve/context";',
+  'import { defineState } from "arckhe-eve/context";',
   'export const budget = defineState("budget", () => ({ count: 0 }));',
   "",
 ].join("\n");
@@ -61,7 +61,7 @@ describe("extension-scope plugin (bundled)", () => {
       externalizeEvePlugin,
     ]);
     expect(code).toContain("acme-crm");
-    expect(code).toContain("eve/context");
+    expect(code).toContain("arckhe-eve/context");
   });
 
   it("leaves a module outside every extension source root unscoped", async () => {

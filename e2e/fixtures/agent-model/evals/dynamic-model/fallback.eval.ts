@@ -1,4 +1,4 @@
-import { defineEval } from "eve/evals";
+import { defineEval } from "arckhe-eve/evals";
 
 const model = process.env.EVE_E2E_MODEL ?? "openai/gpt-5.6-sol";
 

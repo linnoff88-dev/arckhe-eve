@@ -18,7 +18,7 @@ const RESOURCE_SKILLS_DIRECTORY = "skills";
 
 /**
  * Materializes the per-node workspace resource trees under
- * `.eve/compile/workspace-resources/` and returns a manifest whose node
+ * `.arckhe-eve/compile/workspace-resources/` and returns a manifest whose node
  * descriptors point at the freshly-written directories.
  *
  * Idempotent against an existing compile run: the resources directory

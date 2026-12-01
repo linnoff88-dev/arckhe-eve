@@ -134,7 +134,7 @@ export interface EveEvalTaskResult {
 export type AssertionSeverity = "gate" | "soft";
 
 /**
- * A value-level assertion produced by the builders in `eve/evals/expect`
+ * A value-level assertion produced by the builders in `arckhe-eve/evals/expect`
  * (e.g. `includes`, `equals`, `similarity`) and applied to an explicit value
  * via `t.check(value, assertion)`. Boolean assertions score exactly 0 or 1.
  *
@@ -369,7 +369,7 @@ export interface EveEvalContext extends EveEvalSessionDriver, EveEvalAssertions 
   /** Create an additional independent session against the same target. */
   newSession(): EveEvalSession;
 
-  /** Apply a value-level assertion (from `eve/evals/expect`) to a value. */
+  /** Apply a value-level assertion (from `arckhe-eve/evals/expect`) to a value. */
   check(value: unknown, assertion: Assertion): AssertionHandle;
   /** Record an immediate gate and abort dependent control flow when it fails. */
   require<T>(value: T, assertion: Assertion): Promise<T>;

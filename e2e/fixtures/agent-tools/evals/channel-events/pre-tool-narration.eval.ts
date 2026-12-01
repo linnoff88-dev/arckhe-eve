@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
 
-import type { HandleMessageStreamEvent } from "eve/client";
-import { defineEval, type EveEvalTargetHandle } from "eve/evals";
-import { satisfies } from "eve/evals/expect";
+import type { HandleMessageStreamEvent } from "arckhe-eve/client";
+import { defineEval, type EveEvalTargetHandle } from "arckhe-eve/evals";
+import { satisfies } from "arckhe-eve/evals/expect";
 
 const STREAMED_ACTION_TOOL = "streamed-action";
 

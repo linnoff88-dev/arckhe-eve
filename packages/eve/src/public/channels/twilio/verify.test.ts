@@ -17,7 +17,7 @@ function signedRequest(input: {
   readonly signature?: string;
   readonly omitSignature?: boolean;
 }): Request {
-  const url = input.url ?? "https://example.com/eve/v1/twilio/messages?foo=bar";
+  const url = input.url ?? "https://example.com/arckhe-eve/v1/twilio/messages?foo=bar";
   const signature =
     input.signature ??
     signTwilioRequest({

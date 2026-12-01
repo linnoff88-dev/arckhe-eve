@@ -190,7 +190,7 @@ async function waitForTargetHealth(client: Client, url: string): Promise<void> {
 
 function assertAgentInfoShape(info: AgentInfoResult, url: string): void {
   if (info.kind !== "eve-agent-info" || info.version !== 1) {
-    throw new Error(`Eval target ${url} returned an unrecognized /eve/v1/info payload.`);
+    throw new Error(`Eval target ${url} returned an unrecognized /arckhe-eve/v1/info payload.`);
   }
 }
 

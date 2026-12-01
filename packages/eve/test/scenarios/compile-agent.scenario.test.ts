@@ -257,17 +257,17 @@ describe("compiler artifacts", () => {
     expect(normalizeCompileMetadata(compileMetadata)).toMatchObject({
       compile: {
         moduleMap: {
-          path: ".eve/compile/module-map.mjs",
+          path: ".arckhe-eve/compile/module-map.mjs",
           sha256: "<sha256>",
         },
       },
       discovery: {
         diagnostics: {
-          path: ".eve/discovery/diagnostics.json",
+          path: ".arckhe-eve/discovery/diagnostics.json",
           sha256: "<sha256>",
         },
         manifest: {
-          path: ".eve/discovery/agent-discovery-manifest.json",
+          path: ".arckhe-eve/discovery/agent-discovery-manifest.json",
           sha256: "<sha256>",
         },
         sourceGraphHash: "<sha256>",
@@ -457,11 +457,11 @@ describe("compiler artifacts", () => {
 
     expect(firstMetadata.kind).toBe(COMPILE_METADATA_KIND);
     expect(firstMetadata.version).toBe(COMPILE_METADATA_VERSION);
-    expect(firstMetadata.compile.moduleMap.path).toBe(".eve/compile/module-map.mjs");
+    expect(firstMetadata.compile.moduleMap.path).toBe(".arckhe-eve/compile/module-map.mjs");
     expect(firstMetadata.discovery.manifest.path).toBe(
-      ".eve/discovery/agent-discovery-manifest.json",
+      ".arckhe-eve/discovery/agent-discovery-manifest.json",
     );
-    expect(firstMetadata.discovery.diagnostics.path).toBe(".eve/discovery/diagnostics.json");
+    expect(firstMetadata.discovery.diagnostics.path).toBe(".arckhe-eve/discovery/diagnostics.json");
     expect(firstMetadata.discovery.manifest.sha256).not.toBe(
       secondMetadata.discovery.manifest.sha256,
     );
@@ -477,7 +477,7 @@ describe("compileAgent", () => {
       files: {
         "agent/agent.mjs": 'export default { model: "openai/gpt-5.4" };\n',
         "agent/channels/support.ts": [
-          'import { defineChannel, POST } from "eve/channels";',
+          'import { defineChannel, POST } from "arckhe-eve/channels";',
           "",
           "export default defineChannel({",
           "  state: { queueId: null as string | null },",
@@ -488,7 +488,7 @@ describe("compileAgent", () => {
         ].join("\n"),
         "agent/instructions.md": "You are a precise assistant.\n",
         "agent/instrumentation.ts": [
-          'import { defineInstrumentation, isChannel } from "eve/instrumentation";',
+          'import { defineInstrumentation, isChannel } from "arckhe-eve/instrumentation";',
           'import supportChannel from "./channels/support.js";',
           "",
           "export default defineInstrumentation({",
@@ -561,7 +561,7 @@ describe("compileAgent", () => {
         "node_modules/@acme/crm/extension/instructions/policy.mjs":
           'export default { markdown: "Prefer the CRM over guessing." };\n',
         "node_modules/@acme/crm/extension/tools/crm_search.mjs": [
-          'import { defineTool } from "eve/tools";',
+          'import { defineTool } from "arckhe-eve/tools";',
           "",
           "export default defineTool({",
           '  description: "Search the CRM.",',
@@ -1105,7 +1105,7 @@ describe("compileAgent", () => {
         logicalPath: "subagents/weather.ts",
         name: "weather",
         nodeId: "subagents/weather.ts",
-        path: "/eve/v1/session",
+        path: "/arckhe-eve/v1/session",
         sourceId: "subagents/weather.ts",
       },
     ]);
@@ -1118,7 +1118,7 @@ describe("compileAgent", () => {
         logicalPath: "subagents/qux.ts",
         name: "qux",
         nodeId: "subagents/qux.ts",
-        path: "/eve/v1/session",
+        path: "/arckhe-eve/v1/session",
         sourceId: "subagents/qux.ts",
         url: "https://qux.example.com",
       },

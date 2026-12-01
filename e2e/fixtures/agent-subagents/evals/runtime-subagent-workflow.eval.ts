@@ -1,4 +1,4 @@
-import { defineEval } from "eve/evals";
+import { defineEval } from "arckhe-eve/evals";
 
 const CHILD_TOKEN = "CHILD_WORKFLOW_TOOL_NOT_AVAILABLE";
 

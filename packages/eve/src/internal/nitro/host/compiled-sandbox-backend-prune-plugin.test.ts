@@ -6,7 +6,7 @@ describe("createCompiledSandboxBackendPrunePlugin", () => {
   it("keeps the hosted local-backend stub aligned with the local facade exports", () => {
     const plugin = createCompiledSandboxBackendPrunePlugin();
     const resolved = plugin.resolveId?.(
-      "/repo/packages/eve/dist/src/execution/sandbox/bindings/local.js",
+      "/repo/packages/arckhe-eve/dist/src/execution/sandbox/bindings/local.js",
       undefined,
     );
     if (resolved == null) {

@@ -1,4 +1,4 @@
-import { Client } from "eve/client";
+import { Client } from "arckhe-eve/client";
 import {
   EveTUIRunner,
   MockScreen,

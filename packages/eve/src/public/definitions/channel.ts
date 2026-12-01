@@ -101,7 +101,7 @@ export interface RouteContext {
    * before the route handler runs. `null` when the host can't observe a
    * peer address (e.g. unit tests calling `route.fetch` directly).
    *
-   * Pass this to {@link isIpAllowed} from `eve/channels/auth`
+   * Pass this to {@link isIpAllowed} from `arckhe-eve/channels/auth`
    * when implementing IP allowlisting in a route.
    */
   readonly requestIp: string | null;

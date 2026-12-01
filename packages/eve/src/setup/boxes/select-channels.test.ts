@@ -176,7 +176,7 @@ describe("selectChannels box", () => {
       asker: createAsker(multiselect),
       variant: "channels-add",
       disabledChannelReasons: {
-        web: "POST /eve/v1/session already registered",
+        web: "POST /arckhe-eve/v1/session already registered",
         slack: "Slack channel already registered",
       },
     });
@@ -187,7 +187,7 @@ describe("selectChannels box", () => {
       expect.objectContaining({
         value: "web",
         disabled: true,
-        disabledReason: "POST /eve/v1/session already registered",
+        disabledReason: "POST /arckhe-eve/v1/session already registered",
       }),
       expect.objectContaining({
         value: "slack",

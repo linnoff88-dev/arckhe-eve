@@ -93,7 +93,7 @@ function packageJsonTemplate(includeRootOnlyFields: boolean): string {
   }}\n`;
 }
 
-const EXTENSION_DECLARATION_TEMPLATE = `import { defineExtension } from "eve/extension";
+const EXTENSION_DECLARATION_TEMPLATE = `import { defineExtension } from "arckhe-eve/extension";
 import { z } from "zod";
 
 export default defineExtension({
@@ -137,7 +137,7 @@ skills, hooks, and instruction fragments that a consuming agent mounts under
 \`agent/extensions/\`.
 
 Before writing code, read the Extensions guide from the installed eve package
-docs. In most installs, those docs are at \`node_modules/eve/docs/extensions.md\`.
+docs. In most installs, those docs are at \`node_modules/arckhe-eve/docs/extensions.md\`.
 In workspaces or local package installs, resolve the installed \`eve\` package
 location first and read its \`docs/extensions.md\`. If package docs are
 unavailable, use https://eve.dev/docs/extensions as a fallback.
@@ -145,7 +145,7 @@ unavailable, use https://eve.dev/docs/extensions as a fallback.
 ## Authoring
 
 - Declare the extension in \`extension/extension.ts\` with \`defineExtension\` from
-  \`eve/extension\`. Config is optional; read bound values via the handle's
+  \`arckhe-eve/extension\`. Config is optional; read bound values via the handle's
   \`.config\` in tools and hooks.
 - Add contributions under \`extension/\` the same way as in an agent:
   \`tools/\`, \`connections/\`, \`skills/\`, \`hooks/\`, and optional instruction

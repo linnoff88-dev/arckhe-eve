@@ -58,7 +58,7 @@ async function createNextStyleImportSnapshotFixture(): Promise<{ readonly appRoo
     join(agentRoot, "agent.ts"),
     [
       'import { createEveModelRouter } from "./model-router";',
-      'import { authSessionAuth } from "@/features/editor/eve/auth-session";',
+      'import { authSessionAuth } from "@/features/editor/arckhe-eve/auth-session";',
       "",
       "export const routed = createEveModelRouter(authSessionAuth);",
       "",

@@ -9,7 +9,7 @@ import {
 const SECRET = "github-secret";
 
 function signedRequest(body: string, signature = signGitHubWebhookBody(body, SECRET)): Request {
-  return new Request("https://example.com/eve/v1/github", {
+  return new Request("https://example.com/arckhe-eve/v1/github", {
     body,
     headers: {
       "x-hub-signature-256": signature,
@@ -19,7 +19,7 @@ function signedRequest(body: string, signature = signGitHubWebhookBody(body, SEC
 }
 
 function jsonRequest(body: string): Request {
-  return new Request("https://example.com/eve/v1/github", {
+  return new Request("https://example.com/arckhe-eve/v1/github", {
     body,
     headers: { "content-type": "application/json" },
     method: "POST",

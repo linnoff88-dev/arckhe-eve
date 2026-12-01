@@ -142,7 +142,7 @@ function buildSignedRequest(input: {
   const signature = `v0=${createHmac("sha256", secret)
     .update(`v0:${timestamp}:${input.body}`)
     .digest("hex")}`;
-  return new Request("https://example.com/eve/v1/slack", {
+  return new Request("https://example.com/arckhe-eve/v1/slack", {
     method: "POST",
     headers: {
       "content-type": input.contentType ?? "application/json",
@@ -1934,7 +1934,7 @@ describe("slackChannel() webhookVerifier credentials path", () => {
     });
 
     const { body } = buildMentionBody();
-    const req = new Request("https://example.com/eve/v1/slack", {
+    const req = new Request("https://example.com/arckhe-eve/v1/slack", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body,
@@ -1953,7 +1953,7 @@ describe("slackChannel() webhookVerifier credentials path", () => {
     });
 
     const { body } = buildMentionBody();
-    const req = new Request("https://example.com/eve/v1/slack", {
+    const req = new Request("https://example.com/arckhe-eve/v1/slack", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body,

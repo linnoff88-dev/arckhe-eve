@@ -372,7 +372,7 @@ describe("runChannelsAddCommand", () => {
 
     await expect(readFile(join(projectRoot, "agent/channels/web.ts"), "utf8")).rejects.toThrow();
     expect(logger.errors).toEqual([
-      "Cannot scaffold Web Chat because agent/channels/custom.ts already defines POST /eve/v1/session. Web Chat scaffolds the same eve session routes.",
+      "Cannot scaffold Web Chat because agent/channels/custom.ts already defines POST /arckhe-eve/v1/session. Web Chat scaffolds the same eve session routes.",
     ]);
     expect(process.exitCode).toBe(1);
   });
@@ -482,7 +482,7 @@ describe("runChannelsAddCommand", () => {
       expect.objectContaining({
         value: "web",
         disabled: true,
-        disabledReason: "POST /eve/v1/session already registered",
+        disabledReason: "POST /arckhe-eve/v1/session already registered",
       }),
       expect.objectContaining({
         value: "slack",

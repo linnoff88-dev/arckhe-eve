@@ -1,5 +1,5 @@
-import type { EveAgentReducer, EveAgentReducerEvent } from "eve/react";
-import type { HandleMessageStreamEvent } from "eve/client";
+import type { EveAgentReducer, EveAgentReducerEvent } from "arckhe-eve/react";
+import type { HandleMessageStreamEvent } from "arckhe-eve/client";
 
 import { buildTraceTurnsFromTranscript } from "./trace";
 import type { TraceStep, TraceTurn, TranscriptStreamEvent } from "./types";

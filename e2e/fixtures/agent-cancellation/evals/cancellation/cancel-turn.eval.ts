@@ -1,5 +1,5 @@
-import { defineEval } from "eve/evals";
-import { satisfies } from "eve/evals/expect";
+import { defineEval } from "arckhe-eve/evals";
+import { satisfies } from "arckhe-eve/evals/expect";
 
 const TOOL_NAME = "wait-for-cancellation";
 

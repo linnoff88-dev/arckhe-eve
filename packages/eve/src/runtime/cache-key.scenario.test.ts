@@ -99,17 +99,17 @@ async function writeCompileMetadata(input: {
       {
         compile: {
           moduleMap: {
-            path: ".eve/compile/module-map.mjs",
+            path: ".arckhe-eve/compile/module-map.mjs",
             sha256: "module-map-hash",
           },
         },
         discovery: {
           diagnostics: {
-            path: ".eve/discovery/diagnostics.json",
+            path: ".arckhe-eve/discovery/diagnostics.json",
             sha256: "diagnostics-hash",
           },
           manifest: {
-            path: ".eve/discovery/agent-discovery-manifest.json",
+            path: ".arckhe-eve/discovery/agent-discovery-manifest.json",
             sha256: "manifest-hash",
           },
           sourceGraphHash: input.sourceGraphHash,

@@ -55,7 +55,7 @@ function makeEvent<T extends HandleMessageStreamEvent["type"]>(
 }
 
 function signedRequest(body: string): Request {
-  return new Request("https://example.com/eve/v1/telegram", {
+  return new Request("https://example.com/arckhe-eve/v1/telegram", {
     body,
     headers: {
       "content-type": "application/json",
@@ -133,7 +133,7 @@ describe("telegramChannel() inbound route", () => {
   it("mounts the default Telegram webhook route", () => {
     expect(
       telegramChannel().routes.map((route) => ({ method: route.method, path: route.path })),
-    ).toEqual([{ method: "POST", path: "/eve/v1/telegram" }]);
+    ).toEqual([{ method: "POST", path: "/arckhe-eve/v1/telegram" }]);
   });
 
   it("dispatches verified private messages with Telegram auth and chat-wide token", async () => {
@@ -266,7 +266,7 @@ describe("telegramChannel() inbound route", () => {
     const send = vi.fn();
 
     const response = await post.handler(
-      new Request("https://example.com/eve/v1/telegram", {
+      new Request("https://example.com/arckhe-eve/v1/telegram", {
         body: "{}",
         headers: { "x-telegram-bot-api-secret-token": "wrong" },
         method: "POST",

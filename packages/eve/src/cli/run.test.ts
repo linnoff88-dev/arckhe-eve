@@ -407,7 +407,7 @@ describe("eve dev local server ownership", () => {
 describe("eve build output ownership", () => {
   it("forwards a profile path relative to the application root", async () => {
     const buildHost = vi.fn(async () => "/app/.output");
-    const profilePath = ".eve/build-profiles/notes.json";
+    const profilePath = ".arckhe-eve/build-profiles/notes.json";
 
     await runCli(
       ["build", "--profile", profilePath],
@@ -424,7 +424,7 @@ describe("eve build output ownership", () => {
 
   it("resolves the internal service output directory from the build working directory", async () => {
     const buildHost = vi.fn(async () => "/service/.vercel/output");
-    const configuredDirectory = ".eve/vercel-services/eve/.vercel/output";
+    const configuredDirectory = ".arckhe-eve/vercel-services/arckhe-eve/.vercel/output";
     const configuredHostDirectory = ".vercel/output";
     vi.stubEnv("EVE_INTERNAL_BUILD_OUTPUT_DIRECTORY", configuredDirectory);
     vi.stubEnv("EVE_INTERNAL_HOST_BUILD_OUTPUT_DIRECTORY", configuredHostDirectory);
@@ -445,7 +445,7 @@ describe("eve build output ownership", () => {
   });
 
   it("rejects an incomplete internal Vercel service output contract", async () => {
-    vi.stubEnv("EVE_INTERNAL_BUILD_OUTPUT_DIRECTORY", ".eve/vercel-services/eve/.vercel/output");
+    vi.stubEnv("EVE_INTERNAL_BUILD_OUTPUT_DIRECTORY", ".arckhe-eve/vercel-services/arckhe-eve/.vercel/output");
 
     try {
       await expect(

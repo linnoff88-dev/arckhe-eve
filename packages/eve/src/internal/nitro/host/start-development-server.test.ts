@@ -43,7 +43,7 @@ const mocks = vi.hoisted(() => {
   const nitro = {
     close: vi.fn(async () => undefined),
     options: {
-      buildDir: "/tmp/eve-test/.eve/nitro",
+      buildDir: "/tmp/eve-test/.arckhe-eve/nitro",
       devServer: {
         hostname: "127.0.0.1",
         port: 0,
@@ -59,7 +59,7 @@ const mocks = vi.hoisted(() => {
     buildDevelopmentHostCandidate: vi.fn(async (input: { nitro: { close(): Promise<void> } }) => {
       await input.nitro.close();
       return {
-        entry: "/tmp/eve-test/.eve/dev-hosts/test/output/server/index.mjs",
+        entry: "/tmp/eve-test/.arckhe-eve/dev-hosts/test/output/server/index.mjs",
         workerData: {},
       };
     }),
@@ -84,19 +84,19 @@ const mocks = vi.hoisted(() => {
       },
       generation: {
         fingerprint: "test",
-        runtimeAppRoot: "/tmp/eve-test/.eve/dev-runtime/snapshots/test/source/app",
-        snapshotRoot: "/tmp/eve-test/.eve/dev-runtime/snapshots/test",
-        snapshotSourceRoot: "/tmp/eve-test/.eve/dev-runtime/snapshots/test/source",
+        runtimeAppRoot: "/tmp/eve-test/.arckhe-eve/dev-runtime/snapshots/test/source/app",
+        snapshotRoot: "/tmp/eve-test/.arckhe-eve/dev-runtime/snapshots/test",
+        snapshotSourceRoot: "/tmp/eve-test/.arckhe-eve/dev-runtime/snapshots/test/source",
         sourceRoot: "/tmp/eve-test",
       },
       workspaceExtensions: [],
       workspace: {
-        artifactsDir: "/tmp/eve-test/.eve/dev-hosts/test/artifacts",
-        compilerArtifactsDir: "/tmp/eve-test/.eve/dev-hosts/test/compiler",
-        nitroBuildDir: "/tmp/eve-test/.eve/dev-hosts/test/nitro",
-        nitroOutputDir: "/tmp/eve-test/.eve/dev-hosts/test/output",
-        rootDir: "/tmp/eve-test/.eve/dev-hosts/test",
-        workflowBuildDir: "/tmp/eve-test/.eve/dev-hosts/test/workflow",
+        artifactsDir: "/tmp/eve-test/.arckhe-eve/dev-hosts/test/artifacts",
+        compilerArtifactsDir: "/tmp/eve-test/.arckhe-eve/dev-hosts/test/compiler",
+        nitroBuildDir: "/tmp/eve-test/.arckhe-eve/dev-hosts/test/nitro",
+        nitroOutputDir: "/tmp/eve-test/.arckhe-eve/dev-hosts/test/output",
+        rootDir: "/tmp/eve-test/.arckhe-eve/dev-hosts/test",
+        workflowBuildDir: "/tmp/eve-test/.arckhe-eve/dev-hosts/test/workflow",
       },
     })),
     activateDevelopmentGeneration: vi.fn(async () => undefined),
@@ -106,7 +106,7 @@ const mocks = vi.hoisted(() => {
     removeDevelopmentHostWorkspace: vi.fn(async () => undefined),
     readFile: vi.fn(async (path: string) => {
       if (
-        path.endsWith("/.eve/dev-server-state.v1.json") &&
+        path.endsWith("/.arckhe-eve/dev-server-state.v1.json") &&
         fsControl.stateReadError !== undefined
       ) {
         throw fsControl.stateReadError;
@@ -132,14 +132,14 @@ const mocks = vi.hoisted(() => {
       layout: "nested" as const,
     })),
     resolveNitroCompiledArtifactsSource: vi.fn(() => ({
-      appRoot: "/tmp/eve-test/.eve/dev-runtime-test",
+      appRoot: "/tmp/eve-test/.arckhe-eve/dev-runtime-test",
       kind: "disk" as const,
       moduleMapLoaderPath: "/tmp/eve-package/authored-module-map-loader.ts",
     })),
     startAuthoredSourceWatcher: vi.fn(async () => authoredSourceWatcher),
     writeFile: vi.fn(async (path: string, value: string) => {
       if (
-        path.endsWith("/.eve/dev-server-state.v1.json") &&
+        path.endsWith("/.arckhe-eve/dev-server-state.v1.json") &&
         fsControl.stateWriteError !== undefined
       ) {
         throw fsControl.stateWriteError;
@@ -389,7 +389,7 @@ describe("createDevelopmentServer", () => {
     expect(mocks.startDevelopmentSandboxPrewarmInBackground).toHaveBeenCalledWith({
       appRoot: "/tmp/eve-test",
       compiledArtifactsSource: {
-        appRoot: "/tmp/eve-test/.eve/dev-runtime-test",
+        appRoot: "/tmp/eve-test/.arckhe-eve/dev-runtime-test",
         kind: "disk",
         moduleMapLoaderPath: "/tmp/eve-package/authored-module-map-loader.ts",
       },
@@ -550,7 +550,7 @@ describe("createDevelopmentServer", () => {
   it("serves runtime artifact state from the parent-owned control handler", async () => {
     const startDevelopmentServer = await loadStartDevelopmentServer();
     const server = await startDevelopmentServer("/tmp/eve-test");
-    const response = await callControlHandler("http://localhost/eve/v1/dev/runtime-artifacts");
+    const response = await callControlHandler("http://localhost/arckhe-eve/v1/dev/runtime-artifacts");
 
     if (!(response instanceof Response)) throw new Error("Expected a Response.");
     await expect(response.json()).resolves.toEqual({ revision: "/tmp/eve-test" });
@@ -577,7 +577,7 @@ describe("createDevelopmentServer", () => {
     const startDevelopmentServer = await loadStartDevelopmentServer();
     const server = await startDevelopmentServer("/tmp/eve-test");
     const response = await callControlHandler(
-      "http://localhost/eve/v1/dev/runtime-artifacts/rebuild?force=1",
+      "http://localhost/arckhe-eve/v1/dev/runtime-artifacts/rebuild?force=1",
     );
 
     expect(mocks.authoredSourceWatcher.rebuild).toHaveBeenCalledOnce();
@@ -591,7 +591,7 @@ describe("createDevelopmentServer", () => {
   it("registers a host-owned runtime rebuild handler that flushes queued changes", async () => {
     const startDevelopmentServer = await loadStartDevelopmentServer();
     const server = await startDevelopmentServer("/tmp/eve-test");
-    await callControlHandler("http://localhost/eve/v1/dev/runtime-artifacts/rebuild");
+    await callControlHandler("http://localhost/arckhe-eve/v1/dev/runtime-artifacts/rebuild");
 
     expect(mocks.authoredSourceWatcher.flush).toHaveBeenCalledOnce();
     expect(mocks.authoredSourceWatcher.rebuild).not.toHaveBeenCalled();
@@ -674,7 +674,7 @@ describe("createDevelopmentServer", () => {
     expect(attached.kind).toBe("existing");
     expect(attached.url).toBe(owner.url);
     expect(mocks.createDevelopmentApplicationNitro).toHaveBeenCalledOnce();
-    expect(mocks.fetch).toHaveBeenCalledWith("http://localhost:2000/eve/v1/health", {
+    expect(mocks.fetch).toHaveBeenCalledWith("http://localhost:2000/arckhe-eve/v1/health", {
       redirect: "error",
       signal: expect.any(AbortSignal),
     });
@@ -794,7 +794,7 @@ describe("createDevelopmentServer", () => {
       existing: "attach-if-unconfigured",
     });
 
-    expect(mocks.fetch).toHaveBeenCalledWith("http://localhost:2000/eve/v1/health", {
+    expect(mocks.fetch).toHaveBeenCalledWith("http://localhost:2000/arckhe-eve/v1/health", {
       redirect: "error",
       signal: expect.any(AbortSignal),
     });

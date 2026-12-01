@@ -17,7 +17,7 @@ beforeEach(() => {
 
 describe("JUnit", () => {
   it("writes one testsuite with passed and failed evals as JUnit XML", async () => {
-    const reporter = JUnit({ filePath: "/tmp/eve/junit.xml", suiteName: "suite & one" });
+    const reporter = JUnit({ filePath: "/tmp/arckhe-eve/junit.xml", suiteName: "suite & one" });
 
     await reporter.onRunComplete(makeSummary());
 
@@ -30,7 +30,7 @@ describe("JUnit", () => {
   });
 
   it("defaults the suite name", async () => {
-    const reporter = JUnit({ filePath: "/tmp/eve/junit.xml" });
+    const reporter = JUnit({ filePath: "/tmp/arckhe-eve/junit.xml" });
 
     await reporter.onRunComplete(makeSummary());
 
@@ -39,7 +39,7 @@ describe("JUnit", () => {
   });
 
   it("renders skipped evals as skipped test cases", async () => {
-    const reporter = JUnit({ filePath: "/tmp/eve/junit.xml" });
+    const reporter = JUnit({ filePath: "/tmp/arckhe-eve/junit.xml" });
     const summary = makeSummary();
     await reporter.onRunComplete({
       ...summary,

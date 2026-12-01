@@ -67,7 +67,7 @@ describe("handleConnectionCallbackRequest", () => {
 
   it("rejects requests with a missing connection name with 400", async () => {
     const response = await handleConnectionCallbackRequest(
-      new Request("https://app.example.com/eve/v1/connections//callback/tok"),
+      new Request("https://app.example.com/arckhe-eve/v1/connections//callback/tok"),
       buildRouteContext({ token: "tok" }),
     );
     expect(response.status).toBe(400);
@@ -76,7 +76,7 @@ describe("handleConnectionCallbackRequest", () => {
 
   it("rejects requests with a missing token with 400", async () => {
     const response = await handleConnectionCallbackRequest(
-      new Request("https://app.example.com/eve/v1/connections/linear/callback/"),
+      new Request("https://app.example.com/arckhe-eve/v1/connections/linear/callback/"),
       buildRouteContext({ name: "linear" }),
     );
     expect(response.status).toBe(400);

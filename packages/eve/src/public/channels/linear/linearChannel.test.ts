@@ -76,7 +76,7 @@ function signedRequest(payload: Record<string, unknown>): Request {
     webhookTimestamp: Date.now(),
     ...payload,
   });
-  return new Request("https://example.com/eve/v1/linear", {
+  return new Request("https://example.com/arckhe-eve/v1/linear", {
     body,
     headers: {
       "content-type": "application/json",
@@ -243,7 +243,7 @@ describe("linearChannel inbound Agent Session events", () => {
       type: "Issue",
       webhookTimestamp: Date.now(),
     });
-    const request = new Request("https://example.com/eve/v1/linear", {
+    const request = new Request("https://example.com/arckhe-eve/v1/linear", {
       body,
       headers: {
         "content-type": "application/json",

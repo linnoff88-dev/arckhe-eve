@@ -47,7 +47,7 @@ export const JUST_BASH_BACKEND_NAME = "just-bash";
 /**
  * Construction input for {@link createJustBashSandboxBackend}. Internal —
  * the public surface is the `justbash()` factory under
- * `eve/sandbox`.
+ * `arckhe-eve/sandbox`.
  */
 export interface CreateJustBashSandboxBackendInput {
   readonly createOptions?: JustBashSandboxCreateOptions;

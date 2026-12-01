@@ -2,7 +2,7 @@
  * Stable framework-owned route prefix reserved for eve's runtime transport
  * surfaces.
  */
-export const EVE_ROUTE_PREFIX = "/eve/v1";
+export const EVE_ROUTE_PREFIX = "/arckhe-eve/v1";
 
 /**
  * Stable framework-owned health route.

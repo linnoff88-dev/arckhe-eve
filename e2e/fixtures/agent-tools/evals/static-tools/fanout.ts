@@ -1,4 +1,4 @@
-import type { HandleMessageStreamEvent } from "eve/client";
+import type { HandleMessageStreamEvent } from "arckhe-eve/client";
 
 export const FANOUT_SIZE = 10;
 

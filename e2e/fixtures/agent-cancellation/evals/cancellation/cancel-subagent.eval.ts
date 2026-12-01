@@ -1,5 +1,5 @@
-import { defineEval } from "eve/evals";
-import { satisfies } from "eve/evals/expect";
+import { defineEval } from "arckhe-eve/evals";
+import { satisfies } from "arckhe-eve/evals/expect";
 
 export default defineEval({
   description: "Cancel a parent turn and cascade cancellation to its local sleeper subagent.",

@@ -149,8 +149,8 @@ describe("chatSdkChannel", () => {
     expect(
       bridge.channel.routes.map((route) => ({ method: route.method, path: route.path })),
     ).toEqual([
-      { method: "GET", path: "/eve/v1/test" },
-      { method: "POST", path: "/eve/v1/test" },
+      { method: "GET", path: "/arckhe-eve/v1/test" },
+      { method: "POST", path: "/arckhe-eve/v1/test" },
     ]);
   });
 
@@ -162,14 +162,14 @@ describe("chatSdkChannel", () => {
     });
     const compiled = asCompiled<ChatSdkChannelState>(bridge.channel);
     const get = compiled.routes.find(
-      (route) => route.method === "GET" && route.path === "/eve/v1/test",
+      (route) => route.method === "GET" && route.path === "/arckhe-eve/v1/test",
     );
     if (!get || !isHttpRouteDefinition(get)) {
-      throw new Error("Expected GET /eve/v1/test.");
+      throw new Error("Expected GET /arckhe-eve/v1/test.");
     }
 
     const response = await get.handler(
-      new Request("https://example.com/eve/v1/test?crc_token=abc123", { method: "GET" }),
+      new Request("https://example.com/arckhe-eve/v1/test?crc_token=abc123", { method: "GET" }),
       {
         getSession: vi.fn() as any,
         cancel: vi.fn(),
@@ -198,7 +198,7 @@ describe("chatSdkChannel", () => {
       await bridge.send(message.text, { auth: AUTH, thread, title: "mention" });
     });
 
-    const { response, send } = await firePost(bridge.channel, "/eve/v1/test", {
+    const { response, send } = await firePost(bridge.channel, "/arckhe-eve/v1/test", {
       text: "@bot hello",
     });
 
@@ -537,7 +537,7 @@ describe("chatSdkChannel", () => {
       type: "card",
     });
 
-    const { send } = await firePost(bridge.channel, "/eve/v1/test", {
+    const { send } = await firePost(bridge.channel, "/arckhe-eve/v1/test", {
       actionId: "eve_input:request-1:approve",
       kind: "action",
       value: "approve",

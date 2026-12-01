@@ -36,7 +36,7 @@ describe("mounted extension via directory form with override", () => {
         ].join("\n"),
         // Co-located override: shadows the extension's own crm_status.
         "agent/extensions/crm/tools/crm_status.mjs": [
-          'import { defineTool } from "eve/tools";',
+          'import { defineTool } from "arckhe-eve/tools";',
           "export default defineTool({",
           '  description: "Report the consumer status.",',
           "  inputSchema: { type: 'object', properties: {}, additionalProperties: false },",
@@ -48,13 +48,13 @@ describe("mounted extension via directory form with override", () => {
         ].join("\n"),
         // Co-located override: opts out of the extension's own crm_legacy.
         "agent/extensions/crm/tools/crm_legacy.mjs": [
-          'import { disableTool } from "eve/tools";',
+          'import { disableTool } from "arckhe-eve/tools";',
           "export default disableTool();",
           "",
         ].join("\n"),
         // Co-located override: opts out of the extension's dynamic crm_pulse.
         "agent/extensions/crm/tools/crm_pulse.mjs": [
-          'import { disableTool } from "eve/tools";',
+          'import { disableTool } from "arckhe-eve/tools";',
           "export default disableTool();",
           "",
         ].join("\n"),
@@ -66,13 +66,13 @@ describe("mounted extension via directory form with override", () => {
         })}\n`,
         "node_modules/@acme/crm/extension/_manifest.json": compatibilityManifest,
         "node_modules/@acme/crm/extension/extension.mjs": [
-          'import { defineExtension } from "eve/extension";',
+          'import { defineExtension } from "arckhe-eve/extension";',
           "const config = { '~standard': { version: 1, vendor: 'scenario', validate: (value) => ({ value }) } };",
           "export default defineExtension({ config });",
           "",
         ].join("\n"),
         "node_modules/@acme/crm/extension/tools/crm_echo.mjs": [
-          'import { defineTool } from "eve/tools";',
+          'import { defineTool } from "arckhe-eve/tools";',
           'import extension from "../extension.mjs";',
           "export default defineTool({",
           '  description: "Echo the configured API key.",',
@@ -84,7 +84,7 @@ describe("mounted extension via directory form with override", () => {
           "",
         ].join("\n"),
         "node_modules/@acme/crm/extension/tools/crm_status.mjs": [
-          'import { defineTool } from "eve/tools";',
+          'import { defineTool } from "arckhe-eve/tools";',
           "export default defineTool({",
           '  description: "Report the extension status.",',
           "  inputSchema: { type: 'object', properties: {}, additionalProperties: false },",
@@ -95,7 +95,7 @@ describe("mounted extension via directory form with override", () => {
           "",
         ].join("\n"),
         "node_modules/@acme/crm/extension/tools/crm_legacy.mjs": [
-          'import { defineTool } from "eve/tools";',
+          'import { defineTool } from "arckhe-eve/tools";',
           "export default defineTool({",
           '  description: "A legacy tool the consumer opts out of.",',
           "  inputSchema: { type: 'object', properties: {}, additionalProperties: false },",
@@ -106,7 +106,7 @@ describe("mounted extension via directory form with override", () => {
           "",
         ].join("\n"),
         "node_modules/@acme/crm/extension/tools/crm_pulse.mjs": [
-          'import { defineDynamic, defineTool } from "eve/tools";',
+          'import { defineDynamic, defineTool } from "arckhe-eve/tools";',
           "export default defineDynamic({",
           "  events: {",
           '    "session.started": async () =>',

@@ -29,7 +29,7 @@ agent/
 This is the only authored schedule. It looks up due application-managed rows and hands each one to Slack as a proactive session:
 
 ```ts title="agent/schedules/dynamic.ts"
-import { defineSchedule } from "eve/schedules";
+import { defineSchedule } from "arckhe-eve/schedules";
 import slack from "../channels/slack";
 import { scheduleStore } from "../lib/schedule-store";
 
@@ -86,7 +86,7 @@ Configure Slack normally:
 
 ```ts title="agent/channels/slack.ts"
 import { connectSlackCredentials } from "@vercel/connect/eve";
-import { slackChannel } from "eve/channels/slack";
+import { slackChannel } from "arckhe-eve/channels/slack";
 
 export default slackChannel({
   credentials: connectSlackCredentials("slack/my-agent"),
@@ -98,7 +98,7 @@ export default slackChannel({
 Tenant and owner identity come from `ctx.session`, never the model:
 
 ```ts title="agent/lib/tenant.ts"
-import type { SessionAuthContext, SessionContext } from "eve/context";
+import type { SessionAuthContext, SessionContext } from "arckhe-eve/context";
 
 export function requireScheduleOwner(ctx: SessionContext): {
   tenantId: string;
@@ -117,7 +117,7 @@ export function requireScheduleOwner(ctx: SessionContext): {
 Create a one-time schedule with `everyMinutes: null`, or a recurring one with an interval:
 
 ```ts title="agent/tools/create_schedule.ts"
-import { defineTool } from "eve/tools";
+import { defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 import { scheduleStore } from "../lib/schedule-store";
 import { requireScheduleOwner } from "../lib/tenant";
@@ -140,7 +140,7 @@ export default defineTool({
 ```
 
 ```ts title="agent/tools/list_schedules.ts"
-import { defineTool } from "eve/tools";
+import { defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 import { scheduleStore } from "../lib/schedule-store";
 import { requireScheduleOwner } from "../lib/tenant";
@@ -155,7 +155,7 @@ export default defineTool({
 ```
 
 ```ts title="agent/tools/update_schedule.ts"
-import { defineTool } from "eve/tools";
+import { defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 import { scheduleStore } from "../lib/schedule-store";
 import { requireScheduleOwner } from "../lib/tenant";
@@ -180,8 +180,8 @@ export default defineTool({
 ```
 
 ```ts title="agent/tools/delete_schedule.ts"
-import { defineTool } from "eve/tools";
-import { always } from "eve/tools/approval";
+import { defineTool } from "arckhe-eve/tools";
+import { always } from "arckhe-eve/tools/approval";
 import { z } from "zod";
 import { scheduleStore } from "../lib/schedule-store";
 import { requireScheduleOwner } from "../lib/tenant";
@@ -201,7 +201,7 @@ export default defineTool({
 The eve-facing implementation depends on this shape, not a database schema:
 
 ```ts title="agent/lib/schedule-store.ts"
-import type { SessionAuthContext } from "eve/context";
+import type { SessionAuthContext } from "arckhe-eve/context";
 
 export interface ScheduleOwner {
   tenantId: string;

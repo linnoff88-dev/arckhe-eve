@@ -8,12 +8,12 @@ import {
 describe("createWorkflowWorldPluginSource", () => {
   it("imports a configured world package and delegates its construction to Workflow", () => {
     const source = createWorkflowWorldPluginSource({
-      compiledArtifactsBootstrapPath: "/app/.eve/compile/compiled-artifacts-bootstrap.mjs",
+      compiledArtifactsBootstrapPath: "/app/.arckhe-eve/compile/compiled-artifacts-bootstrap.mjs",
       configuredWorld: "@acme/eve-world",
       defaultWorld: "vercel",
     });
 
-    expect(source).toContain('import "/app/.eve/compile/compiled-artifacts-bootstrap.mjs";');
+    expect(source).toContain('import "/app/.arckhe-eve/compile/compiled-artifacts-bootstrap.mjs";');
     expect(source).toContain('import * as workflowWorldModule from "@acme/eve-world";');
     expect(source).toContain("import { validateWorkflowWorld } from ");
     expect(source).toContain(
@@ -30,7 +30,7 @@ describe("createWorkflowWorldPluginSource", () => {
 
   it("configures the vendored local World with eve's app-local data resolver", () => {
     const source = createWorkflowWorldPluginSource({
-      compiledArtifactsBootstrapPath: "/app/.eve/compile/bootstrap.mjs",
+      compiledArtifactsBootstrapPath: "/app/.arckhe-eve/compile/bootstrap.mjs",
       configuredWorld: undefined,
       defaultWorld: "local",
     });
@@ -43,7 +43,7 @@ describe("createWorkflowWorldPluginSource", () => {
   it("selects the vendored Vercel World with Workflow's selector", () => {
     expect(
       createWorkflowWorldPluginSource({
-        compiledArtifactsBootstrapPath: "/app/.eve/compile/bootstrap.mjs",
+        compiledArtifactsBootstrapPath: "/app/.arckhe-eve/compile/bootstrap.mjs",
         configuredWorld: undefined,
         defaultWorld: "vercel",
       }),
@@ -54,7 +54,7 @@ describe("createWorkflowWorldPluginSource", () => {
 describe("createDevelopmentWorkflowWorldPluginSource", () => {
   it("installs the parent-backed World without starting a local World in the worker", () => {
     const source = createDevelopmentWorkflowWorldPluginSource({
-      compiledArtifactsBootstrapPath: "/app/.eve/host/bootstrap.mjs",
+      compiledArtifactsBootstrapPath: "/app/.arckhe-eve/host/bootstrap.mjs",
       configuredWorld: undefined,
     });
 
@@ -66,7 +66,7 @@ describe("createDevelopmentWorkflowWorldPluginSource", () => {
 
   it("keeps explicitly configured remote Worlds inside the worker", () => {
     const source = createDevelopmentWorkflowWorldPluginSource({
-      compiledArtifactsBootstrapPath: "/app/.eve/host/bootstrap.mjs",
+      compiledArtifactsBootstrapPath: "/app/.arckhe-eve/host/bootstrap.mjs",
       configuredWorld: "@acme/eve-world",
     });
 

@@ -6,7 +6,7 @@
  *
  * @example
  * ```ts
- * import { defineState } from "eve/context";
+ * import { defineState } from "arckhe-eve/context";
  * ```
  */
 

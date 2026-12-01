@@ -63,12 +63,12 @@ describe("stampChallengeDisplayName", () => {
 describe("resolveAuthorizationCallbackUrl", () => {
   it.each([
     [
-      "http://127.0.0.1:2000/eve/v1/connections/notion/callback/wrun_123%3Aauth",
-      "http://localhost:2000/eve/v1/connections/notion/callback/wrun_123%3Aauth",
+      "http://127.0.0.1:2000/arckhe-eve/v1/connections/notion/callback/wrun_123%3Aauth",
+      "http://localhost:2000/arckhe-eve/v1/connections/notion/callback/wrun_123%3Aauth",
     ],
     [
-      "http://[::1]:2000/eve/v1/connections/notion/callback/wrun_123%3Aauth",
-      "http://localhost:2000/eve/v1/connections/notion/callback/wrun_123%3Aauth",
+      "http://[::1]:2000/arckhe-eve/v1/connections/notion/callback/wrun_123%3Aauth",
+      "http://localhost:2000/arckhe-eve/v1/connections/notion/callback/wrun_123%3Aauth",
     ],
   ])("uses localhost for a Vercel Connect callback at %s", (callbackUrl, expectedUrl) => {
     expect(

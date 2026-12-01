@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
     schedules: [],
   })),
   resolveAgentInfoCompiledArtifactsSource: vi.fn(() => ({
-    appRoot: "/tmp/app/.eve/dev-runtime/snapshots/current/app",
+    appRoot: "/tmp/app/.arckhe-eve/dev-runtime/snapshots/current/app",
     kind: "disk" as const,
   })),
 }));
@@ -34,9 +34,9 @@ vi.mock("#internal/nitro/routes/agent-info/load-agent-info-data.js", () => ({
 
 const ROUTE_INPUT = {
   appRoot: "/tmp/app",
-  devRuntimeArtifactsPointerPath: "/tmp/app/.eve/dev-runtime/current.json",
+  devRuntimeArtifactsPointerPath: "/tmp/app/.arckhe-eve/dev-runtime/current.json",
   kind: "development",
-  moduleMapLoaderPath: "/tmp/eve/src/internal/authored-module-map-loader.ts",
+  moduleMapLoaderPath: "/tmp/arckhe-eve/src/internal/authored-module-map-loader.ts",
 } as const;
 
 const GATEWAY_MANIFEST_DATA = {
@@ -79,7 +79,7 @@ describe("handleAgentInfoRequest", () => {
     expect(mocks.resolveAgentInfoCompiledArtifactsSource).toHaveBeenCalledWith(ROUTE_INPUT);
     expect(mocks.loadAgentInfoManifestData).toHaveBeenCalledWith({
       compiledArtifactsSource: {
-        appRoot: "/tmp/app/.eve/dev-runtime/snapshots/current/app",
+        appRoot: "/tmp/app/.arckhe-eve/dev-runtime/snapshots/current/app",
         kind: "disk",
       },
     });

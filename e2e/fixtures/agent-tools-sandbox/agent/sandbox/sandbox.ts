@@ -1,5 +1,5 @@
-import { defaultBackend, defineSandbox } from "eve/sandbox";
-import { vercel } from "eve/sandbox/vercel";
+import { defaultBackend, defineSandbox } from "arckhe-eve/sandbox";
+import { vercel } from "arckhe-eve/sandbox/vercel";
 
 /**
  * Sandbox lifecycle fixture exercising the surfaces an agent author relies

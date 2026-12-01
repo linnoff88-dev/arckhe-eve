@@ -24,7 +24,7 @@ function signedRequest(
     headers["linear-signature"] =
       input.signature ?? signLinearWebhookBody(body, input.secret ?? SECRET);
   }
-  return new Request("https://example.com/eve/v1/linear", { body, headers, method: "POST" });
+  return new Request("https://example.com/arckhe-eve/v1/linear", { body, headers, method: "POST" });
 }
 
 describe("verifyLinearRequest", () => {

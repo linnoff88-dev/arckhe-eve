@@ -37,7 +37,7 @@ import {
 } from "#public/definitions/channel.js";
 
 const log = createLogger("chat-sdk.channel");
-const DEFAULT_ROUTE = "/eve/v1";
+const DEFAULT_ROUTE = "/arckhe-eve/v1";
 const DEFAULT_INPUT_ACTION_PREFIX = "eve_input:";
 const DEFAULT_STREAMING_EDIT_INTERVAL_MS = 1_000;
 const MAX_TYPING_STATUS = 80;
@@ -152,8 +152,8 @@ export interface ChatSdkChannelConfig<
   /** Map of Chat SDK adapter name to adapter instance. */
   readonly adapters: TAdapters;
   /**
-   * Base route for generated adapter webhooks. Defaults to `/eve/v1`, so an
-   * adapter named `slack` mounts at `/eve/v1/slack`.
+   * Base route for generated adapter webhooks. Defaults to `/arckhe-eve/v1`, so an
+   * adapter named `slack` mounts at `/arckhe-eve/v1/slack`.
    */
   readonly route?: string;
   /**
@@ -222,7 +222,7 @@ export interface ChatSdkChannelBridge<TAdapters extends ChatSdkAdapters = ChatSd
  * ```ts
  * import { createSlackAdapter } from "@chat-adapter/slack";
  * import { createMemoryState } from "@chat-adapter/state-memory";
- * import { chatSdkChannel } from "eve/channels/chat-sdk";
+ * import { chatSdkChannel } from "arckhe-eve/channels/chat-sdk";
  *
  * export const { bot, channel, send } = chatSdkChannel({
  *   userName: "acme",

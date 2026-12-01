@@ -1,5 +1,5 @@
 import { defineAgent } from "eve";
-import { mockModel } from "eve/evals";
+import { mockModel } from "arckhe-eve/evals";
 
 export default defineAgent({
   model: mockModel(

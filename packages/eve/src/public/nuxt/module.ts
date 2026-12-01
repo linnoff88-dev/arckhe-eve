@@ -108,7 +108,7 @@ async function resolveEveProxyTarget(input: {
 /**
  * Nuxt module that wires an eve agent into a Nuxt app. Register under `modules`
  * (configured via the `eve` config key). It auto-imports the `useEveAgent()`
- * composable, routes eve transport requests (`/eve/v1/**`) to the eve service
+ * composable, routes eve transport requests (`/arckhe-eve/v1/**`) to the eve service
  * (a shared dev server spawned on demand in dev, a Vercel sibling service or a
  * configured origin/port in production), and unless `configureVercelJson` is
  * `false`, ensures `vercel.json` declares both the Nuxt and eve services.
@@ -131,7 +131,7 @@ export default defineNuxtModule<EveNuxtModuleOptions>({
 
     // Auto-import the Vue composable so app code can call `useEveAgent()`
     // without an explicit import, matching Nuxt's composable conventions.
-    addImports({ name: "useEveAgent", from: "eve/vue" });
+    addImports({ name: "useEveAgent", from: "arckhe-eve/vue" });
 
     // On Vercel the eve app deploys as a sibling experimental service. A Nitro
     // runtime `proxy` rule can't reach it — the proxied request loops back into

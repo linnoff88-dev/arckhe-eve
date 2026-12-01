@@ -324,7 +324,7 @@ describe("localDev", () => {
   }
 
   it("authenticates requests addressed to `localhost`", () => {
-    const result = localDev()(requestFor("http://localhost:3000/eve/v1/info"));
+    const result = localDev()(requestFor("http://localhost:3000/arckhe-eve/v1/info"));
     expect(result).toEqual({
       attributes: {},
       authenticator: "local-dev",
@@ -334,7 +334,7 @@ describe("localDev", () => {
   });
 
   it("authenticates requests addressed to `127.0.0.1`", () => {
-    expect(localDev()(requestFor("http://127.0.0.1:3000/eve/v1/info"))).toMatchObject({
+    expect(localDev()(requestFor("http://127.0.0.1:3000/arckhe-eve/v1/info"))).toMatchObject({
       principalType: "local-dev",
     });
   });
@@ -368,9 +368,9 @@ describe("localDev", () => {
     // platform (Fly, Railway, self-hosted, etc.) must not authenticate
     // arbitrary public traffic just because `process.env.VERCEL` is
     // unset. The previous env-based implementation had this hole.
-    expect(localDev()(requestFor("https://example.com/eve/v1/info"))).toBeNull();
-    expect(localDev()(requestFor("https://myapp.fly.dev/eve/v1/info"))).toBeNull();
-    expect(localDev()(requestFor("https://myapp.vercel.app/eve/v1/info"))).toBeNull();
+    expect(localDev()(requestFor("https://example.com/arckhe-eve/v1/info"))).toBeNull();
+    expect(localDev()(requestFor("https://myapp.fly.dev/arckhe-eve/v1/info"))).toBeNull();
+    expect(localDev()(requestFor("https://myapp.vercel.app/arckhe-eve/v1/info"))).toBeNull();
   });
 
   it("rejects requests addressed to a private (non-loopback) IP", () => {
@@ -1305,7 +1305,7 @@ describe("vercelOidc strategy helper", () => {
         projectId: "prj_linked",
       }));
       const authFn = vercelOidc();
-      const unauthenticatedRequest = new Request("http://localhost/eve/v1/session");
+      const unauthenticatedRequest = new Request("http://localhost/arckhe-eve/v1/session");
       await expect(
         withVercelOidcProjectResolver(
           { request: unauthenticatedRequest, resolveCurrentProject },
@@ -1320,7 +1320,7 @@ describe("vercelOidc strategy helper", () => {
         sub: "owner:acme:project:weather-agent:environment:development",
         user_id: "user_ada",
       });
-      const request = new Request("http://localhost/eve/v1/session", {
+      const request = new Request("http://localhost/arckhe-eve/v1/session", {
         headers: { authorization: `Bearer ${token}` },
       });
       const result = await withVercelOidcProjectResolver(

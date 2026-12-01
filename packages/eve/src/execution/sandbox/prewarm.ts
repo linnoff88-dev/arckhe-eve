@@ -289,7 +289,7 @@ async function collectPrewarmTargets(input: {
 
 /**
  * Resolves the per-node compiled workspace resource root to an absolute
- * disk path under `.eve/compile/` and materializes its contents into the
+ * disk path under `.arckhe-eve/compile/` and materializes its contents into the
  * `{path, content}` shape consumed by sandbox backends.
  *
  * Returns an empty array when the resource root descriptor advertises no

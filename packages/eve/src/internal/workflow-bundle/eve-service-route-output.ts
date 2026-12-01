@@ -1,7 +1,7 @@
-export const EVE_SHARED_SERVER_FUNCTION_PATH = "eve/__server.func";
+export const EVE_SHARED_SERVER_FUNCTION_PATH = "arckhe-eve/__server.func";
 
-const EVE_SHARED_SERVER_ROUTE_DESTINATION = "/eve/__server";
-const EVE_VERCEL_FUNCTION_PREFIXES = ["eve/", ".well-known/workflow/"] as const;
+const EVE_SHARED_SERVER_ROUTE_DESTINATION = "/arckhe-eve/__server";
+const EVE_VERCEL_FUNCTION_PREFIXES = ["arckhe-eve/", ".well-known/workflow/"] as const;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -34,11 +34,11 @@ function isEveVercelRoute(route: unknown): boolean {
 }
 
 function isEveVercelRoutePath(path: string): boolean {
-  return path.includes("/eve/v1") || path.includes("/.well-known/workflow/");
+  return path.includes("/arckhe-eve/v1") || path.includes("/.well-known/workflow/");
 }
 
 function isEveProtocolRoutePath(path: string): boolean {
-  return path.includes("/eve/v1");
+  return path.includes("/arckhe-eve/v1");
 }
 
 function normalizeEveVercelRoute(route: unknown): unknown {

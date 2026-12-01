@@ -7,7 +7,7 @@ export function eveSandboxUserAgentToken(): string {
 
 /**
  * Wraps a `fetch` implementation so every request's `user-agent` ends with the
- * {@link eveSandboxUserAgentToken} (e.g.: eve/0.18.1).
+ * {@link eveSandboxUserAgentToken} (e.g.: arckhe-eve/0.18.1).
  */
 export function withEveSandboxUserAgent(
   inner: typeof globalThis.fetch = globalThis.fetch,

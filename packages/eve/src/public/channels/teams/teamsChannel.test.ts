@@ -33,7 +33,7 @@ async function firePost(
   }));
   const waitUntil = vi.fn();
   const response = await post.handler(
-    new Request("https://eve.test/eve/v1/teams", {
+    new Request("https://eve.test/arckhe-eve/v1/teams", {
       body: JSON.stringify(body),
       headers: { "content-type": "application/json" },
       method: "POST",
@@ -63,7 +63,7 @@ describe("teamsChannel", () => {
   it("mounts the default Teams activity route", () => {
     const channel = asCompiled(teamsChannel({ credentials: { webhookVerifier: () => true } }));
     expect(channel.routes.map((route) => `${route.method} ${route.path}`)).toEqual([
-      "POST /eve/v1/teams",
+      "POST /arckhe-eve/v1/teams",
     ]);
     expect(channel.adapter.kind).toBe("teams");
   });

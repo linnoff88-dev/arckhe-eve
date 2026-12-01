@@ -21,7 +21,7 @@ const EVE_LOGO_SVG = `<svg aria-hidden="true" class="logo" fill="none" viewBox="
  * Reveals only the deployed agent's display name — no model, no instructions,
  * no list of skills or schedules, no API endpoint paths. Inspection JSON
  * (model id, instructions, tools, skills, etc.) lives behind the resolved eve
- * channel auth policy at `/eve/v1/info`.
+ * channel auth policy at `/arckhe-eve/v1/info`.
  *
  * The page also loads zero external assets — no fonts, no scripts, no
  * images, no analytics beacons — so it cannot leak the deployment's

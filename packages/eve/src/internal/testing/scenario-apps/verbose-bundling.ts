@@ -26,8 +26,8 @@ export default defineAgent({
 `,
     "agent/alias-root/shared/alias-route.ts": `export const rootAliasRoute = "@/shared/alias-route.ts";
 `,
-    "agent/channels/eve.ts": `import { none } from "eve/channels/auth";
-import { eveChannel } from "eve/channels/eve";
+    "agent/channels/eve.ts": `import { none } from "arckhe-eve/channels/auth";
+import { eveChannel } from "arckhe-eve/channels/eve";
 
 export default eveChannel({ auth: none() });
 `,
@@ -35,7 +35,7 @@ export default eveChannel({ auth: none() });
 `,
     "agent/instructions.md": `You are a bundling diagnostics assistant. Use local tools and return exact, structured results.
 `,
-    "agent/tools/check_alias_paths.ts": `import { defineTool } from "eve/tools";
+    "agent/tools/check_alias_paths.ts": `import { defineTool } from "arckhe-eve/tools";
 import { libAliasRoute } from "@/lib/alias/lib-route.ts";
 import { rootAliasRoute } from "@/shared/alias-route.ts";
 
@@ -49,7 +49,7 @@ export default defineTool({
   },
 });
 `,
-    "agent/tools/inspect_snowflake_module.ts": `import { defineTool } from "eve/tools";
+    "agent/tools/inspect_snowflake_module.ts": `import { defineTool } from "arckhe-eve/tools";
 import * as snowflake from "snowflake-sdk";
 import { z } from "zod";
 

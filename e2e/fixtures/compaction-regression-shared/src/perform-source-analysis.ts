@@ -1,6 +1,6 @@
-import { defineState } from "eve/context";
-import { defineTool } from "eve/tools";
-import { todo } from "eve/tools/defaults";
+import { defineState } from "arckhe-eve/context";
+import { defineTool } from "arckhe-eve/tools";
+import { todo } from "arckhe-eve/tools/defaults";
 import { z } from "zod";
 
 const completionMarker = "SOURCE_ANALYSIS_COMPLETE";

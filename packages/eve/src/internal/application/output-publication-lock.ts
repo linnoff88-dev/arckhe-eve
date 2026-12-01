@@ -293,7 +293,7 @@ function hasTokenDerivedBackupPaths(journal: OutputPublicationJournal): boolean 
 }
 
 // The scratch directory is the failed build's preserved workspace; removing
-// it after recovery is what keeps `.eve/builds` from accumulating orphans.
+// it after recovery is what keeps `.arckhe-eve/builds` from accumulating orphans.
 // The containment check stops a forged journal from deleting arbitrary paths.
 async function removePublicationScratchDirectory(journal: OutputPublicationJournal): Promise<void> {
   const relativeStagedPath = relative(journal.scratchDir, journal.stagedOutputDir);

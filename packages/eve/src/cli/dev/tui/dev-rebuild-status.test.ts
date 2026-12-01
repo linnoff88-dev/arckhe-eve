@@ -5,7 +5,7 @@ import { formatDevRebuildStatus, summarizeChangedFiles } from "./dev-rebuild-sta
 describe("summarizeChangedFiles", () => {
   it("shortens an absolute path to its last two components", () => {
     const summary = summarizeChangedFiles(
-      [{ event: "change", path: "/Users/me/wrk/eve/src/cli/dev/tui/setup-panel.ts" }],
+      [{ event: "change", path: "/Users/me/wrk/arckhe-eve/src/cli/dev/tui/setup-panel.ts" }],
       0,
     );
     expect(summary).toBe("tui/setup-panel.ts changed");

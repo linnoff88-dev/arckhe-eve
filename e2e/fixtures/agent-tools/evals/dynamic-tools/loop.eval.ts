@@ -1,4 +1,4 @@
-import { defineEval } from "eve/evals";
+import { defineEval } from "arckhe-eve/evals";
 
 // Tools generated inside a for loop keep their per-iteration closures.
 export default defineEval({

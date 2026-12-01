@@ -1,4 +1,4 @@
-import { defineEval } from "eve/evals";
+import { defineEval } from "arckhe-eve/evals";
 
 const CHILD_TOKEN = "RECURSIVE_AGENT_NOT_AVAILABLE";
 

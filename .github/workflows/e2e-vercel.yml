@@ -36,7 +36,7 @@ jobs:
           fi
           # HEAD is the PR merge commit; HEAD^1 is the base branch tip, so
           # this diff is exactly the PR's changed files.
-          if git diff --name-only HEAD^1 HEAD | grep -qE '^(packages/eve/|apps/fixtures/|e2e/|pnpm-workspace\.yaml$|pnpm-lock\.yaml$|scripts/build-profile-report\.mjs$|\.github/workflows/e2e-vercel\.yml$|\.github/scripts/discover-e2e-fixtures\.sh$)'; then
+          if git diff --name-only HEAD^1 HEAD | grep -qE '^(packages/arckhe-eve/|apps/fixtures/|e2e/|pnpm-workspace\.yaml$|pnpm-lock\.yaml$|scripts/build-profile-report\.mjs$|\.github/workflows/e2e-vercel\.yml$|\.github/scripts/discover-e2e-fixtures\.sh$)'; then
             echo "relevant=true" >> "$GITHUB_OUTPUT"
           else
             echo "relevant=false" >> "$GITHUB_OUTPUT"
@@ -202,8 +202,8 @@ jobs:
           name: eval-artifacts-vercel-${{ matrix.fixture.name }}-${{ matrix.model.name }}
           path: |
             .junit
-            e2e/fixtures/*/.eve/evals
-            apps/fixtures/*/.eve/evals
+            e2e/fixtures/*/.arckhe-eve/evals
+            apps/fixtures/*/.arckhe-eve/evals
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 7

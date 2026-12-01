@@ -43,14 +43,14 @@ describe("fireSessionCallbackStep", () => {
           callId: "call-1",
           subagentName: "research",
           token: "tok123",
-          url: "https://caller.example.com/eve/v1/callback/tok123",
+          url: "https://caller.example.com/arckhe-eve/v1/callback/tok123",
         },
         "eve.sessionId": "remote-session",
       },
       status: "completed",
     });
 
-    expect(fetchMock).toHaveBeenCalledWith("https://caller.example.com/eve/v1/callback/tok123", {
+    expect(fetchMock).toHaveBeenCalledWith("https://caller.example.com/arckhe-eve/v1/callback/tok123", {
       body: JSON.stringify({
         callId: "call-1",
         kind: "session.completed",
@@ -77,7 +77,7 @@ describe("fireSessionCallbackStep", () => {
       status: "completed",
     });
 
-    expect(fetchMock).toHaveBeenCalledWith("https://caller.example.com/eve/v1/callback/tok123", {
+    expect(fetchMock).toHaveBeenCalledWith("https://caller.example.com/arckhe-eve/v1/callback/tok123", {
       body: JSON.stringify({
         callId: "call-1",
         kind: "session.completed",
@@ -105,7 +105,7 @@ describe("fireSessionCallbackStep", () => {
       usage: USAGE,
     });
 
-    expect(fetchMock).toHaveBeenCalledWith("https://caller.example.com/eve/v1/callback/tok123", {
+    expect(fetchMock).toHaveBeenCalledWith("https://caller.example.com/arckhe-eve/v1/callback/tok123", {
       body: JSON.stringify({
         callId: "call-1",
         kind: "session.completed",
@@ -162,7 +162,7 @@ describe("fireSessionCallbackStep", () => {
       status: "failed",
     });
 
-    expect(fetchMock).toHaveBeenCalledWith("https://caller.example.com/eve/v1/callback/tok123", {
+    expect(fetchMock).toHaveBeenCalledWith("https://caller.example.com/arckhe-eve/v1/callback/tok123", {
       body: JSON.stringify({
         callId: "call-1",
         error: {
@@ -192,7 +192,7 @@ describe("fireSessionCallbackStep", () => {
         callId: "call-1",
         subagentName: "research",
         token: "",
-        url: "https://caller.example.com/eve/v1/callback/tok123",
+        url: "https://caller.example.com/arckhe-eve/v1/callback/tok123",
       },
     ],
     [
@@ -201,7 +201,7 @@ describe("fireSessionCallbackStep", () => {
         callId: "call-1",
         subagentName: "research",
         token: "tok123",
-        url: "/eve/v1/callback/tok123",
+        url: "/arckhe-eve/v1/callback/tok123",
       },
     ],
     [
@@ -210,7 +210,7 @@ describe("fireSessionCallbackStep", () => {
         callId: "call-1",
         subagentName: "research",
         token: "tok123",
-        url: "https://caller.example.com/eve/v1/session/tok123",
+        url: "https://caller.example.com/arckhe-eve/v1/session/tok123",
       },
     ],
     [
@@ -219,7 +219,7 @@ describe("fireSessionCallbackStep", () => {
         callId: "call-1",
         subagentName: "research",
         token: "tok123",
-        url: "https://caller.example.com/eve/v1/callback/other-token",
+        url: "https://caller.example.com/arckhe-eve/v1/callback/other-token",
       },
     ],
     [
@@ -228,7 +228,7 @@ describe("fireSessionCallbackStep", () => {
         callId: "call-1",
         subagentName: "research",
         token: "tok123",
-        url: "https://caller.example.com/eve/v1/callback/%E0%A4%A",
+        url: "https://caller.example.com/arckhe-eve/v1/callback/%E0%A4%A",
       },
     ],
     [
@@ -237,7 +237,7 @@ describe("fireSessionCallbackStep", () => {
         callId: "call-1",
         subagentName: "research",
         token: "tok123",
-        url: "http://169.254.169.254/eve/v1/callback/tok123",
+        url: "http://169.254.169.254/arckhe-eve/v1/callback/tok123",
       },
     ],
     [
@@ -247,7 +247,7 @@ describe("fireSessionCallbackStep", () => {
         extra: true,
         subagentName: "research",
         token: "tok123",
-        url: "https://caller.example.com/eve/v1/callback/tok123",
+        url: "https://caller.example.com/arckhe-eve/v1/callback/tok123",
       },
     ],
   ])("rejects invalid serialized callback metadata: %s", async (_name, value) => {
@@ -312,7 +312,7 @@ function createSerializedContext(): Record<string, unknown> {
       callId: "call-1",
       subagentName: "research",
       token: "tok123",
-      url: "https://caller.example.com/eve/v1/callback/tok123",
+      url: "https://caller.example.com/arckhe-eve/v1/callback/tok123",
     },
     "eve.sessionId": "remote-session",
   };

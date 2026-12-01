@@ -146,7 +146,7 @@ export interface DiscordChannelEvents {
 export interface DiscordChannelConfig {
   readonly api?: Omit<DiscordApiOptions, "credentials">;
   readonly credentials?: DiscordChannelCredentials;
-  /** Override the default interaction route path (`/eve/v1/discord`). */
+  /** Override the default interaction route path (`/arckhe-eve/v1/discord`). */
   readonly route?: string;
 
   /** Inbound command hook. Defaults to user-scoped Discord auth and dispatch. Return `{ auth }` to dispatch, or `null` to acknowledge without running the agent. */
@@ -225,7 +225,7 @@ export function discordChannel(config: DiscordChannelConfig = {}): DiscordChanne
 
     routes: [
       POST<DiscordChannelState>(
-        config.route ?? "/eve/v1/discord",
+        config.route ?? "/arckhe-eve/v1/discord",
         async (req, { send, waitUntil }) => {
           const body = await verifyDiscordInbound(req, config.credentials);
           if (body === null) return new Response("unauthorized", { status: 401 });

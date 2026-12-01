@@ -1,4 +1,4 @@
-import { defineEvalConfig } from "eve/evals";
+import { defineEvalConfig } from "arckhe-eve/evals";
 
 export default defineEvalConfig({
   maxConcurrency: 1,

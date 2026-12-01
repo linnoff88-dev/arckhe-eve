@@ -52,7 +52,7 @@ export const DOCKER_BACKEND_NAME = "docker";
 /**
  * Construction input for {@link createDockerSandboxBackend}. Internal —
  * the public surface is the `docker()` factory under
- * `eve/sandbox`.
+ * `arckhe-eve/sandbox`.
  */
 export interface CreateDockerSandboxBackendInput {
   readonly createOptions?: DockerSandboxCreateOptions;

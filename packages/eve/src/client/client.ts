@@ -61,7 +61,7 @@ export class Client {
   }
 
   /**
-   * Fetches the agent inspection payload from `GET /eve/v1/info`.
+   * Fetches the agent inspection payload from `GET /arckhe-eve/v1/info`.
    *
    * The dev TUI uses it to render its startup header. Remote deployments
    * require whatever auth the info route accepts, which defaults to Vercel

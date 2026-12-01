@@ -1,6 +1,6 @@
 /**
  * Test-only entrypoint for driving the `eve dev` terminal UI from
- * TUI smoke tests. Consumed via `packages/eve/test/tui-client/lib/tui.ts`, which
+ * TUI smoke tests. Consumed via `packages/arckhe-eve/test/tui-client/lib/tui.ts`, which
  * imports the built output directly by path. Not part of the supported
  * public API — production code reaches the TUI through the internal
  * `#cli/dev/tui/*` modules instead.

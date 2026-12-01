@@ -1,5 +1,5 @@
-import { localDev, none } from "eve/channels/auth";
-import { eveChannel } from "eve/channels/eve";
+import { localDev, none } from "arckhe-eve/channels/auth";
+import { eveChannel } from "arckhe-eve/channels/eve";
 
 // This example accepts anonymous traffic so the deployed demo is clickable in
 // production. The deployment itself is gated by Vercel deployment protection.

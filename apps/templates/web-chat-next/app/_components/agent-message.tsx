@@ -5,7 +5,7 @@ import type {
   EveDynamicToolPart,
   EveMessage,
   EveMessagePart,
-} from "eve/react";
+} from "arckhe-eve/react";
 import {
   CheckCircleIcon,
   ExternalLinkIcon,

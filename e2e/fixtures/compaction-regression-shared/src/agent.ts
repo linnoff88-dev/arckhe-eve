@@ -1,5 +1,5 @@
 import { defineAgent, type AgentDefinition } from "eve";
-import { mockModel, type MockModelRequest } from "eve/evals";
+import { mockModel, type MockModelRequest } from "arckhe-eve/evals";
 
 import { SECOND_CHECKPOINT_MARKER } from "./constants";
 

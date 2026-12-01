@@ -21,8 +21,8 @@ export default defineAgent({
     file(
       "agent/channels/eve.ts",
       "typescript",
-      `import { eveChannel } from "eve/channels/eve";
-import { localDev, vercelOidc } from "eve/channels/auth";
+      `import { eveChannel } from "arckhe-eve/channels/eve";
+import { localDev, vercelOidc } from "arckhe-eve/channels/auth";
 import { betterAuthEveAuth } from "@/lib/eve-auth";
 
 export default eveChannel({
@@ -35,7 +35,7 @@ export default eveChannel({
       "agent/channels/slack.ts",
       "typescript",
       `import { connectSlackCredentials } from "@vercel/connect/eve";
-import { slackChannel } from "eve/channels/slack";
+import { slackChannel } from "arckhe-eve/channels/slack";
 
 // SLACK_CONNECTOR is the UID returned by \`vercel connect create slack\`.
 // For local setup, create a connector with:
@@ -52,7 +52,7 @@ export default slackChannel({
       "agent/connections/linear.ts",
       "typescript",
       `import { connect } from "@vercel/connect/eve";
-import { defineMcpClientConnection } from "eve/connections";
+import { defineMcpClientConnection } from "arckhe-eve/connections";
 
 // LINEAR_CONNECTOR is the UID returned by Vercel Connect. For local setup,
 // create a connector with \`vercel connect create https://mcp.linear.app/mcp --name linear\`.
@@ -70,7 +70,7 @@ export default defineMcpClientConnection({
       "agent/connections/notion.ts",
       "typescript",
       `import { connect } from "@vercel/connect/eve";
-import { defineMcpClientConnection } from "eve/connections";
+import { defineMcpClientConnection } from "arckhe-eve/connections";
 
 // NOTION_CONNECTOR is provisioned by the "Deploy with Vercel" flow. For local
 // setup, create a connector with \`vercel connect create mcp.notion.com --name notion\`.
@@ -87,7 +87,7 @@ export default defineMcpClientConnection({
       "agent/connections/sentry.ts",
       "typescript",
       `import { connect } from "@vercel/connect/eve";
-import { defineMcpClientConnection } from "eve/connections";
+import { defineMcpClientConnection } from "arckhe-eve/connections";
 
 // SENTRY_CONNECTOR is the UID returned by Vercel Connect. For local setup,
 // create a connector with \`vercel connect create https://mcp.sentry.dev/mcp --name sentry\`.
@@ -142,7 +142,7 @@ When planning a trip:
     file(
       "agent/tools/get_weather.ts",
       "typescript",
-      `import { defineTool } from "eve/tools";
+      `import { defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 
 // The runtime tool name comes from the filename, so the model sees this as
@@ -172,7 +172,7 @@ export default defineAgent({
       "agent/channels/slack.ts",
       "typescript",
       `import { connectSlackCredentials } from "@vercel/connect/eve";
-import { slackChannel } from "eve/channels/slack";
+import { slackChannel } from "arckhe-eve/channels/slack";
 
 // SLACK_CONNECTOR is provisioned by the "Deploy with Vercel" button. To set it
 // up yourself, create a connector with \`vercel connect create slack --triggers\`
@@ -213,7 +213,7 @@ When planning a trip:
     file(
       "agent/tools/get_weather.ts",
       "typescript",
-      `import { defineTool } from "eve/tools";
+      `import { defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 
 // The runtime tool name comes from the filename, so the model sees this as
@@ -266,8 +266,8 @@ When the user asks about weather, temperature, or forecast conditions, call the 
     file(
       "agent/tools/get_weather.ts",
       "typescript",
-      `import { defineTool } from "eve/tools";
-import { never } from "eve/tools/approval";
+      `import { defineTool } from "arckhe-eve/tools";
+import { never } from "arckhe-eve/tools/approval";
 import { z } from "zod";
 
 const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms));

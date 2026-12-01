@@ -13,7 +13,7 @@ import {
 } from "../src/public/tools/defaults.js";
 
 /**
- * Smoke tests for the `eve/tools/defaults` barrel exports.
+ * Smoke tests for the `arckhe-eve/tools/defaults` barrel exports.
  *
  * These verify that every re-exported default carries its expected shape
  * so wiring breakage in the barrel re-export chain surfaces immediately.

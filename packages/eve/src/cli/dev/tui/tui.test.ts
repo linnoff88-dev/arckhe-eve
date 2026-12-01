@@ -76,7 +76,7 @@ describe("runDevelopmentTui", () => {
       }
 
       const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(null));
-      await client.fetch("/eve/v1/info");
+      await client.fetch("/arckhe-eve/v1/info");
 
       const headers = new Headers(fetchMock.mock.calls[0]?.[1]?.headers);
       expect(headers.get("authorization")).toBe("Basic dGVzdDpzZWNyZXQ=");

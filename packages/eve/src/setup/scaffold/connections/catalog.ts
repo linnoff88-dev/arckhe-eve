@@ -174,7 +174,7 @@ export function effectiveProtocols(
 
 /**
  * Connection filename charset. Must mirror the framework's discovery grammar
- * (`CONNECTION_SLUG_PATTERN` in `eve/src/discover/grammar.ts`): a lowercase
+ * (`CONNECTION_SLUG_PATTERN` in `arckhe-eve/src/discover/grammar.ts`): a lowercase
  * letter followed by lowercase letters, digits, and dashes, up to 64
  * characters. Underscores and leading digits are rejected so the scaffolder
  * never writes a connection file that `eve build` would later refuse to

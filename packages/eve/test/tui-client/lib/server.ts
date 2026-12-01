@@ -28,13 +28,13 @@ export interface AgentServerCommandPlan {
 
 /**
  * Builds an agent app, starts the built output with `eve start`, and waits for
- * `/eve/v1/health` plus a matching `/eve/v1/info` agent identity before
+ * `/arckhe-eve/v1/health` plus a matching `/arckhe-eve/v1/info` agent identity before
  * returning. Caller must call `stop()` when done (or rely on the cleanup the
  * `run()` helper installs).
  *
  * Smoke tests interact with the server purely over HTTP, there is no
  * stdout-marker plumbing on this surface. Structured signals belong on a
- * dev-only HTTP route (e.g. `POST /eve/v1/dev/schedules/:scheduleId`) so
+ * dev-only HTTP route (e.g. `POST /arckhe-eve/v1/dev/schedules/:scheduleId`) so
  * the framework, not the test harness, owns the contract.
  */
 export async function startAgentServer(input: {
@@ -215,11 +215,11 @@ async function waitForAgentServer(input: {
       );
     }
 
-    const healthResponse = await fetch(`${input.baseUrl}/eve/v1/health`, {
+    const healthResponse = await fetch(`${input.baseUrl}/arckhe-eve/v1/health`, {
       signal: AbortSignal.timeout(2_000),
     }).catch(() => undefined);
     if (healthResponse?.ok) {
-      const infoResponse = await fetch(`${input.baseUrl}/eve/v1/info`, {
+      const infoResponse = await fetch(`${input.baseUrl}/arckhe-eve/v1/info`, {
         signal: AbortSignal.timeout(2_000),
       }).catch(() => undefined);
       if (infoResponse?.ok) {
@@ -231,7 +231,7 @@ async function waitForAgentServer(input: {
           );
         }
         throw new Error(
-          `Agent server ${JSON.stringify(input.appName)} returned an unrecognized identity payload from ${input.baseUrl}/eve/v1/info.`,
+          `Agent server ${JSON.stringify(input.appName)} returned an unrecognized identity payload from ${input.baseUrl}/arckhe-eve/v1/info.`,
         );
       }
     }
@@ -244,7 +244,7 @@ async function waitForAgentServer(input: {
   );
 }
 
-/** Reads the agent name from a versioned `/eve/v1/info` response. */
+/** Reads the agent name from a versioned `/arckhe-eve/v1/info` response. */
 export function getAgentNameFromInfoPayload(payload: unknown): string | undefined {
   if (!isRecord(payload) || payload.kind !== "eve-agent-info" || payload.version !== 1) {
     return undefined;

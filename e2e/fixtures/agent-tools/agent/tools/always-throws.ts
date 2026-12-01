@@ -1,5 +1,5 @@
-import { defineTool } from "eve/tools";
-import { never } from "eve/tools/approval";
+import { defineTool } from "arckhe-eve/tools";
+import { never } from "arckhe-eve/tools/approval";
 import { z } from "zod";
 
 /**

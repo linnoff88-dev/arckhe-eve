@@ -407,7 +407,7 @@ async function readPublishedCompilationState(appRoot: string): Promise<Published
     metadata.discovery.manifest.path,
   ];
   for (const artifactPath of artifactPaths) {
-    expect(artifactPath).not.toContain(".eve/builds/");
+    expect(artifactPath).not.toContain(".arckhe-eve/builds/");
     expect((await lstat(join(appRoot, artifactPath))).isFile()).toBe(true);
   }
 

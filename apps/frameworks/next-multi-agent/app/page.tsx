@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ComponentProps } from "react";
-import { useEveAgent } from "eve/react";
+import { useEveAgent } from "arckhe-eve/react";
 
 const AGENTS = [
   {

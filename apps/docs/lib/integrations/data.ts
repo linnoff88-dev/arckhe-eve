@@ -120,7 +120,7 @@ npm install eve@latest @vercel/connect
 
 \`\`\`ts
 // agent/channels/slack.ts
-import { slackChannel } from "eve/channels/slack";
+import { slackChannel } from "arckhe-eve/channels/slack";
 import { connectSlackCredentials } from "@vercel/connect/eve";
 
 export default slackChannel({
@@ -134,7 +134,7 @@ Link the project and pull OIDC env vars so Connect can authenticate locally:
 vercel link
 vercel env pull
 \`\`\``,
-    configure: `Create a Slack Connect client and copy its UID (for example \`slack/my-agent\`), then attach this project as the webhook trigger destination at the route eve serves (\`/eve/v1/slack\`):
+    configure: `Create a Slack Connect client and copy its UID (for example \`slack/my-agent\`), then attach this project as the webhook trigger destination at the route eve serves (\`/arckhe-eve/v1/slack\`):
 
 \`\`\`bash
 vercel connect create slack --triggers
@@ -155,14 +155,14 @@ npm install eve@latest
 
 \`\`\`ts
 // agent/channels/discord.ts
-import { discordChannel } from "eve/channels/discord";
+import { discordChannel } from "arckhe-eve/channels/discord";
 
 export default discordChannel({
   botToken: () => process.env.DISCORD_BOT_TOKEN!,
   publicKey: () => process.env.DISCORD_PUBLIC_KEY!,
 });
 \`\`\``,
-    configure: `Create a Discord application, add a bot, and set the interactions endpoint URL to the route eve serves (\`/eve/v1/discord\`). Provide the bot token and public key through environment variables. See the [Discord channel docs](/docs/channels/discord) for intents and slash-command setup.`,
+    configure: `Create a Discord application, add a bot, and set the interactions endpoint URL to the route eve serves (\`/arckhe-eve/v1/discord\`). Provide the bot token and public key through environment variables. See the [Discord channel docs](/docs/channels/discord) for intents and slash-command setup.`,
   },
   teams: {
     logo: "teams",
@@ -177,14 +177,14 @@ npm install eve@latest
 
 \`\`\`ts
 // agent/channels/teams.ts
-import { teamsChannel } from "eve/channels/teams";
+import { teamsChannel } from "arckhe-eve/channels/teams";
 
 export default teamsChannel({
   appId: () => process.env.TEAMS_APP_ID!,
   appPassword: () => process.env.TEAMS_APP_PASSWORD!,
 });
 \`\`\``,
-    configure: `Register an Azure Bot, configure the messaging endpoint to eve's route (\`/eve/v1/teams\`), and supply the app ID and password via environment variables. See the [Teams channel docs](/docs/channels/teams) for the full provisioning checklist.`,
+    configure: `Register an Azure Bot, configure the messaging endpoint to eve's route (\`/arckhe-eve/v1/teams\`), and supply the app ID and password via environment variables. See the [Teams channel docs](/docs/channels/teams) for the full provisioning checklist.`,
   },
   telegram: {
     logo: "telegram",
@@ -199,13 +199,13 @@ npm install eve@latest
 
 \`\`\`ts
 // agent/channels/telegram.ts
-import { telegramChannel } from "eve/channels/telegram";
+import { telegramChannel } from "arckhe-eve/channels/telegram";
 
 export default telegramChannel({
   botToken: () => process.env.TELEGRAM_BOT_TOKEN!,
 });
 \`\`\``,
-    configure: `Create a bot with [@BotFather](https://t.me/botfather), then register the webhook to point at eve's route (\`/eve/v1/telegram\`). Store the bot token in an environment variable. See the [Telegram channel docs](/docs/channels/telegram) for group privacy and command setup.`,
+    configure: `Create a bot with [@BotFather](https://t.me/botfather), then register the webhook to point at eve's route (\`/arckhe-eve/v1/telegram\`). Store the bot token in an environment variable. See the [Telegram channel docs](/docs/channels/telegram) for group privacy and command setup.`,
   },
   twilio: {
     logo: "twilio",
@@ -220,7 +220,7 @@ npm install eve@latest
 
 \`\`\`ts
 // agent/channels/twilio.ts
-import { twilioChannel } from "eve/channels/twilio";
+import { twilioChannel } from "arckhe-eve/channels/twilio";
 
 export default twilioChannel({
   allowFrom: "+15551234567",
@@ -232,7 +232,7 @@ export default twilioChannel({
 TWILIO_ACCOUNT_SID=AC...   # required for default outbound SMS
 TWILIO_AUTH_TOKEN=...      # required for inbound signature verification
 \`\`\``,
-    configure: `In the Twilio console, point your number's Messaging webhook at \`/eve/v1/twilio/messages\` and its Voice webhook at \`/eve/v1/twilio/voice\`. Inbound calls are answered with speech gathering, and the transcript feeds the same session SMS uses. See the [Twilio channel docs](/docs/channels/twilio) for dispatch, streaming, and voice specifics.`,
+    configure: `In the Twilio console, point your number's Messaging webhook at \`/arckhe-eve/v1/twilio/messages\` and its Voice webhook at \`/arckhe-eve/v1/twilio/voice\`. Inbound calls are answered with speech gathering, and the transcript feeds the same session SMS uses. See the [Twilio channel docs](/docs/channels/twilio) for dispatch, streaming, and voice specifics.`,
   },
   github: {
     logo: "github",
@@ -247,7 +247,7 @@ npm install eve@latest
 
 \`\`\`ts
 // agent/channels/github.ts
-import { githubChannel } from "eve/channels/github";
+import { githubChannel } from "arckhe-eve/channels/github";
 
 export default githubChannel({
   appId: () => process.env.GITHUB_APP_ID!,
@@ -255,7 +255,7 @@ export default githubChannel({
   webhookSecret: () => process.env.GITHUB_WEBHOOK_SECRET!,
 });
 \`\`\``,
-    configure: `Create a GitHub App, subscribe to issue and pull-request events, and set the webhook URL to eve's route (\`/eve/v1/github\`). Provide the app ID, private key, and webhook secret through environment variables. See the [GitHub channel docs](/docs/channels/github) for required permissions.`,
+    configure: `Create a GitHub App, subscribe to issue and pull-request events, and set the webhook URL to eve's route (\`/arckhe-eve/v1/github\`). Provide the app ID, private key, and webhook secret through environment variables. See the [GitHub channel docs](/docs/channels/github) for required permissions.`,
   },
   "linear-agent": {
     logo: "linear",
@@ -270,7 +270,7 @@ npm install eve@latest
 
 \`\`\`ts
 // agent/channels/linear.ts
-import { linearChannel } from "eve/channels/linear";
+import { linearChannel } from "arckhe-eve/channels/linear";
 
 export default linearChannel({
   credentials: {
@@ -279,7 +279,7 @@ export default linearChannel({
   },
 });
 \`\`\``,
-    configure: `Create a Linear OAuth app with Agent Session events enabled, make the app assignable and mentionable, and point the webhook at eve's route (\`/eve/v1/linear\`). Provide the app access token and webhook secret through environment variables. See the [Linear channel docs](/docs/channels/linear) for scopes and Agent Activity behavior.`,
+    configure: `Create a Linear OAuth app with Agent Session events enabled, make the app assignable and mentionable, and point the webhook at eve's route (\`/arckhe-eve/v1/linear\`). Provide the app access token and webhook secret through environment variables. See the [Linear channel docs](/docs/channels/linear) for scopes and Agent Activity behavior.`,
   },
   eve: {
     logo: "eve",
@@ -300,12 +300,12 @@ npm install eve@latest
 
 \`\`\`ts
 // agent/channels/eve.ts
-import { eveChannel } from "eve/channels/eve";
+import { eveChannel } from "arckhe-eve/channels/eve";
 
 export default eveChannel();
 \`\`\`
 
-Point your frontend at the session routes eve serves (\`/eve/v1/session\`) and stream responses with the eve web client.`,
+Point your frontend at the session routes eve serves (\`/arckhe-eve/v1/session\`) and stream responses with the eve web client.`,
     configure: `The eve channel is the lowest-friction way to talk to your agent, with no third-party provisioning required. Layer in auth and route protection as needed. See the [eve channel docs](/docs/channels/eve) and the [Frontend guide](/docs/guides/frontend/overview).`,
   },
   "chat-sdk-gchat": {
@@ -326,7 +326,7 @@ The in-memory state store is fine for local development; use a durable state ada
 // agent/channels/gchat.ts
 import { createGoogleChatAdapter } from "@chat-adapter/gchat";
 import { createMemoryState } from "@chat-adapter/state-memory";
-import { chatSdkChannel } from "eve/channels/chat-sdk";
+import { chatSdkChannel } from "arckhe-eve/channels/chat-sdk";
 
 export const { bot, channel, send } = chatSdkChannel({
   userName: "My Agent",
@@ -347,7 +347,7 @@ export default channel;
 \`\`\`
 
 Credentials come from the \`createGoogleChatAdapter\` config or the adapter's environment variables; see the [Google Chat adapter docs](https://chat-sdk.dev/adapters/official/gchat).`,
-    configure: `The adapter mounts its webhook at \`/eve/v1/gchat\`. Point your Google Chat app's HTTP endpoint at it. The adapter owns provider auth, verification, and delivery, while eve owns session dispatch, streaming, typing, and human-in-the-loop. See the [Chat SDK channel docs](/docs/channels/chat-sdk) for routes, streaming, and state options.`,
+    configure: `The adapter mounts its webhook at \`/arckhe-eve/v1/gchat\`. Point your Google Chat app's HTTP endpoint at it. The adapter owns provider auth, verification, and delivery, while eve owns session dispatch, streaming, typing, and human-in-the-loop. See the [Chat SDK channel docs](/docs/channels/chat-sdk) for routes, streaming, and state options.`,
   },
   "chat-sdk-whatsapp": {
     logo: "whatsapp",
@@ -367,7 +367,7 @@ The in-memory state store is fine for local development; use a durable state ada
 // agent/channels/whatsapp.ts
 import { createWhatsAppAdapter } from "@chat-adapter/whatsapp";
 import { createMemoryState } from "@chat-adapter/state-memory";
-import { chatSdkChannel } from "eve/channels/chat-sdk";
+import { chatSdkChannel } from "arckhe-eve/channels/chat-sdk";
 
 export const { bot, channel, send } = chatSdkChannel({
   userName: "My Agent",
@@ -388,7 +388,7 @@ export default channel;
 \`\`\`
 
 Credentials come from the \`createWhatsAppAdapter\` config or the adapter's environment variables; see the [WhatsApp adapter docs](https://chat-sdk.dev/adapters/official/whatsapp).`,
-    configure: `The adapter mounts its webhook at \`/eve/v1/whatsapp\`. Point your WhatsApp Business Cloud webhook at it. The adapter owns provider auth, verification, and delivery, while eve owns session dispatch, streaming, typing, and human-in-the-loop. See the [Chat SDK channel docs](/docs/channels/chat-sdk) for routes, streaming, and state options.`,
+    configure: `The adapter mounts its webhook at \`/arckhe-eve/v1/whatsapp\`. Point your WhatsApp Business Cloud webhook at it. The adapter owns provider auth, verification, and delivery, while eve owns session dispatch, streaming, typing, and human-in-the-loop. See the [Chat SDK channel docs](/docs/channels/chat-sdk) for routes, streaming, and state options.`,
   },
   "chat-sdk-x": {
     logo: "x",
@@ -408,7 +408,7 @@ The in-memory state store is fine for local development; use a durable state ada
 // agent/channels/x.ts
 import { createXAdapter } from "@chat-adapter/x";
 import { createMemoryState } from "@chat-adapter/state-memory";
-import { chatSdkChannel } from "eve/channels/chat-sdk";
+import { chatSdkChannel } from "arckhe-eve/channels/chat-sdk";
 
 export const { bot, channel, send } = chatSdkChannel({
   userName: "My Agent",
@@ -429,7 +429,7 @@ export default channel;
 \`\`\`
 
 Credentials come from the \`createXAdapter\` config or the adapter's environment variables; see the [X adapter docs](https://chat-sdk.dev/adapters/official/x).`,
-    configure: `The adapter mounts its webhook at \`/eve/v1/x\`. Point your X account activity webhook at it. The adapter owns provider auth, verification, and delivery, while eve owns session dispatch, streaming, typing, and human-in-the-loop. See the [Chat SDK channel docs](/docs/channels/chat-sdk) for routes, streaming, and state options.`,
+    configure: `The adapter mounts its webhook at \`/arckhe-eve/v1/x\`. Point your X account activity webhook at it. The adapter owns provider auth, verification, and delivery, while eve owns session dispatch, streaming, typing, and human-in-the-loop. See the [Chat SDK channel docs](/docs/channels/chat-sdk) for routes, streaming, and state options.`,
   },
   "chat-sdk-messenger": {
     logo: "messenger",
@@ -449,7 +449,7 @@ The in-memory state store is fine for local development; use a durable state ada
 // agent/channels/messenger.ts
 import { createMessengerAdapter } from "@chat-adapter/messenger";
 import { createMemoryState } from "@chat-adapter/state-memory";
-import { chatSdkChannel } from "eve/channels/chat-sdk";
+import { chatSdkChannel } from "arckhe-eve/channels/chat-sdk";
 
 export const { bot, channel, send } = chatSdkChannel({
   userName: "My Agent",
@@ -470,7 +470,7 @@ export default channel;
 \`\`\`
 
 Credentials come from the \`createMessengerAdapter\` config or the adapter's environment variables; see the [Messenger adapter docs](https://chat-sdk.dev/adapters/official/messenger).`,
-    configure: `The adapter mounts its webhook at \`/eve/v1/messenger\`. Point your Messenger webhook at it. The adapter owns provider auth, verification, and delivery, while eve owns session dispatch, streaming, typing, and human-in-the-loop. See the [Chat SDK channel docs](/docs/channels/chat-sdk) for routes, streaming, and state options.`,
+    configure: `The adapter mounts its webhook at \`/arckhe-eve/v1/messenger\`. Point your Messenger webhook at it. The adapter owns provider auth, verification, and delivery, while eve owns session dispatch, streaming, typing, and human-in-the-loop. See the [Chat SDK channel docs](/docs/channels/chat-sdk) for routes, streaming, and state options.`,
   },
 };
 

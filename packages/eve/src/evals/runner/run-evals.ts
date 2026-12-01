@@ -45,7 +45,7 @@ interface ReporterBinding {
 
 /**
  * Executes every eval with bounded concurrency, drives reporters, writes
- * run artifacts under `.eve/evals/`, and returns the aggregated summary.
+ * run artifacts under `.arckhe-eve/evals/`, and returns the aggregated summary.
  *
  * Run-level reporters observe every eval. Eval-defined reporters observe
  * only the evals that reference them; a reporter instance shared by several

@@ -8,7 +8,7 @@ import {
   normalizeRoutePrefix,
 } from "./routing.js";
 
-const EVE_PROTOCOL_PREFIX = "/eve/v1";
+const EVE_PROTOCOL_PREFIX = "/arckhe-eve/v1";
 
 describe("normalizeRoutePrefix", () => {
   it("prepends a leading slash when missing", () => {
@@ -16,7 +16,7 @@ describe("normalizeRoutePrefix", () => {
   });
 
   it("strips trailing slashes", () => {
-    expect(normalizeRoutePrefix("/internal/eve///")).toBe("/internal/eve");
+    expect(normalizeRoutePrefix("/internal/arckhe-eve///")).toBe("/internal/eve");
   });
 
   it("keeps an already-normalized prefix unchanged", () => {
@@ -31,7 +31,7 @@ describe("normalizeRoutePrefix", () => {
 
 describe("joinRoutePrefix", () => {
   it("joins with exactly one slash", () => {
-    expect(joinRoutePrefix("/_eve_internal/eve", "/eve/v1")).toBe("/_eve_internal/eve/eve/v1");
+    expect(joinRoutePrefix("/_eve_internal/eve", "/arckhe-eve/v1")).toBe("/_eve_internal/arckhe-eve/v1");
   });
 
   it("collapses duplicate slashes at the boundary", () => {
@@ -39,8 +39,8 @@ describe("joinRoutePrefix", () => {
   });
 
   it("joins onto an absolute origin", () => {
-    expect(joinRoutePrefix("http://127.0.0.1:4274", "/eve/v1")).toBe(
-      "http://127.0.0.1:4274/eve/v1",
+    expect(joinRoutePrefix("http://127.0.0.1:4274", "/arckhe-eve/v1")).toBe(
+      "http://127.0.0.1:4274/arckhe-eve/v1",
     );
   });
 });

@@ -1,5 +1,5 @@
-import { eveChannel } from "eve/channels/eve";
-import { localDev, placeholderAuth, vercelOidc } from "eve/channels/auth";
+import { eveChannel } from "arckhe-eve/channels/eve";
+import { localDev, placeholderAuth, vercelOidc } from "arckhe-eve/channels/auth";
 
 export default eveChannel({
   auth: [

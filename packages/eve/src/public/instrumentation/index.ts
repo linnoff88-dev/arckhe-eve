@@ -10,8 +10,8 @@ import type { SessionAuthContext, SessionParent } from "#channel/types.js";
 import type { InstrumentationChannel } from "#public/channels/index.js";
 import type { JsonObject } from "#shared/json.js";
 
-// Re-export channel metadata types so existing `eve/instrumentation`
-// imports continue to work. The canonical home is `eve/channels`.
+// Re-export channel metadata types so existing `arckhe-eve/instrumentation`
+// imports continue to work. The canonical home is `arckhe-eve/channels`.
 export {
   isChannel,
   type InstrumentationChannel,

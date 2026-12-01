@@ -1,3 +1,3 @@
-import { defineExtension } from "eve/extension";
+import { defineExtension } from "arckhe-eve/extension";
 
 export default defineExtension();

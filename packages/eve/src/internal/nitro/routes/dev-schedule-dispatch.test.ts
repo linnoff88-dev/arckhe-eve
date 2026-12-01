@@ -17,7 +17,7 @@ vi.mock("#internal/nitro/host/dispatch-schedule-in-dev.js", async () => {
 const APP_ROOT = "/tmp/eve-test";
 const ARTIFACTS_CONFIG = {
   appRoot: APP_ROOT,
-  devRuntimeArtifactsPointerPath: "/tmp/eve-test/.eve/dev-runtime/latest.json",
+  devRuntimeArtifactsPointerPath: "/tmp/eve-test/.arckhe-eve/dev-runtime/latest.json",
   kind: "development",
   moduleMapLoaderPath: "/tmp/eve-test/module-map-loader.js",
 } as const;
@@ -28,7 +28,7 @@ async function importHandler() {
 
 async function postSchedule(scheduleIdInUrl: string): Promise<Response> {
   const { handleDevScheduleDispatchRequest } = await importHandler();
-  const request = new Request(`http://localhost:3000/eve/v1/dev/schedules/${scheduleIdInUrl}`, {
+  const request = new Request(`http://localhost:3000/arckhe-eve/v1/dev/schedules/${scheduleIdInUrl}`, {
     method: "POST",
   });
   return await handleDevScheduleDispatchRequest(ARTIFACTS_CONFIG, request);

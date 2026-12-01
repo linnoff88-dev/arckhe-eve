@@ -56,8 +56,8 @@ describe("withEve Vercel config", () => {
       readFile(join(appRoot, ".vercel", "output", "config.json"), "utf8"),
     ).rejects.toThrow();
     expect(getBeforeFiles(rewrites)).toContainEqual({
-      destination: "http://127.0.0.1:4274/eve/v1/:path+",
-      source: "/eve/v1/:path+",
+      destination: "http://127.0.0.1:4274/arckhe-eve/v1/:path+",
+      source: "/arckhe-eve/v1/:path+",
     });
   });
 
@@ -79,27 +79,27 @@ describe("withEve Vercel config", () => {
             service: "eve",
             type: "service",
           },
-          src: "^/eve/v1/(.*)$",
+          src: "^/arckhe-eve/v1/(.*)$",
         },
       ],
       services: {
         eve: {
           buildCommand:
-            "cd '../../..' && export EVE_INTERNAL_BUILD_OUTPUT_DIRECTORY='.eve/vercel-services/eve/.vercel/output' && export EVE_INTERNAL_HOST_BUILD_OUTPUT_DIRECTORY='.vercel/output' && node 'node_modules/eve/bin/eve.js' build",
+            "cd '../../..' && export EVE_INTERNAL_BUILD_OUTPUT_DIRECTORY='.arckhe-eve/vercel-services/arckhe-eve/.vercel/output' && export EVE_INTERNAL_HOST_BUILD_OUTPUT_DIRECTORY='.vercel/output' && node 'node_modules/arckhe-eve/bin/eve.js' build",
           framework: "eve",
           routes: [
             {
-              src: "^/eve/v1/(.*)$",
+              src: "^/arckhe-eve/v1/(.*)$",
               transforms: [
                 {
-                  args: "/eve/v1/$1",
+                  args: "/arckhe-eve/v1/$1",
                   op: "set",
                   type: "request.path",
                 },
               ],
             },
           ],
-          root: ".eve/vercel-services/eve",
+          root: ".arckhe-eve/vercel-services/eve",
         },
       },
       version: 3,
@@ -124,8 +124,8 @@ describe("withEve Vercel config", () => {
       services: {
         eve: {
           buildCommand:
-            "cd '../../..' && export EVE_INTERNAL_BUILD_OUTPUT_DIRECTORY='.eve/vercel-services/eve/.vercel/output' && export EVE_INTERNAL_HOST_BUILD_OUTPUT_DIRECTORY='.vercel/output' && node 'node_modules/eve/bin/eve.js' build",
-          root: ".eve/vercel-services/eve",
+            "cd '../../..' && export EVE_INTERNAL_BUILD_OUTPUT_DIRECTORY='.arckhe-eve/vercel-services/arckhe-eve/.vercel/output' && export EVE_INTERNAL_HOST_BUILD_OUTPUT_DIRECTORY='.vercel/output' && node 'node_modules/arckhe-eve/bin/eve.js' build",
+          root: ".arckhe-eve/vercel-services/eve",
         },
       },
     });
@@ -153,27 +153,27 @@ describe("withEve Vercel config", () => {
             service: "eve",
             type: "service",
           },
-          src: "^/eve/v1/(.*)$",
+          src: "^/arckhe-eve/v1/(.*)$",
         },
       ],
       services: {
         eve: {
           buildCommand:
-            "cd '../../..' && export EVE_INTERNAL_BUILD_OUTPUT_DIRECTORY='.eve/vercel-services/eve/.vercel/output' && export EVE_INTERNAL_HOST_BUILD_OUTPUT_DIRECTORY='../../.vercel/output' && node 'node_modules/eve/bin/eve.js' build",
+            "cd '../../..' && export EVE_INTERNAL_BUILD_OUTPUT_DIRECTORY='.arckhe-eve/vercel-services/arckhe-eve/.vercel/output' && export EVE_INTERNAL_HOST_BUILD_OUTPUT_DIRECTORY='../../.vercel/output' && node 'node_modules/arckhe-eve/bin/eve.js' build",
           framework: "eve",
           routes: [
             {
-              src: "^/eve/v1/(.*)$",
+              src: "^/arckhe-eve/v1/(.*)$",
               transforms: [
                 {
-                  args: "/eve/v1/$1",
+                  args: "/arckhe-eve/v1/$1",
                   op: "set",
                   type: "request.path",
                 },
               ],
             },
           ],
-          root: ".eve/vercel-services/eve",
+          root: ".arckhe-eve/vercel-services/eve",
         },
       },
       version: 3,
@@ -236,7 +236,7 @@ describe("withEve Vercel config", () => {
                 service: "agent",
                 type: "service",
               },
-              src: "^/eve/v1/(.*)$",
+              src: "^/arckhe-eve/v1/(.*)$",
             },
           ],
           services: {
@@ -263,7 +263,7 @@ describe("withEve Vercel config", () => {
             service: "agent",
             type: "service",
           },
-          src: "^/eve/v1/(.*)$",
+          src: "^/arckhe-eve/v1/(.*)$",
         },
         { handle: "filesystem" },
       ],
@@ -273,10 +273,10 @@ describe("withEve Vercel config", () => {
           framework: "eve",
           routes: [
             {
-              src: "^/eve/v1/(.*)$",
+              src: "^/arckhe-eve/v1/(.*)$",
               transforms: [
                 {
-                  args: "/eve/v1/$1",
+                  args: "/arckhe-eve/v1/$1",
                   op: "set",
                   type: "request.path",
                 },
@@ -314,7 +314,7 @@ describe("withEve Vercel config", () => {
       services: {
         eve: {
           buildCommand:
-            "cd '../../..' && export EVE_INTERNAL_BUILD_OUTPUT_DIRECTORY='.eve/vercel-services/eve/.vercel/output' && export EVE_INTERNAL_HOST_BUILD_OUTPUT_DIRECTORY='.vercel/output' && pnpm build:eve",
+            "cd '../../..' && export EVE_INTERNAL_BUILD_OUTPUT_DIRECTORY='.arckhe-eve/vercel-services/arckhe-eve/.vercel/output' && export EVE_INTERNAL_HOST_BUILD_OUTPUT_DIRECTORY='.vercel/output' && pnpm build:eve",
         },
       },
     });
@@ -352,54 +352,54 @@ describe("withEve Vercel config", () => {
             service: "eve-billing",
             type: "service",
           },
-          src: "^/eve/agents/billing/eve/v1/(.*)$",
+          src: "^/arckhe-eve/agents/billing/arckhe-eve/v1/(.*)$",
         },
         {
           destination: {
             service: "eve-support",
             type: "service",
           },
-          src: "^/eve/agents/support/eve/v1/(.*)$",
+          src: "^/arckhe-eve/agents/support/arckhe-eve/v1/(.*)$",
         },
       ],
       services: {
         "eve-billing": {
           buildCommand:
-            "cd '../../../agents/billing' && export EVE_INTERNAL_BUILD_OUTPUT_DIRECTORY='../../.eve/vercel-services/eve-billing/.vercel/output' && export EVE_INTERNAL_HOST_BUILD_OUTPUT_DIRECTORY='../../.vercel/output' && pnpm build:billing-agent",
+            "cd '../../../agents/billing' && export EVE_INTERNAL_BUILD_OUTPUT_DIRECTORY='../../.arckhe-eve/vercel-services/eve-billing/.vercel/output' && export EVE_INTERNAL_HOST_BUILD_OUTPUT_DIRECTORY='../../.vercel/output' && pnpm build:billing-agent",
           framework: "eve",
           routes: [
             {
-              src: "^/eve/agents/billing/eve/v1/(.*)$",
+              src: "^/arckhe-eve/agents/billing/arckhe-eve/v1/(.*)$",
               transforms: [
                 {
-                  args: "/eve/v1/$1",
+                  args: "/arckhe-eve/v1/$1",
                   op: "set",
                   type: "request.path",
                 },
               ],
             },
           ],
-          root: ".eve/vercel-services/eve-billing",
-          routePrefix: "/eve/agents/billing",
+          root: ".arckhe-eve/vercel-services/eve-billing",
+          routePrefix: "/arckhe-eve/agents/billing",
         },
         "eve-support": {
           buildCommand:
-            "cd '../../../agents/support' && export EVE_INTERNAL_BUILD_OUTPUT_DIRECTORY='../../.eve/vercel-services/eve-support/.vercel/output' && export EVE_INTERNAL_HOST_BUILD_OUTPUT_DIRECTORY='../../.vercel/output' && node '../../node_modules/eve/bin/eve.js' build",
+            "cd '../../../agents/support' && export EVE_INTERNAL_BUILD_OUTPUT_DIRECTORY='../../.arckhe-eve/vercel-services/eve-support/.vercel/output' && export EVE_INTERNAL_HOST_BUILD_OUTPUT_DIRECTORY='../../.vercel/output' && node '../../node_modules/arckhe-eve/bin/eve.js' build",
           framework: "eve",
           routes: [
             {
-              src: "^/eve/agents/support/eve/v1/(.*)$",
+              src: "^/arckhe-eve/agents/support/arckhe-eve/v1/(.*)$",
               transforms: [
                 {
-                  args: "/eve/v1/$1",
+                  args: "/arckhe-eve/v1/$1",
                   op: "set",
                   type: "request.path",
                 },
               ],
             },
           ],
-          root: ".eve/vercel-services/eve-support",
-          routePrefix: "/eve/agents/support",
+          root: ".arckhe-eve/vercel-services/eve-support",
+          routePrefix: "/arckhe-eve/agents/support",
         },
       },
       version: 3,
@@ -424,7 +424,7 @@ describe("withEve Vercel config", () => {
                 service: "eve-billing",
                 type: "service",
               },
-              src: "^/eve/agents/billing/eve/v1/(.*)$",
+              src: "^/arckhe-eve/agents/billing/arckhe-eve/v1/(.*)$",
             },
             { handle: "filesystem" },
           ],
@@ -435,7 +435,7 @@ describe("withEve Vercel config", () => {
               framework: "eve",
               name: "eve-support",
               root: "agents/support",
-              routePrefix: "/eve/agents/support",
+              routePrefix: "/arckhe-eve/agents/support",
               schema: "experimentalServicesV2",
             },
           ],
@@ -469,36 +469,36 @@ describe("withEve Vercel config", () => {
             service: "eve-billing",
             type: "service",
           },
-          src: "^/eve/agents/billing/eve/v1/(.*)$",
+          src: "^/arckhe-eve/agents/billing/arckhe-eve/v1/(.*)$",
         },
         {
           destination: {
             service: "eve-support",
             type: "service",
           },
-          src: "^/eve/agents/support/eve/v1/(.*)$",
+          src: "^/arckhe-eve/agents/support/arckhe-eve/v1/(.*)$",
         },
         { handle: "filesystem" },
       ],
       services: {
         "eve-billing": {
           buildCommand:
-            "cd '../../../agents/billing' && export EVE_INTERNAL_BUILD_OUTPUT_DIRECTORY='../../.eve/vercel-services/eve-billing/.vercel/output' && export EVE_INTERNAL_HOST_BUILD_OUTPUT_DIRECTORY='../../.vercel/output' && node '../../node_modules/eve/bin/eve.js' build",
+            "cd '../../../agents/billing' && export EVE_INTERNAL_BUILD_OUTPUT_DIRECTORY='../../.arckhe-eve/vercel-services/eve-billing/.vercel/output' && export EVE_INTERNAL_HOST_BUILD_OUTPUT_DIRECTORY='../../.vercel/output' && node '../../node_modules/arckhe-eve/bin/eve.js' build",
           framework: "eve",
           routes: [
             {
-              src: "^/eve/agents/billing/eve/v1/(.*)$",
+              src: "^/arckhe-eve/agents/billing/arckhe-eve/v1/(.*)$",
               transforms: [
                 {
-                  args: "/eve/v1/$1",
+                  args: "/arckhe-eve/v1/$1",
                   op: "set",
                   type: "request.path",
                 },
               ],
             },
           ],
-          root: ".eve/vercel-services/eve-billing",
-          routePrefix: "/eve/agents/billing",
+          root: ".arckhe-eve/vercel-services/eve-billing",
+          routePrefix: "/arckhe-eve/agents/billing",
         },
         "eve-support": {
           buildCommand: "eve build:support",
@@ -506,10 +506,10 @@ describe("withEve Vercel config", () => {
           framework: "eve",
           routes: [
             {
-              src: "^/eve/agents/support/eve/v1/(.*)$",
+              src: "^/arckhe-eve/agents/support/arckhe-eve/v1/(.*)$",
               transforms: [
                 {
-                  args: "/eve/v1/$1",
+                  args: "/arckhe-eve/v1/$1",
                   op: "set",
                   type: "request.path",
                 },
@@ -517,7 +517,7 @@ describe("withEve Vercel config", () => {
             },
           ],
           root: "agents/support",
-          routePrefix: "/eve/agents/support",
+          routePrefix: "/arckhe-eve/agents/support",
           schema: "experimentalServicesV2",
         },
       },
@@ -541,8 +541,8 @@ describe("withEve Vercel config", () => {
     const rewrites = await config.rewrites?.();
 
     expect(getBeforeFiles(rewrites)).toContainEqual({
-      destination: "http://127.0.0.1:4274/eve/v1/:path+",
-      source: "/eve/v1/:path+",
+      destination: "http://127.0.0.1:4274/arckhe-eve/v1/:path+",
+      source: "/arckhe-eve/v1/:path+",
     });
   });
 
@@ -575,12 +575,12 @@ describe("withEve Vercel config", () => {
     const config = await resolveConfig(withEve<TestConfig>({}));
     const rewrites = await config.rewrites?.();
 
-    expect(fetch).toHaveBeenCalledWith("http://127.0.0.1:49152/eve/v1/health", {
+    expect(fetch).toHaveBeenCalledWith("http://127.0.0.1:49152/arckhe-eve/v1/health", {
       signal: expect.any(AbortSignal),
     });
     expect(getBeforeFiles(rewrites)).toContainEqual({
-      destination: "http://127.0.0.1:49152/eve/v1/:path+",
-      source: "/eve/v1/:path+",
+      destination: "http://127.0.0.1:49152/arckhe-eve/v1/:path+",
+      source: "/arckhe-eve/v1/:path+",
     });
   });
 });

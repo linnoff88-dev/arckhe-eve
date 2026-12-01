@@ -82,7 +82,7 @@ copied without changing their semantics. Generated entrypoints re-export modules
 tree so the mount, consumer overrides, and compiled agent share the same module identities. Publish
 artifacts do not embed source maps containing the author's source text.
 
-The consuming eve walks `dist`, loads its public definitions through the consumer's `eve/*`
+The consuming eve walks `dist`, loads its public definitions through the consumer's `arckhe-eve/*`
 exports, and produces the consuming agent's internal compiled manifest. Internal types such as
 `CompiledToolDefinition` are never a package-level extension ABI.
 
@@ -102,7 +102,7 @@ peer metadata. An extension must never carry its own runtime `eve` dependency.
 The wildcard peer keeps npm semver out of capability compatibility for stable eve releases. Strict
 install tests must also cover eve prereleases. If package managers cannot represent the supported
 prerelease policy without warnings, the fallback is to remove the peer and make the eve compiler
-alias extension `eve/*` imports explicitly; marking the peer optional does not solve a present-peer
+alias extension `arckhe-eve/*` imports explicitly; marking the peer optional does not solve a present-peer
 version mismatch.
 
 ## Generated compatibility manifest

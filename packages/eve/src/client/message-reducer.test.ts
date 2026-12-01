@@ -259,7 +259,7 @@ describe("defaultMessageReducer", () => {
         sequence: 0,
         stepIndex: 0,
         turnId: "turn_1",
-        webhookUrl: "https://agent.example.com/eve/v1/connections/notion/callback/hook",
+        webhookUrl: "https://agent.example.com/arckhe-eve/v1/connections/notion/callback/hook",
       }),
     );
 
@@ -308,7 +308,7 @@ describe("defaultMessageReducer", () => {
         sequence: 0,
         stepIndex: 0,
         turnId: "turn_1",
-        webhookUrl: "https://agent.example.com/eve/v1/connections/notion/callback/hook",
+        webhookUrl: "https://agent.example.com/arckhe-eve/v1/connections/notion/callback/hook",
       }),
     );
 

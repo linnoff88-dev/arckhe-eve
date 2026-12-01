@@ -14,15 +14,15 @@ describe("resolveEvalTargetHandle", () => {
       const url = fetchUrl(request);
       fetches.push({ method: init?.method ?? "GET", url });
 
-      if (url.endsWith("/eve/v1/health")) {
+      if (url.endsWith("/arckhe-eve/v1/health")) {
         return Response.json({ ok: true, status: "ready", workflowId: "wf" });
       }
 
-      if (url.endsWith("/eve/v1/info")) {
+      if (url.endsWith("/arckhe-eve/v1/info")) {
         return Response.json(infoPayload({ name: "agent-basic-runtime" }));
       }
 
-      if (url.endsWith("/eve/v1/dev/schedules/heartbeat")) {
+      if (url.endsWith("/arckhe-eve/v1/dev/schedules/heartbeat")) {
         return Response.json({ scheduleId: "heartbeat", sessionIds: ["session-1"] });
       }
 
@@ -45,16 +45,16 @@ describe("resolveEvalTargetHandle", () => {
       sessionIds: ["session-1"],
     });
     expect(fetches.map((fetch) => `${fetch.method} ${new URL(fetch.url).pathname}`)).toEqual([
-      "GET /eve/v1/health",
-      "GET /eve/v1/info",
-      "POST /eve/v1/dev/schedules/heartbeat",
+      "GET /arckhe-eve/v1/health",
+      "GET /arckhe-eve/v1/info",
+      "POST /arckhe-eve/v1/dev/schedules/heartbeat",
     ]);
   });
 
   it("fails when the target identity does not match the current app", async () => {
     vi.spyOn(globalThis, "fetch").mockImplementation(async (request) => {
       const url = fetchUrl(request);
-      if (url.endsWith("/eve/v1/health")) {
+      if (url.endsWith("/arckhe-eve/v1/health")) {
         return Response.json({ ok: true, status: "ready", workflowId: "wf" });
       }
       return Response.json(infoPayload({ name: "other-agent" }));
@@ -73,7 +73,7 @@ describe("resolveEvalTargetHandle", () => {
   it("accepts a scoped package target when the runtime reports the app basename", async () => {
     vi.spyOn(globalThis, "fetch").mockImplementation(async (request) => {
       const url = fetchUrl(request);
-      if (url.endsWith("/eve/v1/health")) {
+      if (url.endsWith("/arckhe-eve/v1/health")) {
         return Response.json({ ok: true, status: "ready", workflowId: "wf" });
       }
       return Response.json(infoPayload({ name: "agent" }));
@@ -95,7 +95,7 @@ describe("resolveEvalTargetHandle", () => {
   it("rejects a scoped package target when the unscoped runtime name differs", async () => {
     vi.spyOn(globalThis, "fetch").mockImplementation(async (request) => {
       const url = fetchUrl(request);
-      if (url.endsWith("/eve/v1/health")) {
+      if (url.endsWith("/arckhe-eve/v1/health")) {
         return Response.json({ ok: true, status: "ready", workflowId: "wf" });
       }
       return Response.json(infoPayload({ name: "other-agent" }));

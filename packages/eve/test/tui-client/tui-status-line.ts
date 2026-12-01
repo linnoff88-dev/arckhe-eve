@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { Client } from "eve/client";
+import { Client } from "arckhe-eve/client";
 import { createPromptCommandHandler, EveTUIRunner, MockScreen, MockUserInput } from "./lib/tui.ts";
 
 import { theme } from "./lib/theme.ts";
@@ -20,7 +20,7 @@ import { theme } from "./lib/theme.ts";
  * The linked project identity is no longer a standalone status-line segment;
  * it folds into the model-endpoint segment (`AI Gateway (project)`), which only
  * renders for a reachable server that reports a gateway-routed model on
- * `/eve/v1/info`. That path is covered by the unit tests in `status-line.test.ts`
+ * `/arckhe-eve/v1/info`. That path is covered by the unit tests in `status-line.test.ts`
  * and the server-backed evals — not here, where the host is unreachable.
  *
  * Setup flows are injected fakes; the identity probe runs for real against a

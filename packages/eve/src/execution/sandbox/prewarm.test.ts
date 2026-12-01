@@ -25,8 +25,8 @@ describe("prewarmAppSandboxes", () => {
 
   it("uses the stable sandbox app root for dev snapshot artifact sources", async () => {
     const appRoot = process.cwd();
-    const firstSnapshotRoot = `${appRoot}/.eve/dev-runtime/snapshots/one/app`;
-    const secondSnapshotRoot = `${appRoot}/.eve/dev-runtime/snapshots/two/app`;
+    const firstSnapshotRoot = `${appRoot}/.arckhe-eve/dev-runtime/snapshots/one/app`;
+    const secondSnapshotRoot = `${appRoot}/.arckhe-eve/dev-runtime/snapshots/two/app`;
     const firstInputs: SandboxBackendPrewarmInput[] = [];
     const secondInputs: SandboxBackendPrewarmInput[] = [];
     const workspaceResourceRoot = {

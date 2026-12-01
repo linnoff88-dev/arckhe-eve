@@ -44,7 +44,7 @@ function makeSlackChannelEntry(): {
     resolved: {
       name: "slack",
       method: "POST",
-      urlPath: "/eve/v1/slack",
+      urlPath: "/arckhe-eve/v1/slack",
       logicalPath: "channels/slack.ts",
       sourceId: "channel-slack",
       sourceKind: "module",

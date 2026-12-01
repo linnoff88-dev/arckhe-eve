@@ -648,7 +648,7 @@ importers:
 
   e2e/fixtures/agent-compaction-regressions-gpt-5-6:
     dependencies:
-      '@eve/e2e-compaction-regression-shared':
+      '@arckhe-eve/e2e-compaction-regression-shared':
         specifier: workspace:*
         version: link:../compaction-regression-shared
       '@opentelemetry/core':
@@ -676,7 +676,7 @@ importers:
 
   e2e/fixtures/agent-compaction-regressions-opus-4-8:
     dependencies:
-      '@eve/e2e-compaction-regression-shared':
+      '@arckhe-eve/e2e-compaction-regression-shared':
         specifier: workspace:*
         version: link:../compaction-regression-shared
       '@opentelemetry/core':
@@ -704,7 +704,7 @@ importers:
 
   e2e/fixtures/agent-compaction-regressions-sonnet-5:
     dependencies:
-      '@eve/e2e-compaction-regression-shared':
+      '@arckhe-eve/e2e-compaction-regression-shared':
         specifier: workspace:*
         version: link:../compaction-regression-shared
       '@opentelemetry/core':

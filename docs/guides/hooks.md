@@ -8,7 +8,7 @@ Hooks are eve's authored extension points for the runtime event stream. A hook s
 ## Define a hook
 
 ```ts title="agent/hooks/audit.ts"
-import { defineHook } from "eve/hooks";
+import { defineHook } from "arckhe-eve/hooks";
 
 export default defineHook({
   events: {
@@ -24,7 +24,7 @@ export default defineHook({
 
 The slug is the path-relative basename. `agent/hooks/audit.ts` becomes `"audit"`, and `agent/hooks/auth/load-profile.ts` becomes `"auth/load-profile"`.
 
-`defineHook`, `HookDefinition`, and `HookContext` live on `eve/hooks`.
+`defineHook`, `HookDefinition`, and `HookContext` live on `arckhe-eve/hooks`.
 
 A hook file declares stream-event subscribers under the `events` map, keyed by event type, with `*` matching every event. Subscribe to any event in the runtime stream vocabulary documented in [Sessions, runs and streaming](../concepts/sessions-runs-and-streaming), including the lifecycle events `session.started`, `turn.completed`, `message.completed`, and `action.result`. Handlers are observe-only. They cannot inject model context. To contribute runtime model messages, use `defineDynamic` and `defineInstructions` in `agent/instructions/`.
 
@@ -42,11 +42,11 @@ interface HookContext {
 
 ### Narrowing tool results
 
-`toolResultFrom` narrows an `action.result` event to a specific authored tool or MCP connection and returns typed output. Import it from `eve/tools`:
+`toolResultFrom` narrows an `action.result` event to a specific authored tool or MCP connection and returns typed output. Import it from `arckhe-eve/tools`:
 
 ```ts
-import { defineHook } from "eve/hooks";
-import { toolResultFrom } from "eve/tools";
+import { defineHook } from "arckhe-eve/hooks";
+import { toolResultFrom } from "arckhe-eve/tools";
 import getWeather from "../tools/get-weather";
 import linear from "../connections/linear";
 

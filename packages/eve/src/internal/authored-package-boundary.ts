@@ -346,7 +346,7 @@ export function isPathImport(source: string): boolean {
 }
 
 function isFrameworkRuntimeImport(source: string, importer: string | undefined): boolean {
-  if (source === "eve" || source.startsWith("eve/")) {
+  if (source === "eve" || source.startsWith("arckhe-eve/")) {
     return true;
   }
 

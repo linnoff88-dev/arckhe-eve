@@ -105,4 +105,4 @@ That is why eve exposes two identifiers:
 ## Good companions in this repo
 
 - Weather-focused smoke/dev fixture: [`../../apps/fixtures/weather-fixture`](../../apps/fixtures/weather-fixture)
-- Public API source of truth: [`../../packages/eve/src/public/index.ts`](../../packages/eve/src/public/index.ts)
+- Public API source of truth: [`../../packages/arckhe-eve/src/public/index.ts`](../../packages/arckhe-eve/src/public/index.ts)

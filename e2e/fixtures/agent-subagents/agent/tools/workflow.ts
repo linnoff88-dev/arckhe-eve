@@ -1,3 +1,3 @@
-import { experimental_workflow } from "eve/tools";
+import { experimental_workflow } from "arckhe-eve/tools";
 
 export default experimental_workflow({ maxSubagents: 2 });

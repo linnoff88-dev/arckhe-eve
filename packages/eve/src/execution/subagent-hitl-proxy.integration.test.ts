@@ -42,7 +42,7 @@ function buildMockBundle(adapters: readonly ChannelAdapter[]): CompiledBundle {
     name: `mock-${index}`,
     sourceId: `channels/mock-${index}`,
     sourceKind: "module",
-    urlPath: `/eve/mock-${index}`,
+    urlPath: `/arckhe-eve/mock-${index}`,
   }));
 
   // Only `adapterRegistry` and `hookRegistry` are exercised by the
@@ -65,7 +65,7 @@ function buildMockBundle(adapters: readonly ChannelAdapter[]): CompiledBundle {
 /**
  * Builds the Slack-style mock adapter used by the Finding #1
  * regression test. The handler shapes mirror the real
- * `packages/eve/src/channel/slack-adapter.ts` contract:
+ * `packages/arckhe-eve/src/channel/slack-adapter.ts` contract:
  *  - `input.requested` caches `pendingRequests` on `ctx.state` so a
  *    later free-form text reply can resolve against the batch.
  *  - `deliver` resolves a text `message` into `inputResponses` via the

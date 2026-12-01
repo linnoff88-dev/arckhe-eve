@@ -123,7 +123,7 @@ export interface ToolDefinition<TInput = unknown, TOutput = unknown> extends Pub
    * Optional per-tool approval gate. The return value determines whether
    * user approval is required before executing this tool.
    *
-   * Use the helpers from `eve/tools/approval` for common cases:
+   * Use the helpers from `arckhe-eve/tools/approval` for common cases:
    * - {@link always}: always require approval
    * - {@link never}: never require approval
    * - {@link once}: require approval only the first time per session
@@ -252,7 +252,7 @@ export function defineTool<TInput = unknown, TOutput = unknown>(
  * handler keyed on `step.started` in those slots.
  *
  * ```ts
- * import { defineDynamic, defineTool } from "eve/tools";
+ * import { defineDynamic, defineTool } from "arckhe-eve/tools";
  * import { z } from "zod";
  *
  * export default defineDynamic({
@@ -372,7 +372,7 @@ export interface ExperimentalWorkflowToolDefinition extends ExperimentalWorkflow
  * `agent/tools/workflow.ts`:
  *
  * ```ts
- * import { experimental_workflow } from "eve/tools";
+ * import { experimental_workflow } from "arckhe-eve/tools";
  *
  * export default experimental_workflow({ maxSubagents: 25 });
  * ```

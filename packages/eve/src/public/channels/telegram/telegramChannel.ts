@@ -162,7 +162,7 @@ export interface TelegramChannelConfig {
     ctx: TelegramContext,
     message: TelegramMessage,
   ) => TelegramInboundResultOrPromise;
-  /** Override the default webhook route path (`/eve/v1/telegram`). */
+  /** Override the default webhook route path (`/arckhe-eve/v1/telegram`). */
   readonly route?: string;
   /** Inbound upload policy for Telegram photos and documents. */
   readonly uploadPolicy?: UploadPolicyInput;
@@ -229,7 +229,7 @@ export function telegramChannel(config: TelegramChannelConfig = {}): TelegramCha
 
     routes: [
       POST<TelegramChannelState>(
-        config.route ?? "/eve/v1/telegram",
+        config.route ?? "/arckhe-eve/v1/telegram",
         async (req, { send, waitUntil }) => {
           const body = await verifyInbound(req, config.credentials);
           if (body === null) return new Response("unauthorized", { status: 401 });

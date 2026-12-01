@@ -208,7 +208,7 @@ describe("ensureSandboxAccess", () => {
     const backend = createBackend();
     const registry = createTestRegistry({ bootstrap: vi.fn() }, backend);
     const appRoot = process.cwd();
-    const snapshotRoot = `${appRoot}/.eve/dev-runtime/snapshots/current/app`;
+    const snapshotRoot = `${appRoot}/.arckhe-eve/dev-runtime/snapshots/current/app`;
     const compiledArtifactsSource = createDiskRuntimeCompiledArtifactsSource(snapshotRoot, {
       moduleMapLoaderPath: "/tmp/eve-package/authored-module-map-loader.ts",
       sandboxAppRoot: appRoot,

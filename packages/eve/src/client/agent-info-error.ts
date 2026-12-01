@@ -6,7 +6,7 @@
  * was satisfied, but the inspection payload is unusable — a body that is not
  * JSON, or JSON that does not match the current schema (typically a version
  * skew between the deployment and this client). The conversation transport does
- * not depend on `/eve/v1/info`, so callers that only need a working connection
+ * not depend on `/arckhe-eve/v1/info`, so callers that only need a working connection
  * can treat this as "connected, no inspection data". The carried {@link issues}
  * let diagnostics name the offending fields instead of an opaque string.
  */

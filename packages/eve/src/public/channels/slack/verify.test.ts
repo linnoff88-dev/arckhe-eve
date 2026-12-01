@@ -24,7 +24,7 @@ function signedRequest(input: {
   if (!input.omitTimestamp) headers["x-slack-request-timestamp"] = String(timestamp);
   if (!input.omitSignature) headers["x-slack-signature"] = signature;
 
-  return new Request("https://example.com/eve/v1/slack", {
+  return new Request("https://example.com/arckhe-eve/v1/slack", {
     method: "POST",
     headers,
     body: input.body,
@@ -125,7 +125,7 @@ describe("verifySlackRequest — caller-supplied verifier path", () => {
   it("delegates to webhookVerifier and skips the HMAC check", async () => {
     const verifier = vi.fn<SlackWebhookVerifier>(async () => true);
     const body = JSON.stringify({ type: "event_callback" });
-    const req = new Request("https://example.com/eve/v1/slack", {
+    const req = new Request("https://example.com/arckhe-eve/v1/slack", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body,
@@ -143,7 +143,7 @@ describe("verifySlackRequest — caller-supplied verifier path", () => {
 
   it("propagates the rejection when webhookVerifier throws", async () => {
     const verifier = vi.fn().mockRejectedValue(new Error("not authorized"));
-    const req = new Request("https://example.com/eve/v1/slack", {
+    const req = new Request("https://example.com/arckhe-eve/v1/slack", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: "{}",
@@ -156,7 +156,7 @@ describe("verifySlackRequest — caller-supplied verifier path", () => {
 
   it("rejects when webhookVerifier returns null (Connect's vercelOidc rejection path)", async () => {
     const verifier = vi.fn<SlackWebhookVerifier>(async () => null);
-    const req = new Request("https://example.com/eve/v1/slack", {
+    const req = new Request("https://example.com/arckhe-eve/v1/slack", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: "{}",
@@ -171,7 +171,7 @@ describe("verifySlackRequest — caller-supplied verifier path", () => {
     const cases: Array<unknown> = [false, undefined, "", 0];
     for (const value of cases) {
       const verifier = vi.fn<SlackWebhookVerifier>(async () => value);
-      const req = new Request("https://example.com/eve/v1/slack", {
+      const req = new Request("https://example.com/arckhe-eve/v1/slack", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: "{}",
@@ -186,7 +186,7 @@ describe("verifySlackRequest — caller-supplied verifier path", () => {
   it("substitutes the body when webhookVerifier returns a string", async () => {
     const canonicalized = '{"type":"event_callback","canonicalized":true}';
     const verifier = vi.fn<SlackWebhookVerifier>(async () => canonicalized);
-    const req = new Request("https://example.com/eve/v1/slack", {
+    const req = new Request("https://example.com/arckhe-eve/v1/slack", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: '{"type":"event_callback","raw":true}',
@@ -201,7 +201,7 @@ describe("verifySlackRequest — caller-supplied verifier path", () => {
     const sessionAuth = { principalId: "vercel:project:owner" };
     const verifier = vi.fn<SlackWebhookVerifier>(async () => sessionAuth);
     const body = '{"type":"event_callback"}';
-    const req = new Request("https://example.com/eve/v1/slack", {
+    const req = new Request("https://example.com/arckhe-eve/v1/slack", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body,

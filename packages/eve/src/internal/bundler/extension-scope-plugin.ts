@@ -15,11 +15,11 @@ export interface ExtensionScope {
 const VIRTUAL_PREFIX = "\0eve-ext-scope:";
 
 /** Framework module an extension-owned import is redirected through. */
-type ScopedFrameworkModule = "eve/context" | "eve/extension";
+type ScopedFrameworkModule = "arckhe-eve/context" | "arckhe-eve/extension";
 
 const SCOPED_FRAMEWORK_MODULES: Record<ScopedFrameworkModule, "context" | "extension"> = {
-  "eve/context": "context",
-  "eve/extension": "extension",
+  "arckhe-eve/context": "context",
+  "arckhe-eve/extension": "extension",
 };
 
 /** The subset of the rolldown/rollup plugin shape this plugin implements. */
@@ -54,7 +54,7 @@ function shimSource(kind: "context" | "extension", namespace: string): string {
     // prefixed with the namespace baked into the bundle, not read from
     // evaluation-order-sensitive global state.
     return [
-      `import { defineState as __eveScopedDefineState } from "eve/context";`,
+      `import { defineState as __eveScopedDefineState } from "arckhe-eve/context";`,
       `export function defineState(name, initial) {`,
       `  return __eveScopedDefineState(${ns} + "." + name, initial);`,
       `}`,
@@ -65,7 +65,7 @@ function shimSource(kind: "context" | "extension", namespace: string): string {
   // namespace — both the mount binding and the handle's `config` reader resolve
   // to the same scope from any module in the extension.
   return [
-    `import { defineExtension as __eveScopedDefineExtension } from "eve/extension";`,
+    `import { defineExtension as __eveScopedDefineExtension } from "arckhe-eve/extension";`,
     `export function defineExtension(options, namespace) {`,
     `  return __eveScopedDefineExtension(options, namespace === undefined ? ${ns} : namespace);`,
     `}`,
@@ -111,7 +111,7 @@ function scopeHooks(
 /**
  * Path-containment scope plugin for the whole-application bundle (the production
  * build). Any module physically under an extension's source root has its
- * `eve/context`/`eve/extension` imports redirected to a generated shim that
+ * `arckhe-eve/context`/`arckhe-eve/extension` imports redirected to a generated shim that
  * bakes the extension's package namespace into `defineState`/`defineExtension`.
  *
  * Returns `null` when there are no extensions, so consumer-only builds carry no

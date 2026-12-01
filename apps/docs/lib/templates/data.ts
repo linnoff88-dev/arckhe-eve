@@ -65,10 +65,10 @@ export const templateEntries: TemplateEntry[] = [
     slug: "weather-agent-fixture",
     title: "Weather",
     setupPrompt:
-      "Set up the eve weather agent in my current workspace using https://github.com/vercel/eve/tree/main/apps/fixtures/weather-agent as the source. Copy that fixture into a standalone project, install its dependencies, and make any minimal changes needed to run it outside the eve monorepo. Preserve the existing project if the workspace is not empty, and tell me about any required environment variables or manual setup steps.",
+      "Set up the eve weather agent in my current workspace using https://github.com/vercel/arckhe-eve/tree/main/apps/fixtures/weather-agent as the source. Copy that fixture into a standalone project, install its dependencies, and make any minimal changes needed to run it outside the eve monorepo. Preserve the existing project if the workspace is not empty, and tell me about any required environment variables or manual setup steps.",
     description:
       "A small representative eve app with agent config, instructions, a typed weather tool, and a markdown skill.",
-    sourceHref: "https://github.com/vercel/eve/tree/main/apps/fixtures/weather-agent",
+    sourceHref: "https://github.com/vercel/arckhe-eve/tree/main/apps/fixtures/weather-agent",
     sourceRevision: "71d57185233d2bd9ff31fe0cd21915df7afa6e2e",
     category: "Example",
     model: "anthropic/claude-sonnet-5",

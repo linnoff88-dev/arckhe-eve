@@ -1,4 +1,4 @@
-import { defineEval } from "eve/evals";
+import { defineEval } from "arckhe-eve/evals";
 
 export default defineEval({
   description: "Consumer-authored and mounted-extension tools coexist and both run in one turn.",

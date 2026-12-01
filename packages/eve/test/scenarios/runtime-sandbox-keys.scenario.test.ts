@@ -33,11 +33,11 @@ async function createTemporaryAppRoot(options?: { sourceGraphHash?: string }): P
     join(appRoot, ".eve", "compile", "compile-metadata.json"),
     `${JSON.stringify({
       compile: {
-        moduleMap: { path: ".eve/compile/module-map.mjs", sha256: "deadbeef" },
+        moduleMap: { path: ".arckhe-eve/compile/module-map.mjs", sha256: "deadbeef" },
       },
       discovery: {
-        diagnostics: { path: ".eve/discovery/diagnostics.json", sha256: "deadbeef" },
-        manifest: { path: ".eve/discovery/agent-discovery-manifest.json", sha256: "deadbeef" },
+        diagnostics: { path: ".arckhe-eve/discovery/diagnostics.json", sha256: "deadbeef" },
+        manifest: { path: ".arckhe-eve/discovery/agent-discovery-manifest.json", sha256: "deadbeef" },
         sourceGraphHash: options?.sourceGraphHash ?? "test-source-graph-hash",
         summary: { errors: 0, warnings: 0 },
       },

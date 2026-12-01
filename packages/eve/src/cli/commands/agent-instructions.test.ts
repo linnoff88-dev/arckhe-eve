@@ -29,7 +29,7 @@ describe("initAgentInstructions", () => {
     expect(instructions).toContain("npx eve@latest init <name>");
     expect(instructions).toContain("npx eve@latest extension init <name>");
     expect(instructions).toContain("full docs are bundled");
-    expect(instructions).toContain("node_modules/eve/docs/");
+    expect(instructions).toContain("node_modules/arckhe-eve/docs/");
     expect(instructions).toContain("resolve\nthe installed `eve` package location");
     expect(instructions).toContain("npx eve dev --no-ui");
     expect(instructions).not.toContain("npm run dev");
@@ -62,7 +62,7 @@ describe("initAgentDevHandoff", () => {
     // paths relative to it rather than interpolating the working directory.
     expect(handoff).toContain("The project at `/tmp/triage-bot` is already scaffolded");
     expect(handoff).toContain("full docs are bundled");
-    expect(handoff).toContain("node_modules/eve/docs/");
+    expect(handoff).toContain("node_modules/arckhe-eve/docs/");
     expect(handoff).toContain("resolve\nthe installed `eve` package location");
     expect(handoff).toContain("agent/instructions.md");
     expect(handoff).not.toContain("/tmp/triage-bot/");

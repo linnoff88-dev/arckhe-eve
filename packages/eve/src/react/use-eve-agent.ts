@@ -60,7 +60,7 @@ export interface UseEveAgentOptions<TData> extends EveAgentStoreCallbacks<TData>
    * Named agent mounted by a framework integration such as `withEve({ agents })`.
    *
    * `agent: "support"` targets same-origin routes under
-   * `/eve/agents/support/eve/v1/...`. Do not combine with `host`.
+   * `/arckhe-eve/agents/support/arckhe-eve/v1/...`. Do not combine with `host`.
    */
   readonly agent?: string;
   readonly auth?: ClientAuth;
@@ -68,7 +68,7 @@ export interface UseEveAgentOptions<TData> extends EveAgentStoreCallbacks<TData>
   /**
    * Base URL for eve client requests. Do not combine with `agent`.
    *
-   * Defaults to same-origin eve routes such as `/eve/v1/...`. Pass a same-origin
+   * Defaults to same-origin eve routes such as `/arckhe-eve/v1/...`. Pass a same-origin
    * prefix such as `/api` for an app-owned proxy, or an absolute origin to talk
    * to an eve server directly.
    *

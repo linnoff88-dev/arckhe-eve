@@ -1,4 +1,4 @@
-import { defineEval } from "eve/evals";
+import { defineEval } from "arckhe-eve/evals";
 
 export default defineEval({
   description: "A directory-mount override shadows a mounted extension tool of the same name.",

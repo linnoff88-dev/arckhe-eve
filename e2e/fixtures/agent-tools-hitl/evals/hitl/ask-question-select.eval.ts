@@ -1,4 +1,4 @@
-import { defineEval } from "eve/evals";
+import { defineEval } from "arckhe-eve/evals";
 
 /**
  * HITL flow: the `ask_question` tool parks the turn with a select display,

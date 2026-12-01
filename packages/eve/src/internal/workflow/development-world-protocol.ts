@@ -2,7 +2,7 @@ import { getWorldImport } from "@workflow/utils";
 
 import type { AgentWorkflowWorldDefinition } from "#shared/agent-definition.js";
 
-export const DEVELOPMENT_WORKFLOW_WORLD_ROUTE = "/eve/v1/dev/internal/workflow-world";
+export const DEVELOPMENT_WORKFLOW_WORLD_ROUTE = "/arckhe-eve/v1/dev/internal/workflow-world";
 
 /**
  * Whether development serves this app's Workflow World from the CLI parent.

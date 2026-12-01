@@ -45,7 +45,7 @@ describe("startRemoteAgentSession", () => {
     });
 
     expect(childSessionId).toBe("remote-session-header");
-    expect(fetchMock).toHaveBeenCalledWith("https://remote.example.com/eve/v1/session", {
+    expect(fetchMock).toHaveBeenCalledWith("https://remote.example.com/arckhe-eve/v1/session", {
       body: expect.any(String),
       headers: {
         authorization: "Bearer remote-token",
@@ -59,7 +59,7 @@ describe("startRemoteAgentSession", () => {
         callId: "call-remote",
         subagentName: "research",
         token: "eve:parent-token",
-        url: "https://caller.example.com/eve/v1/callback/eve%3Aparent-token",
+        url: "https://caller.example.com/arckhe-eve/v1/callback/eve%3Aparent-token",
       },
       message: [
         'You are the subagent "research".',
@@ -134,7 +134,7 @@ describe("startRemoteAgentSession", () => {
       callId: "call-remote",
       subagentName: "research",
       token: "turn-inbox",
-      url: "https://caller.example.com/eve/v1/callback/turn-inbox",
+      url: "https://caller.example.com/arckhe-eve/v1/callback/turn-inbox",
     });
   });
 
@@ -171,7 +171,7 @@ describe("startRemoteAgentSession", () => {
     expect(JSON.parse(fetchMock.mock.calls[0]?.[1]?.body as string)).toEqual(
       expect.objectContaining({
         callback: expect.objectContaining({
-          url: "https://caller.example.com/eve/v1/callback/eve%3Aparent-token?x-vercel-protection-bypass=remote+callback+secret",
+          url: "https://caller.example.com/arckhe-eve/v1/callback/eve%3Aparent-token?x-vercel-protection-bypass=remote+callback+secret",
         }),
       }),
     );
@@ -215,7 +215,7 @@ describe("cancelRemoteAgentTurn", () => {
     expect(auth).toHaveBeenCalledTimes(2);
     expect(fetchMock).toHaveBeenNthCalledWith(
       1,
-      "https://remote.example.com/eve/v1/session/remote%2Fsession%20id/cancel",
+      "https://remote.example.com/arckhe-eve/v1/session/remote%2Fsession%20id/cancel",
       {
         headers: {
           authorization: "Bearer first",
@@ -295,7 +295,7 @@ function createRemoteAgent(): ResolvedRuntimeRemoteAgentNode {
     logicalPath: "subagents/research.ts",
     name: "research",
     nodeId: "subagents/research.ts",
-    path: "/eve/v1/session",
+    path: "/arckhe-eve/v1/session",
     sourceId: "subagents/research.ts",
     sourceKind: "module",
     url: "https://remote.example.com",

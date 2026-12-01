@@ -396,15 +396,15 @@ describe("app runtime dependency tracing", () => {
 
       if (input.justBashEngine) {
         // The compiled sandbox config is the opt-in signal. Authored
-        // modules resolve `eve/sandbox` through the app's node_modules,
+        // modules resolve `arckhe-eve/sandbox` through the app's node_modules,
         // so link the workspace package into the scratch app.
         await mkdir(join(appRoot, "node_modules"), { recursive: true });
         await symlink(EVE_PACKAGE_ROOT, join(appRoot, "node_modules", "eve"), "dir");
         await writeFile(
           join(appRoot, "agent", "sandbox.ts"),
           [
-            'import { defineSandbox } from "eve/sandbox";',
-            'import { justbash } from "eve/sandbox/just-bash";',
+            'import { defineSandbox } from "arckhe-eve/sandbox";',
+            'import { justbash } from "arckhe-eve/sandbox/just-bash";',
             "",
             "export default defineSandbox({",
             "  backend: justbash(),",

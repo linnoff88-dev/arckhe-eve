@@ -27,7 +27,7 @@ const DRAIN_SCENARIO_TIMEOUT_MS = 360_000;
 
 const DRAIN_CHANNEL_SOURCE = [
   'import { randomUUID } from "node:crypto";',
-  'import { defineChannel, GET } from "eve/channels";',
+  'import { defineChannel, GET } from "arckhe-eve/channels";',
   "",
   "const workerId = randomUUID();",
   "",

@@ -157,7 +157,7 @@ export interface EveChannel extends Channel {}
 
 /**
  * Builds the default eve HTTP channel: a {@link defineChannel} instance serving the
- * built-in `/eve/v1` routes (GET inspects the agent, POST creates a session, POST
+ * built-in `/arckhe-eve/v1` routes (GET inspects the agent, POST creates a session, POST
  * delivers a follow-up, POST cancels the in-flight turn, GET streams a session's
  * NDJSON event feed). Every route
  * runs {@link EveChannelInput.auth} via {@link routeAuth} before dispatching.
@@ -185,7 +185,7 @@ export function eveChannel(input: EveChannelInput): EveChannel {
         return await respond();
       }),
 
-      POST("/eve/v1/session", async (req, { send }) => {
+      POST("/arckhe-eve/v1/session", async (req, { send }) => {
         const authResult = await routeAuth(req, input.auth);
         if (authResult instanceof Response) return authResult;
         const sessionAuth = authResult;
@@ -242,7 +242,7 @@ export function eveChannel(input: EveChannelInput): EveChannel {
         );
       }),
 
-      POST("/eve/v1/session/:sessionId", async (req, { send, getSession, params }) => {
+      POST("/arckhe-eve/v1/session/:sessionId", async (req, { send, getSession, params }) => {
         const authResult = await routeAuth(req, input.auth);
         if (authResult instanceof Response) return authResult;
         const sessionAuth = authResult;
@@ -358,7 +358,7 @@ export function eveChannel(input: EveChannelInput): EveChannel {
         );
       }),
 
-      GET("/eve/v1/session/:sessionId/stream", async (req, { getSession, params }) => {
+      GET("/arckhe-eve/v1/session/:sessionId/stream", async (req, { getSession, params }) => {
         const authResult = await routeAuth(req, input.auth);
         if (authResult instanceof Response) return authResult;
 

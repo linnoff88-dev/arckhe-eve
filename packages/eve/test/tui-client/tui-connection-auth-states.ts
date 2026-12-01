@@ -1,6 +1,6 @@
 import { setTimeout as sleep } from "node:timers/promises";
 
-import { ClientSession, MessageResponse, type HandleMessageStreamEvent } from "eve/client";
+import { ClientSession, MessageResponse, type HandleMessageStreamEvent } from "arckhe-eve/client";
 import { EveTUIRunner, MockScreen, MockUserInput } from "./lib/tui.ts";
 
 import { theme } from "./lib/theme.ts";
@@ -103,7 +103,7 @@ const firstTurn: HandleMessageStreamEvent[] = [
       sequence: next(),
       stepIndex,
       turnId,
-      webhookUrl: "http://localhost:3000/eve/v1/connections/stub-mcp/callback/xyz",
+      webhookUrl: "http://localhost:3000/arckhe-eve/v1/connections/stub-mcp/callback/xyz",
     },
   },
   {
@@ -152,7 +152,7 @@ const secondTurn: HandleMessageStreamEvent[] = [
       sequence: next(),
       stepIndex,
       turnId: secondTurnId,
-      webhookUrl: "http://localhost:3000/eve/v1/connections/other-mcp/callback/xyz",
+      webhookUrl: "http://localhost:3000/arckhe-eve/v1/connections/other-mcp/callback/xyz",
     },
   },
   {

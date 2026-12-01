@@ -1,6 +1,6 @@
 import { setTimeout as sleep } from "node:timers/promises";
 
-import { Client } from "eve/client";
+import { Client } from "arckhe-eve/client";
 import { EveTUIRunner, MockScreen, MockUserInput } from "./lib/tui.ts";
 
 // Note: the apps/fixtures/agent-tui-client's echo-marker subagent is the source of every child

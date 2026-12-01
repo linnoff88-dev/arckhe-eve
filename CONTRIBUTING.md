@@ -77,7 +77,7 @@ deployment URL. All fixture deployments link to the same Vercel project id; the
 shared project's Preview env must provide those same model-provider
 credentials.
 
-Do not commit fixture trees under `packages/eve/test/fixtures/` — scenario app content is defined inline as `ScenarioAppDescriptor` objects under `packages/eve/src/internal/testing/scenario-apps/` (CI enforces this).
+Do not commit fixture trees under `packages/arckhe-eve/test/fixtures/` — scenario app content is defined inline as `ScenarioAppDescriptor` objects under `packages/arckhe-eve/src/internal/testing/scenario-apps/` (CI enforces this).
 
 ## Linting and formatting
 
@@ -180,7 +180,7 @@ valid sign-off.
 
 ## Reporting bugs and requesting features
 
-Please use the [issue templates](https://github.com/vercel/eve/issues/new/choose). For security issues, **do not open a public issue** — follow [SECURITY.md](./SECURITY.md) instead.
+Please use the [issue templates](https://github.com/vercel/arckhe-eve/issues/new/choose). For security issues, **do not open a public issue** — follow [SECURITY.md](./SECURITY.md) instead.
 
 ## Code of conduct
 

@@ -37,7 +37,7 @@ export class UnknownDevScheduleError extends Error {
 
 /**
  * Dispatches one compiled authored schedule in-process inside the running
- * dev server. Used by the dev-only `POST /eve/v1/dev/schedules/:scheduleId`
+ * dev server. Used by the dev-only `POST /arckhe-eve/v1/dev/schedules/:scheduleId`
  * HTTP route to fire a schedule out-of-band without registering it with
  * Nitro's cron scheduler.
  *
@@ -45,7 +45,7 @@ export class UnknownDevScheduleError extends Error {
  * `dispatchScheduleTask` resolves the compiled schedule, loads the agent
  * bundle, and invokes `ScheduleDispatcher.trigger(...)`. The dev server's
  * workflow runtime owns the resulting sessions, so the caller can stream
- * them via the existing `/eve/v1/session/:sessionId/stream` route as soon
+ * them via the existing `/arckhe-eve/v1/session/:sessionId/stream` route as soon
  * as this resolves.
  *
  * Re-resolves authored schedule registrations from disk on every call so

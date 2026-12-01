@@ -141,27 +141,27 @@ function createPreparedHost(): PreparedDevelopmentApplicationHost {
       },
     } as unknown as PreparedApplicationHost["compileResult"],
     compiledArtifacts: {
-      bootstrapPath: `${appRoot}/.eve/bootstrap.mjs`,
-      workflowWorldPluginPath: `${appRoot}/.eve/workflow-world.mjs`,
+      bootstrapPath: `${appRoot}/.arckhe-eve/bootstrap.mjs`,
+      workflowWorldPluginPath: `${appRoot}/.arckhe-eve/workflow-world.mjs`,
     } as PreparedApplicationHost["compiledArtifacts"],
     scheduleRegistrations: [],
     schedules: [],
     generation: {
       fingerprint: "runtime-fingerprint",
-      runtimeAppRoot: `${appRoot}/.eve/dev-runtime/snapshots/test/source/app`,
-      snapshotRoot: `${appRoot}/.eve/dev-runtime/snapshots/test`,
-      snapshotSourceRoot: `${appRoot}/.eve/dev-runtime/snapshots/test/source`,
+      runtimeAppRoot: `${appRoot}/.arckhe-eve/dev-runtime/snapshots/test/source/app`,
+      snapshotRoot: `${appRoot}/.arckhe-eve/dev-runtime/snapshots/test`,
+      snapshotSourceRoot: `${appRoot}/.arckhe-eve/dev-runtime/snapshots/test/source`,
       sourceRoot: appRoot,
     },
-    workflowBuildDir: `${appRoot}/.eve/dev-hosts/test/workflow`,
+    workflowBuildDir: `${appRoot}/.arckhe-eve/dev-hosts/test/workflow`,
     workspaceExtensions: [],
     workspace: {
-      artifactsDir: `${appRoot}/.eve/dev-hosts/test/artifacts`,
-      compilerArtifactsDir: `${appRoot}/.eve/dev-hosts/test/compiler`,
-      nitroBuildDir: `${appRoot}/.eve/dev-hosts/test/nitro`,
-      nitroOutputDir: `${appRoot}/.eve/dev-hosts/test/output`,
-      rootDir: `${appRoot}/.eve/dev-hosts/test`,
-      workflowBuildDir: `${appRoot}/.eve/dev-hosts/test/workflow`,
+      artifactsDir: `${appRoot}/.arckhe-eve/dev-hosts/test/artifacts`,
+      compilerArtifactsDir: `${appRoot}/.arckhe-eve/dev-hosts/test/compiler`,
+      nitroBuildDir: `${appRoot}/.arckhe-eve/dev-hosts/test/nitro`,
+      nitroOutputDir: `${appRoot}/.arckhe-eve/dev-hosts/test/output`,
+      rootDir: `${appRoot}/.arckhe-eve/dev-hosts/test`,
+      workflowBuildDir: `${appRoot}/.arckhe-eve/dev-hosts/test/workflow`,
     },
   };
 }
@@ -244,7 +244,7 @@ describe("application Nitro creation", () => {
 
     const bundledStepPath = `${preparedHost.workflowBuildDir}/steps.mjs`;
     const cachedStepPath =
-      "/Users/jj/dev/eve/packages/eve/.eve/workflow-cache/hash1234567890/steps.mjs";
+      "/Users/jj/dev/arckhe-eve/packages/arckhe-eve/.arckhe-eve/workflow-cache/hash1234567890/steps.mjs";
 
     expect(sideEffectsPlugin.resolveId?.(bundledStepPath)).toEqual({
       id: bundledStepPath,
@@ -384,7 +384,7 @@ describe("application Nitro creation", () => {
       name: "voice",
       sourceId: "channels/voice.ts",
       sourceKind: "module",
-      urlPath: "/eve/v1/voice/ws",
+      urlPath: "/arckhe-eve/v1/voice/ws",
     };
     preparedHost.compileResult.manifest.channels = [websocketChannel];
 
@@ -492,7 +492,7 @@ describe("application Nitro creation", () => {
         "#nitro/virtual/routing",
       ),
     ).toEqual({
-      code: 'import handler from "file:///G:/projects/test-eve/dist/route.js";',
+      code: 'import handler from "file:///G:/projects/test-arckhe-eve/dist/route.js";',
       map: null,
     });
     expect(
@@ -501,7 +501,7 @@ describe("application Nitro creation", () => {
         "#nitro/virtual/routing-meta",
       ),
     ).toEqual({
-      code: 'import meta from "file:///G:/projects/test-eve/dist/route.js?meta";',
+      code: 'import meta from "file:///G:/projects/test-arckhe-eve/dist/route.js?meta";',
       map: null,
     });
     expect(

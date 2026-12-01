@@ -70,11 +70,11 @@ a new deployment, its turns stay pinned to the deployment that created it
 sessions adopt the new deployment — a skill added by the redeploy loads there.
 The pinned-turn assertion is a deliberate tripwire: it must be flipped when
 turn dispatch gains preview latest-routing
-(https://github.com/vercel/eve/issues/582).
+(https://github.com/vercel/arckhe-eve/issues/582).
 
 The eval redeploys from inside its test body: it mutates the agent source,
 runs `eve build` + `vc deploy`, and repoints a run-scoped Vercel alias at
-each new deployment, polling `/eve/v1/info` until the alias serves it.
+each new deployment, polling `/arckhe-eve/v1/info` until the alias serves it.
 Because immutable deployment URLs never change what they serve, the eval
 must run against the alias — the `e2e-vercel` workflow sets
 `EVE_E2E_REDEPLOY_ALIAS`, aliases the deployment, and runs `--tag redeploy`
@@ -148,4 +148,4 @@ npx eve eval --strict --url "$DEPLOYMENT_URL" --junit "$JUNIT_PATH"
 ```
 
 TUI smoke scripts are not e2e. They live under
-`packages/eve/test/tui-client` and run through `pnpm test:tui`.
+`packages/arckhe-eve/test/tui-client` and run through `pnpm test:tui`.

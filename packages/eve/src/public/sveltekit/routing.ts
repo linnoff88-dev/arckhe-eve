@@ -35,8 +35,8 @@ export function normalizeOrigin(origin: string): string {
 }
 
 /**
- * A Vercel rewrite that forwards eve transport requests (`/eve/v1/**`) to the
- * private eve service prefix (`/_eve_internal/eve/eve/v1/**`).
+ * A Vercel rewrite that forwards eve transport requests (`/arckhe-eve/v1/**`) to the
+ * private eve service prefix (`/_eve_internal/arckhe-eve/v1/**`).
  */
 export interface EveVercelRewrite {
   readonly destination: string;

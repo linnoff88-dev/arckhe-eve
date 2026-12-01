@@ -15,7 +15,7 @@ const FILES: InteropFile[] = [
   {
     fileName: "next.config.ts",
     lang: "typescript",
-    code: `import { withEve } from "eve/next";
+    code: `import { withEve } from "arckhe-eve/next";
 
 const nextConfig = {};
 
@@ -26,7 +26,7 @@ export default withEve(nextConfig);`,
     fileName: "app/chat.tsx",
     lang: "tsx",
     code: `"use client";
-import { useEveAgent } from "eve/react";
+import { useEveAgent } from "arckhe-eve/react";
 
 export function Chat() {
   // Same-origin routes, found automatically.

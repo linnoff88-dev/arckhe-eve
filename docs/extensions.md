@@ -36,7 +36,7 @@ Name tools and connections for what they do (`search`, not `crm_search`) — the
 Declare the extension in `extension/extension.ts` with `defineExtension`; its default export is the mount factory a consumer calls. Pass `config` — any [Standard Schema](https://standardschema.dev) (a Zod object here), like a tool's `inputSchema` — to accept consumer settings:
 
 ```ts title="extension/extension.ts"
-import { defineExtension } from "eve/extension";
+import { defineExtension } from "arckhe-eve/extension";
 import { z } from "zod";
 
 export default defineExtension({
@@ -50,7 +50,7 @@ export default defineExtension({
 Config is optional — `defineExtension()` with no schema. Read it off the handle, imported from the declaration; it's typed from the schema:
 
 ```ts title="extension/tools/search.ts"
-import { defineTool } from "eve/tools";
+import { defineTool } from "arckhe-eve/tools";
 
 import extension from "../extension";
 
@@ -118,7 +118,7 @@ During local development, `eve dev` automatically rebuilds mounted workspace ext
 
 ### Dependencies
 
-`eve` is a required wildcard **peer** dependency: one eve lives in the consuming app and the extension's `eve/*` imports resolve to it. The extension's concrete eve version belongs in `devDependencies` for authoring types and build tooling. npm peer semver does not decide extension compatibility; eve validates the generated per-capability requirements. Do not mark the eve peer optional and do not add eve to regular `dependencies`.
+`eve` is a required wildcard **peer** dependency: one eve lives in the consuming app and the extension's `arckhe-eve/*` imports resolve to it. The extension's concrete eve version belongs in `devDependencies` for authoring types and build tooling. npm peer semver does not decide extension compatibility; eve validates the generated per-capability requirements. Do not mark the eve peer optional and do not add eve to regular `dependencies`.
 
 Everything else the extension imports at execution time (SDKs, `zod`, …) goes in `dependencies`; each extension resolves its own versions. Build-only and test-only packages go in `devDependencies`.
 
@@ -154,8 +154,8 @@ A file in an override slot composes under the mount namespace and wins on a name
 
 ```ts title="agent/extensions/crm/tools/search.ts"
 import { search } from "@acme/crm/tools";
-import { defineTool } from "eve/tools";
-import { always } from "eve/tools/approval";
+import { defineTool } from "arckhe-eve/tools";
+import { always } from "arckhe-eve/tools/approval";
 
 export default defineTool({ ...search, approval: always() });
 ```
@@ -163,7 +163,7 @@ export default defineTool({ ...search, approval: always() });
 Or drop it entirely by opting out of the slot with `disableTool()`:
 
 ```ts title="agent/extensions/crm/tools/search.ts"
-import { disableTool } from "eve/tools";
+import { disableTool } from "arckhe-eve/tools";
 
 export default disableTool();
 ```
@@ -177,8 +177,8 @@ Overrides only work here — the `<namespace>__` prefix is reserved, so an agent
 A consuming agent can narrow a mounted extension's tool result in a hook: import the tool from the extension's `./tools` export and pass it to [`toolResultFrom`](/guides/hooks#narrowing-tool-results). It matches the namespaced result (`crm__search`) because identity keys off the tool definition, not its name.
 
 ```ts title="agent/hooks/narrow-crm.ts"
-import { defineHook } from "eve/hooks";
-import { toolResultFrom } from "eve/tools";
+import { defineHook } from "arckhe-eve/hooks";
+import { toolResultFrom } from "arckhe-eve/tools";
 import { search } from "@acme/crm/tools";
 
 export default defineHook({

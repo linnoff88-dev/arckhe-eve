@@ -1,4 +1,4 @@
-import type { EveEvalContext } from "eve/evals";
+import type { EveEvalContext } from "arckhe-eve/evals";
 
 import type { ModelFamily } from "./agent";
 import { SECOND_CHECKPOINT_MARKER } from "./constants";

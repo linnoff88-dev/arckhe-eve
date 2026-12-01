@@ -1,5 +1,5 @@
-import type { HandleMessageStreamEvent } from "eve/client";
-import { defineEval } from "eve/evals";
+import type { HandleMessageStreamEvent } from "arckhe-eve/client";
+import { defineEval } from "arckhe-eve/evals";
 
 const TOOL_NAME = "web_search";
 const MIN_COMPLETED_SEARCHES = 8;

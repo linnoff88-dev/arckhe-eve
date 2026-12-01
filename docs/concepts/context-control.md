@@ -21,7 +21,7 @@ Keep this file focused on stable behavior that should apply on every turn.
 To build the instructions prompt from typed helpers, lib code, or environment-derived values, author it as a module instead of markdown.
 
 ```ts title="agent/instructions.ts"
-import { defineInstructions } from "eve/instructions";
+import { defineInstructions } from "arckhe-eve/instructions";
 import { buildInstructionsPrompt } from "./lib/prompts";
 
 export default defineInstructions({

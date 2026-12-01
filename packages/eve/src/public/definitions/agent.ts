@@ -26,7 +26,7 @@ export type {
  * package name or app-root basename), so do not author a `name` field.
  *
  * Declare authentication and network policies on the channel that handles the
- * inbound request, not here. See `eve/channels/auth` for the verifier helpers a
+ * inbound request, not here. See `arckhe-eve/channels/auth` for the verifier helpers a
  * channel uses to gate its `fetch` handler.
  */
 export type AgentDefinition = PublicAgentDefinition;

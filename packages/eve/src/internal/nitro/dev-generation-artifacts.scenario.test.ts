@@ -97,7 +97,7 @@ describe("development generation artifacts", () => {
         ].join("\n"),
         "agent/instructions.md": "Use the available tools.",
         "packages/shared-graph-extension/extension/extension.mjs": [
-          'import { defineExtension } from "eve/extension";',
+          'import { defineExtension } from "arckhe-eve/extension";',
           "const schema = {",
           '  "~standard": { version: 1, vendor: "fixture", validate: (value) => ({ value }) },',
           "};",
@@ -323,7 +323,7 @@ describe("development generation artifacts", () => {
     );
 
     expect(first.fingerprint).toBe(identical.fingerprint);
-    expect(materializedInstrumentation).not.toContain("/.eve/dev-runtime/snapshots/");
+    expect(materializedInstrumentation).not.toContain("/.arckhe-eve/dev-runtime/snapshots/");
 
     await writeFile(
       join(app.appRoot, "agent", "instructions.md"),

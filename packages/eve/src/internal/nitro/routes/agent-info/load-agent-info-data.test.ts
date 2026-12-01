@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   readBundledCompiledArtifacts: vi.fn(() => null),
   readDevelopmentRuntimeArtifactsSnapshotRoot: vi.fn(
-    () => "/tmp/app/.eve/dev-runtime/snapshot/app",
+    () => "/tmp/app/.arckhe-eve/dev-runtime/snapshot/app",
   ),
 }));
 
@@ -35,18 +35,18 @@ describe("resolveAgentInfoCompiledArtifactsSource", () => {
     expect(
       resolveAgentInfoCompiledArtifactsSource({
         appRoot: "/tmp/app",
-        devRuntimeArtifactsPointerPath: "/tmp/app/.eve/dev-runtime/current.json",
+        devRuntimeArtifactsPointerPath: "/tmp/app/.arckhe-eve/dev-runtime/current.json",
         kind: "development",
-        moduleMapLoaderPath: "/tmp/eve/src/internal/authored-module-map-loader.ts",
+        moduleMapLoaderPath: "/tmp/arckhe-eve/src/internal/authored-module-map-loader.ts",
       }),
     ).toEqual({
-      appRoot: "/tmp/app/.eve/dev-runtime/snapshot/app",
+      appRoot: "/tmp/app/.arckhe-eve/dev-runtime/snapshot/app",
       kind: "disk",
-      moduleMapLoaderPath: "/tmp/eve/src/internal/authored-module-map-loader.ts",
+      moduleMapLoaderPath: "/tmp/arckhe-eve/src/internal/authored-module-map-loader.ts",
       sandboxAppRoot: "/tmp/app",
     });
     expect(mocks.readDevelopmentRuntimeArtifactsSnapshotRoot).toHaveBeenCalledWith(
-      "/tmp/app/.eve/dev-runtime/current.json",
+      "/tmp/app/.arckhe-eve/dev-runtime/current.json",
     );
   });
 });

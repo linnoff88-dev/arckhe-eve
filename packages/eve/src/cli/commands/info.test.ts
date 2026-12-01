@@ -8,9 +8,9 @@ import { getApplicationInfo } from "#internal/application/paths.js";
 import { buildApplicationInfoJson } from "./info.js";
 
 const MESSAGING = {
-  createSessionRoutePath: "/eve/v1/session",
-  continueSessionRoutePattern: "/eve/v1/session/:id",
-  streamRoutePattern: "/eve/v1/session/:id/stream",
+  createSessionRoutePath: "/arckhe-eve/v1/session",
+  continueSessionRoutePattern: "/arckhe-eve/v1/session/:id",
+  streamRoutePattern: "/arckhe-eve/v1/session/:id/stream",
 };
 
 const APP_ROOT = "/virtual/app";
@@ -23,7 +23,7 @@ function makeCompiledState(): CompileAgentResult {
       name: "slack",
       logicalPath: "agent/channels/slack.ts",
       method: "POST",
-      urlPath: "/eve/v1/slack",
+      urlPath: "/arckhe-eve/v1/slack",
       sourceId: "memory::slack",
       sourceKind: "module",
       adapterKind: "slack",
@@ -33,7 +33,7 @@ function makeCompiledState(): CompileAgentResult {
       name: "eve",
       logicalPath: "agent/channels/eve.ts",
       method: "POST",
-      urlPath: "/eve/v1/session",
+      urlPath: "/arckhe-eve/v1/session",
       sourceId: "memory::eve",
       sourceKind: "module",
       adapterKind: "http",
@@ -80,13 +80,13 @@ function makeCompiledState(): CompileAgentResult {
     },
     paths: {
       appRoot: APP_ROOT,
-      compiledManifestPath: `${APP_ROOT}/.eve/compile/compiled-agent-manifest.json`,
-      compileDirectoryPath: `${APP_ROOT}/.eve/compile`,
-      compileMetadataPath: `${APP_ROOT}/.eve/compile/compile-metadata.json`,
-      diagnosticsPath: `${APP_ROOT}/.eve/discovery/diagnostics.json`,
-      discoveryManifestPath: `${APP_ROOT}/.eve/discovery/agent-discovery-manifest.json`,
-      discoveryDirectoryPath: `${APP_ROOT}/.eve/discovery`,
-      moduleMapPath: `${APP_ROOT}/.eve/compile/module-map.mjs`,
+      compiledManifestPath: `${APP_ROOT}/.arckhe-eve/compile/compiled-agent-manifest.json`,
+      compileDirectoryPath: `${APP_ROOT}/.arckhe-eve/compile`,
+      compileMetadataPath: `${APP_ROOT}/.arckhe-eve/compile/compile-metadata.json`,
+      diagnosticsPath: `${APP_ROOT}/.arckhe-eve/discovery/diagnostics.json`,
+      discoveryManifestPath: `${APP_ROOT}/.arckhe-eve/discovery/agent-discovery-manifest.json`,
+      discoveryDirectoryPath: `${APP_ROOT}/.arckhe-eve/discovery`,
+      moduleMapPath: `${APP_ROOT}/.arckhe-eve/compile/module-map.mjs`,
     },
     project: { agentRoot: AGENT_ROOT, appRoot: APP_ROOT, layout: "nested" },
   };
@@ -106,10 +106,10 @@ describe("buildApplicationInfoJson", () => {
     expect(json.skills).toEqual([]);
     expect(json.diagnostics).toEqual({ errors: 0, warnings: 0 });
     expect(json.channels).toEqual([
-      { name: "slack", kind: "slack", method: "POST", urlPath: "/eve/v1/slack" },
-      { name: "eve", kind: "http", method: "POST", urlPath: "/eve/v1/session" },
+      { name: "slack", kind: "slack", method: "POST", urlPath: "/arckhe-eve/v1/slack" },
+      { name: "eve", kind: "http", method: "POST", urlPath: "/arckhe-eve/v1/session" },
     ]);
-    expect(json.messaging.create).toBe("/eve/v1/session");
+    expect(json.messaging.create).toBe("/arckhe-eve/v1/session");
     expect(json.artifacts?.compiledManifest).toContain("compiled-agent-manifest.json");
   });
 
@@ -129,6 +129,6 @@ describe("buildApplicationInfoJson", () => {
     expect(json.tools).toEqual([]);
     expect(json.skills).toEqual([]);
     expect(json.appRoot).toBe(APP_ROOT);
-    expect(json.messaging.stream).toBe("/eve/v1/session/:id/stream");
+    expect(json.messaging.stream).toBe("/arckhe-eve/v1/session/:id/stream");
   });
 });

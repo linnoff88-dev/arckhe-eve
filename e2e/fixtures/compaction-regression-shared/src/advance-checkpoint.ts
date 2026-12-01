@@ -1,5 +1,5 @@
-import { defineState } from "eve/context";
-import { defineTool } from "eve/tools";
+import { defineState } from "arckhe-eve/context";
+import { defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 
 import { SECOND_CHECKPOINT_MARKER } from "./constants";

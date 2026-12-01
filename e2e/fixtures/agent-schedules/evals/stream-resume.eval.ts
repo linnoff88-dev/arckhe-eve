@@ -1,8 +1,8 @@
-import { defineEval } from "eve/evals";
-import { equals, satisfies } from "eve/evals/expect";
+import { defineEval } from "arckhe-eve/evals";
+import { equals, satisfies } from "arckhe-eve/evals/expect";
 
 /**
- * Proof that `GET /eve/v1/session/:id/stream?startIndex=N` replays missed
+ * Proof that `GET /arckhe-eve/v1/session/:id/stream?startIndex=N` replays missed
  * events from durable storage when a reader reconnects mid-conversation:
  * drives a multi-step turn to completion, reattaches at a non-zero
  * `startIndex`, and asserts the replayed tail matches the full event log

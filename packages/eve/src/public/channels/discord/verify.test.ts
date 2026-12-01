@@ -26,7 +26,7 @@ function signedRequest(input: {
   const signature = sign(null, Buffer.from(`${timestamp}${input.body}`), input.privateKey).toString(
     "hex",
   );
-  return new Request("https://example.com/eve/v1/discord", {
+  return new Request("https://example.com/arckhe-eve/v1/discord", {
     body: input.body,
     headers: {
       "content-type": "application/json",
@@ -140,7 +140,7 @@ describe("verifyDiscordRequest", () => {
   });
 
   it("delegates to a custom verifier when supplied", async () => {
-    const request = new Request("https://example.com/eve/v1/discord", {
+    const request = new Request("https://example.com/arckhe-eve/v1/discord", {
       body: "{}",
       method: "POST",
     });

@@ -107,7 +107,7 @@ describe("application host preparation", () => {
     expect(firstHost.compiledArtifacts.workflowWorldPluginPath).toBe(
       join(firstHostDirectory, "compiled-artifacts-workflow-world.mjs"),
     );
-    expect(firstHost.compiledArtifacts.bootstrapPath).not.toContain("/.eve/dev-runtime/snapshots/");
+    expect(firstHost.compiledArtifacts.bootstrapPath).not.toContain("/.arckhe-eve/dev-runtime/snapshots/");
     expect(firstHost.compiledArtifacts.instrumentationSourcePath).toBe(
       join(firstHostDirectory, "compiled-artifacts-instrumentation-source.mjs"),
     );

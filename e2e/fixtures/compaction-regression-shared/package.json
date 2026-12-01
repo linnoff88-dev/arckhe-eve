@@ -1,5 +1,5 @@
 {
-  "name": "@eve/e2e-compaction-regression-shared",
+  "name": "@arckhe-eve/e2e-compaction-regression-shared",
   "version": "0.0.0",
   "private": true,
   "type": "module",

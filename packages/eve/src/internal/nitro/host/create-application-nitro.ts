@@ -55,7 +55,7 @@ const WORKFLOW_ALIAS_SPECIFIERS = [
   "workflow/runtime",
 ] as const;
 const WORKFLOW_TRANSFORM_PATCHED = Symbol("eve.workflow-transform-patched");
-const WORKFLOW_CACHE_PATH_FRAGMENT = "/.eve/workflow-cache/";
+const WORKFLOW_CACHE_PATH_FRAGMENT = "/.arckhe-eve/workflow-cache/";
 
 /**
  * Packages eve itself pulls into hosted application output that must stay

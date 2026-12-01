@@ -1,5 +1,5 @@
-import { defineDynamic, defineTool } from "eve/tools";
-import type { DynamicToolEntry } from "eve/tools";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
+import type { DynamicToolEntry } from "arckhe-eve/tools";
 
 const TOOL_NAMES = ["alpha", "beta"] as const;
 

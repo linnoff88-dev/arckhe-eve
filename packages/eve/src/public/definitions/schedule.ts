@@ -64,7 +64,7 @@ export type ScheduleDefinition = GenericScheduleDefinition<ScheduleHandlerArgs>;
  *
  * @example Start a session on Slack:
  * ```ts
- * import { defineSchedule } from "eve/schedules";
+ * import { defineSchedule } from "arckhe-eve/schedules";
  * import slack from "../channels/slack.js";
  *
  * export default defineSchedule({

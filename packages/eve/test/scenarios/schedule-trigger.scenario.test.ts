@@ -37,7 +37,7 @@ import { useTemporaryAppRoots } from "#internal/testing/use-temporary-app-roots.
  * leaving `{ kind: "schedule" }` (emitted by `ScheduleDispatcher.trigger`
  * when no channel is configured) unrehydratable. Markdown schedules are
  * forbidden from declaring a channel
- * (`packages/eve/src/internal/helpers/markdown.ts`), so 100% of them hit
+ * (`packages/arckhe-eve/src/internal/helpers/markdown.ts`), so 100% of them hit
  * this path. TS schedules with no channel hit the same path.
  *
  * This test materializes both forms, drives the real `ScheduleDispatcher`

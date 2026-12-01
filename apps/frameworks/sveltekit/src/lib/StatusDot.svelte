@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { UseEveAgentStatus } from "eve/svelte";
+  import type { UseEveAgentStatus } from "arckhe-eve/svelte";
 
   let { status }: { status?: UseEveAgentStatus } = $props();
 

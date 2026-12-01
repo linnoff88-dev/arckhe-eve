@@ -23,7 +23,7 @@
  * URL because the public proxy only resolves URLs against `basepath/`.
  *
  * **Self-hosted setups** — the file exists at the same path on disk
- * (`<appRoot>/.eve/agent-summary.json`) and is consumed by whatever
+ * (`<appRoot>/.arckhe-eve/agent-summary.json`) and is consumed by whatever
  * HTTP layer the operator wires up.
  */
 
@@ -43,15 +43,15 @@ export const VERCEL_EVE_AGENT_SUMMARY_VERSION = 3;
  * Output path (relative to the agent's `appRoot`) where eve writes the
  * summary file at build time.
  *
- * Lives under `.eve/` — the existing eve-internal cache namespace that
+ * Lives under `.arckhe-eve/` — the existing eve-internal cache namespace that
  * already holds `nitro/`, `nitro-output/`, `sandbox-cache/`, etc. (see
- * `packages/eve/src/internal/application/paths.ts`). Intentionally
+ * `packages/arckhe-eve/src/internal/application/paths.ts`). Intentionally
  * outside `.vercel/output/` so the file is not part of the Build Output
  * API surface — the Vercel build container picks it up from this path
  * and uploads it to a top-level deployment artifact, matching how the
  * Turbo run summary works.
  */
-export const VERCEL_EVE_AGENT_SUMMARY_OUTPUT_PATH = ".eve/agent-summary.json";
+export const VERCEL_EVE_AGENT_SUMMARY_OUTPUT_PATH = ".arckhe-eve/agent-summary.json";
 
 /**
  * Display category eve exposes to the dashboard for one channel chip. Built

@@ -18,8 +18,8 @@ export interface RuntimeCompilerArtifactPaths {
  */
 export function resolveRuntimeCompilerArtifactPaths(appRoot: string): RuntimeCompilerArtifactPaths {
   const normalizedAppRoot = normalizeFilesystemPath(appRoot);
-  const discoveryDirectoryPath = `${normalizedAppRoot}/.eve/discovery`;
-  const compileDirectoryPath = `${normalizedAppRoot}/.eve/compile`;
+  const discoveryDirectoryPath = `${normalizedAppRoot}/.arckhe-eve/discovery`;
+  const compileDirectoryPath = `${normalizedAppRoot}/.arckhe-eve/compile`;
 
   return {
     appRoot: normalizedAppRoot,

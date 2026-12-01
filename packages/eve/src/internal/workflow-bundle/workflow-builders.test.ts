@@ -19,7 +19,7 @@ describe("applyWorkflowTransform", () => {
     );
 
     expect(transformed.workflowManifest.workflows?.[filename]?.turnWorkflow).toEqual({
-      workflowId: "workflow//eve//turnWorkflow",
+      workflowId: "workflow//arckhe-eve//turnWorkflow",
     });
   });
 
@@ -99,16 +99,16 @@ describe("applyWorkflowTransform", () => {
       workflows: {
         "src/execution/workflow-entry.ts": {
           workflowEntry: {
-            workflowId: "workflow//eve//workflowEntry",
+            workflowId: "workflow//arckhe-eve//workflowEntry",
           },
         },
       },
     });
     expect(transformed.code).toContain(
-      'workflowEntry.workflowId = "workflow//eve//workflowEntry";',
+      'workflowEntry.workflowId = "workflow//arckhe-eve//workflowEntry";',
     );
     expect(transformed.code).toContain(
-      'globalThis.__private_workflows.set("workflow//eve//workflowEntry", workflowEntry);',
+      'globalThis.__private_workflows.set("workflow//arckhe-eve//workflowEntry", workflowEntry);',
     );
   });
 
@@ -147,7 +147,7 @@ describe("applyWorkflowTransform", () => {
       workflows: {
         "src/execution/workflow-entry.ts": {
           workflowEntry: {
-            workflowId: "workflow//eve//workflowEntry",
+            workflowId: "workflow//arckhe-eve//workflowEntry",
           },
         },
       },
@@ -196,14 +196,14 @@ describe("applyWorkflowTransform", () => {
       workflows: {
         "src/execution/turn-workflow.ts": {
           turnWorkflow: {
-            workflowId: "workflow//eve//turnWorkflow",
+            workflowId: "workflow//arckhe-eve//turnWorkflow",
           },
         },
       },
     });
-    expect(transformed.code).toContain('turnWorkflow.workflowId = "workflow//eve//turnWorkflow";');
+    expect(transformed.code).toContain('turnWorkflow.workflowId = "workflow//arckhe-eve//turnWorkflow";');
     expect(transformed.code).toContain(
-      'globalThis.__private_workflows.set("workflow//eve//turnWorkflow", turnWorkflow);',
+      'globalThis.__private_workflows.set("workflow//arckhe-eve//turnWorkflow", turnWorkflow);',
     );
   });
 });

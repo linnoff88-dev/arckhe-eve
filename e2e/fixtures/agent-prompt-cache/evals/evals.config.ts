@@ -1,4 +1,4 @@
-import { defineEvalConfig } from "eve/evals";
+import { defineEvalConfig } from "arckhe-eve/evals";
 
 /** Judge is unused here; assertions are numeric. Kept for config parity. */
 export default defineEvalConfig({

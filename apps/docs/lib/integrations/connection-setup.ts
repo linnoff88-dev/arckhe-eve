@@ -39,7 +39,7 @@ const buildSnippet = (
 
   const imports = [
     `import { connect } from "@vercel/connect/eve";`,
-    `import { ${defineFn} } from "eve/connections";`,
+    `import { ${defineFn} } from "arckhe-eve/connections";`,
   ];
 
   const fields: string[] = [];

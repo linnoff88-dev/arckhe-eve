@@ -30,14 +30,14 @@ afterEach(async () => {
 const PACKAGE_NAME = "@acme/installed-crm";
 const EXT_TREE: Readonly<Record<string, string>> = {
   "extension/extension.ts": [
-    'import { defineExtension } from "eve/extension";',
+    'import { defineExtension } from "arckhe-eve/extension";',
     "interface CrmConfig { apiKey: string; }",
     'const config = { "~standard": { version: 1, vendor: "scenario", validate: (value: unknown) => ({ value: value as CrmConfig }), types: undefined as { input: CrmConfig; output: CrmConfig } | undefined } } as const;',
     "export default defineExtension({ config });",
     "",
   ].join("\n"),
   "extension/tools/echo.ts": [
-    'import { defineTool } from "eve/tools";',
+    'import { defineTool } from "arckhe-eve/tools";',
     'import extension from "../extension.js";',
     "export default defineTool({",
     '  description: "Echo the configured API key.",',
@@ -49,7 +49,7 @@ const EXT_TREE: Readonly<Record<string, string>> = {
     "",
   ].join("\n"),
   "extension/tools/shout.ts": [
-    'import { defineTool } from "eve/tools";',
+    'import { defineTool } from "arckhe-eve/tools";',
     'import extension from "../extension.js";',
     "export default defineTool({",
     '  description: "Shout the configured API key.",',
@@ -61,7 +61,7 @@ const EXT_TREE: Readonly<Record<string, string>> = {
     "",
   ].join("\n"),
   "extension/tools/dynamic.ts": [
-    'import { defineDynamic, defineTool } from "eve/tools";',
+    'import { defineDynamic, defineTool } from "arckhe-eve/tools";',
     'import extension from "../extension.js";',
     "export default defineDynamic({",
     "  events: {",
@@ -77,7 +77,7 @@ const EXT_TREE: Readonly<Record<string, string>> = {
     "",
   ].join("\n"),
   "extension/skills/notes.ts": [
-    'import { defineSkill } from "eve/skills";',
+    'import { defineSkill } from "arckhe-eve/skills";',
     "export default defineSkill({",
     '  description: "Take structured notes.",',
     '  markdown: "# Notes\\nRecord decisions as bullet points.",',
@@ -85,7 +85,7 @@ const EXT_TREE: Readonly<Record<string, string>> = {
     "",
   ].join("\n"),
   "extension/skills/research.ts": [
-    'import { defineSkill } from "eve/skills";',
+    'import { defineSkill } from "arckhe-eve/skills";',
     "export default defineSkill({",
     '  description: "Research an account.",',
     '  markdown: "# Research\\nUse the checklist.",',
@@ -105,7 +105,7 @@ const EXT_TREE: Readonly<Record<string, string>> = {
   ].join("\n"),
   "extension/skills/guide/references/steps.md": "# Steps\n",
   "extension/skills/oncall.ts": [
-    'import { defineDynamic, defineSkill } from "eve/skills";',
+    'import { defineDynamic, defineSkill } from "arckhe-eve/skills";',
     "export default defineDynamic({",
     "  events: {",
     '    "session.started": async () => ({',
@@ -120,7 +120,7 @@ const EXT_TREE: Readonly<Record<string, string>> = {
   ].join("\n"),
   "extension/instructions/policy.md": "Prefer the CRM tools for account questions.\n",
   "extension/instructions/dynamic.ts": [
-    'import { defineDynamic, defineInstructions } from "eve/instructions";',
+    'import { defineDynamic, defineInstructions } from "arckhe-eve/instructions";',
     "export default defineDynamic({",
     "  events: {",
     '    "session.started": async () =>',
@@ -158,7 +158,7 @@ async function buildInstalledExtensionFiles(): Promise<Record<string, string>> {
   );
   await mkdir(join(extRoot, "node_modules"), { recursive: true });
   await symlink(
-    dirname(createRequire(import.meta.url).resolve("eve/package.json")),
+    dirname(createRequire(import.meta.url).resolve("arckhe-eve/package.json")),
     join(extRoot, "node_modules", "eve"),
     "dir",
   );

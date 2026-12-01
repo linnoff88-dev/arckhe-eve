@@ -1,7 +1,7 @@
 "use client";
 
 import type { UserContent } from "ai";
-import { useEveAgent } from "eve/react";
+import { useEveAgent } from "arckhe-eve/react";
 import { AlertCircleIcon } from "lucide-react";
 import {
   Conversation,

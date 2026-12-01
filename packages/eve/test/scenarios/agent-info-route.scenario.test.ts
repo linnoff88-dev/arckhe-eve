@@ -20,14 +20,14 @@ const INFO_ROUTE_KEY = `GET ${EVE_INFO_ROUTE_PATH}`;
 
 // Loopback request — `localDev()` authenticates this one. Models a
 // developer hitting `eve start` or `vercel dev` on their machine.
-const LOOPBACK_REQUEST = new Request("http://localhost/eve/v1/info");
+const LOOPBACK_REQUEST = new Request("http://localhost/arckhe-eve/v1/info");
 
 // Public-hostname request — what a real Vercel (or self-hosted)
 // deployment sees on the wire. `localDev()` skips this because the
 // request was not addressed to a loopback hostname, so the walk falls
 // through to `vercelOidc()`.
-const DEPLOYED_REQUEST = new Request("https://weather-agent.vercel.app/eve/v1/info");
-const AUTHORIZED_DEPLOYED_REQUEST = new Request("https://weather-agent.vercel.app/eve/v1/info", {
+const DEPLOYED_REQUEST = new Request("https://weather-agent.vercel.app/arckhe-eve/v1/info");
+const AUTHORIZED_DEPLOYED_REQUEST = new Request("https://weather-agent.vercel.app/arckhe-eve/v1/info", {
   headers: {
     "x-eve-info-token": "issue-389",
   },
@@ -145,7 +145,7 @@ describe("eve agent info route", () => {
 
     await writeFile(
       join(agentRoot, "tools", "agent.mjs"),
-      'import { disableTool } from "eve/tools";\nexport default disableTool();\n',
+      'import { disableTool } from "arckhe-eve/tools";\nexport default disableTool();\n',
     );
     await compileAgent({ startPath: appRoot });
 
@@ -199,7 +199,7 @@ describe("eve agent info route", () => {
     await writeFile(join(agentRoot, "instructions.md"), "You are a precise assistant.\n");
     await writeFile(
       join(agentRoot, "channels", "eve.mjs"),
-      `import { eveChannel } from "eve/channels/eve";
+      `import { eveChannel } from "arckhe-eve/channels/eve";
 
 function issue389Auth(request) {
   if (request.headers.get("x-eve-info-token") !== "issue-389") {

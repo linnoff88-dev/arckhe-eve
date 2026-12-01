@@ -146,7 +146,7 @@ describe("Client request policy", () => {
     );
     const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(null));
 
-    const request = client.fetch("/eve/v1/info");
+    const request = client.fetch("/arckhe-eve/v1/info");
     rollback();
     await request;
 

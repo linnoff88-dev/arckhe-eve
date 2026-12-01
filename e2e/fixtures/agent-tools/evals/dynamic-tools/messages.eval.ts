@@ -1,5 +1,5 @@
-import { defineEval } from "eve/evals";
-import { satisfies } from "eve/evals/expect";
+import { defineEval } from "arckhe-eve/evals";
+import { satisfies } from "arckhe-eve/evals/expect";
 
 // The step.started resolver sees the accumulated message history: the
 // second turn's count must exceed the first.

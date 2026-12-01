@@ -32,7 +32,7 @@ describe("createDevelopmentRequestHeadersAsync", () => {
       headers: {
         "content-type": "application/json",
       },
-      resourceUrl: new URL("https://example.com/preview/eve/v1"),
+      resourceUrl: new URL("https://example.com/preview/arckhe-eve/v1"),
     });
 
     expect(headers.get("content-type")).toBe("application/json");
@@ -54,7 +54,7 @@ describe("createDevelopmentRequestHeadersAsync", () => {
       headers: {
         [VERCEL_OIDC_TOKEN_HEADER]: "runtime_token_123",
       },
-      resourceUrl: new URL("https://example.com/eve/v1"),
+      resourceUrl: new URL("https://example.com/arckhe-eve/v1"),
     });
 
     expect(headers.get("authorization")).toBe("Bearer runtime_token_123");
@@ -66,7 +66,7 @@ describe("createDevelopmentRequestHeadersAsync", () => {
         authorization: "Basic dGVzdDpzZWNyZXQ=",
         [VERCEL_OIDC_TOKEN_HEADER]: "runtime_token_123",
       },
-      resourceUrl: new URL("https://example.com/eve/v1"),
+      resourceUrl: new URL("https://example.com/arckhe-eve/v1"),
     });
 
     expect(headers.get("authorization")).toBe("Basic dGVzdDpzZWNyZXQ=");
@@ -77,7 +77,7 @@ describe("createDevelopmentRequestHeadersAsync", () => {
     vi.mocked(getVercelOidcToken).mockResolvedValue("oidc_token_123");
 
     const headers = await createDevelopmentRequestHeadersAsync({
-      resourceUrl: new URL("http://127.0.0.1:3000/eve/v1"),
+      resourceUrl: new URL("http://127.0.0.1:3000/arckhe-eve/v1"),
     });
 
     expect(headers.has("authorization")).toBe(false);
@@ -87,7 +87,7 @@ describe("createDevelopmentRequestHeadersAsync", () => {
     vi.mocked(getVercelOidcToken).mockResolvedValue("oidc_token_456");
 
     const headers = await createDevelopmentRequestHeadersAsync({
-      resourceUrl: new URL("https://example.com/eve/v1"),
+      resourceUrl: new URL("https://example.com/arckhe-eve/v1"),
     });
 
     expect(headers.get("authorization")).toBe("Bearer oidc_token_456");
@@ -98,7 +98,7 @@ describe("createDevelopmentRequestHeadersAsync", () => {
     vi.mocked(getVercelOidcToken).mockResolvedValue("oidc_token_456");
 
     const headers = await createDevelopmentRequestHeadersAsync({
-      resourceUrl: new URL("https://example.com/eve/v1"),
+      resourceUrl: new URL("https://example.com/arckhe-eve/v1"),
     });
 
     expect(headers.get(VERCEL_TRUSTED_OIDC_IDP_TOKEN_HEADER)).toBe("oidc_token_456");
@@ -109,7 +109,7 @@ describe("createDevelopmentRequestHeadersAsync", () => {
     vi.mocked(getVercelOidcToken).mockResolvedValue("fresh_token");
 
     const headers = await createDevelopmentRequestHeadersAsync({
-      resourceUrl: new URL("https://example.com/eve/v1"),
+      resourceUrl: new URL("https://example.com/arckhe-eve/v1"),
     });
 
     expect(headers.get("authorization")).toBe("Bearer fresh_token");
@@ -122,7 +122,7 @@ describe("createDevelopmentRequestHeadersAsync", () => {
       headers: {
         authorization: "Basic dGVzdDpzZWNyZXQ=",
       },
-      resourceUrl: new URL("https://example.com/eve/v1"),
+      resourceUrl: new URL("https://example.com/arckhe-eve/v1"),
     });
 
     expect(headers.get("authorization")).toBe("Basic dGVzdDpzZWNyZXQ=");
@@ -134,7 +134,7 @@ describe("createDevelopmentRequestHeadersAsync", () => {
     vi.mocked(getVercelOidcToken).mockRejectedValue(new Error("not linked"));
 
     const headers = await createDevelopmentRequestHeadersAsync({
-      resourceUrl: new URL("https://example.com/eve/v1"),
+      resourceUrl: new URL("https://example.com/arckhe-eve/v1"),
     });
 
     expect(headers.has("authorization")).toBe(false);
@@ -144,7 +144,7 @@ describe("createDevelopmentRequestHeadersAsync", () => {
     vi.mocked(getVercelOidcToken).mockResolvedValue("oidc_token_456");
 
     const headers = await createDevelopmentRequestHeadersAsync({
-      resourceUrl: new URL("http://localhost:3000/eve/v1"),
+      resourceUrl: new URL("http://localhost:3000/arckhe-eve/v1"),
     });
 
     expect(headers.has("authorization")).toBe(false);

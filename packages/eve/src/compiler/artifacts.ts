@@ -33,7 +33,7 @@ export const COMPILE_METADATA_KIND = "eve-compile-metadata";
 export const COMPILE_METADATA_VERSION = 5;
 
 /**
- * Structured paths for compiler-owned artifacts under `.eve/`.
+ * Structured paths for compiler-owned artifacts under `.arckhe-eve/`.
  */
 export interface CompilerArtifactPaths {
   appRoot: string;

@@ -138,7 +138,7 @@ Add `-t "<name>"` to filter by test name. If you touched anything under
 `#compiled/*`, run `pnpm --filter eve build:compiled` first — the tier configs
 do not rebuild it.
 
-Do not commit fixture trees under `packages/eve/test/fixtures/` — scenario app
+Do not commit fixture trees under `packages/arckhe-eve/test/fixtures/` — scenario app
 content is defined inline as `ScenarioAppDescriptor` objects (CI enforces this).
 
 ## End-to-end tests
@@ -159,7 +159,7 @@ identically at build and runtime, and Vercel has no team variable at runtime.
 
 The shared Vercel project's Preview env must provide the model-provider
 credentials the fixtures need. TUI smoke tests
-live under `packages/eve/test/tui-client` and run with `pnpm test:tui`. See
+live under `packages/arckhe-eve/test/tui-client` and run with `pnpm test:tui`. See
 [`e2e/README.md`](./e2e/README.md).
 
 ## Documentation

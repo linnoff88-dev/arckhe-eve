@@ -37,10 +37,10 @@ describe("runtime-artifact refresher session continuity", () => {
     const postUrls = requests
       .filter((request) => {
         const pathname = new URL(request.url).pathname;
-        return request.method === "POST" && !pathname.startsWith("/eve/v1/dev/runtime-artifacts");
+        return request.method === "POST" && !pathname.startsWith("/arckhe-eve/v1/dev/runtime-artifacts");
       })
       .map((request) => new URL(request.url).pathname);
-    expect(postUrls).toEqual(["/eve/v1/session", "/eve/v1/session/session-1"]);
+    expect(postUrls).toEqual(["/arckhe-eve/v1/session", "/arckhe-eve/v1/session/session-1"]);
   });
 
   it("keeps the active session eligible when a candidate rebuild fails", async () => {
@@ -68,10 +68,10 @@ describe("runtime-artifact refresher session continuity", () => {
     const postUrls = requests
       .filter((request) => {
         const pathname = new URL(request.url).pathname;
-        return request.method === "POST" && !pathname.startsWith("/eve/v1/dev/runtime-artifacts");
+        return request.method === "POST" && !pathname.startsWith("/arckhe-eve/v1/dev/runtime-artifacts");
       })
       .map((request) => new URL(request.url).pathname);
-    expect(postUrls).toEqual(["/eve/v1/session", "/eve/v1/session/session-1"]);
+    expect(postUrls).toEqual(["/arckhe-eve/v1/session", "/arckhe-eve/v1/session/session-1"]);
   });
 
   it("keeps the active local session for input-response resumes after the dev artifact revision changes", async () => {
@@ -101,16 +101,16 @@ describe("runtime-artifact refresher session continuity", () => {
     expect(session.state.sessionId).toBe(sessionId);
 
     const rebuilds = requests.filter(
-      (request) => new URL(request.url).pathname === "/eve/v1/dev/runtime-artifacts/rebuild",
+      (request) => new URL(request.url).pathname === "/arckhe-eve/v1/dev/runtime-artifacts/rebuild",
     );
     const postUrls = requests
       .filter((request) => {
         const pathname = new URL(request.url).pathname;
-        return request.method === "POST" && !pathname.startsWith("/eve/v1/dev/runtime-artifacts");
+        return request.method === "POST" && !pathname.startsWith("/arckhe-eve/v1/dev/runtime-artifacts");
       })
       .map((request) => new URL(request.url).pathname);
     expect(rebuilds).toHaveLength(1);
-    expect(postUrls).toEqual(["/eve/v1/session", "/eve/v1/session/session-1"]);
+    expect(postUrls).toEqual(["/arckhe-eve/v1/session", "/arckhe-eve/v1/session/session-1"]);
   });
 });
 
@@ -140,7 +140,7 @@ describe("createDevelopmentRuntimeArtifactRefresher", () => {
         const url = new URL(request.url);
         return (
           request.method === "POST" &&
-          url.pathname === "/eve/v1/dev/runtime-artifacts/rebuild" &&
+          url.pathname === "/arckhe-eve/v1/dev/runtime-artifacts/rebuild" &&
           url.searchParams.get("force") === "1"
         );
       }),
@@ -199,12 +199,12 @@ describe("createDevelopmentRuntimeArtifactRefresher", () => {
     ]);
     expect(
       requests.filter(
-        (request) => new URL(request.url).pathname === "/eve/v1/dev/runtime-artifacts/rebuild",
+        (request) => new URL(request.url).pathname === "/arckhe-eve/v1/dev/runtime-artifacts/rebuild",
       ),
     ).toHaveLength(2);
     expect(
       requests.filter(
-        (request) => new URL(request.url).pathname === "/eve/v1/dev/runtime-artifacts",
+        (request) => new URL(request.url).pathname === "/arckhe-eve/v1/dev/runtime-artifacts",
       ),
     ).toHaveLength(0);
   });
@@ -239,12 +239,12 @@ describe("createDevelopmentRuntimeArtifactRefresher", () => {
     ]);
     expect(
       requests.filter(
-        (request) => new URL(request.url).pathname === "/eve/v1/dev/runtime-artifacts",
+        (request) => new URL(request.url).pathname === "/arckhe-eve/v1/dev/runtime-artifacts",
       ),
     ).toHaveLength(2);
     expect(
       requests.filter(
-        (request) => new URL(request.url).pathname === "/eve/v1/dev/runtime-artifacts/rebuild",
+        (request) => new URL(request.url).pathname === "/arckhe-eve/v1/dev/runtime-artifacts/rebuild",
       ),
     ).toHaveLength(0);
   });
@@ -265,7 +265,7 @@ function createDevFetchMock(input: {
     input.requests.push({ method, url });
 
     const pathname = new URL(url).pathname;
-    if (pathname === "/eve/v1/dev/runtime-artifacts/rebuild") {
+    if (pathname === "/arckhe-eve/v1/dev/runtime-artifacts/rebuild") {
       const rebuildFailed = input.failedRebuilds?.[nextRebuildIndex] === true;
       nextRebuildIndex += 1;
       if (rebuildFailed) {
@@ -274,8 +274,8 @@ function createDevFetchMock(input: {
     }
 
     if (
-      pathname === "/eve/v1/dev/runtime-artifacts" ||
-      pathname === "/eve/v1/dev/runtime-artifacts/rebuild"
+      pathname === "/arckhe-eve/v1/dev/runtime-artifacts" ||
+      pathname === "/arckhe-eve/v1/dev/runtime-artifacts/rebuild"
     ) {
       const revision =
         input.revisions[Math.min(nextRevisionIndex, input.revisions.length - 1)] ?? "snapshot";
@@ -285,7 +285,7 @@ function createDevFetchMock(input: {
 
     if (method === "POST") {
       const sessionId =
-        pathname === "/eve/v1/session"
+        pathname === "/arckhe-eve/v1/session"
           ? `session-${String(++nextSessionIndex)}`
           : (pathname.split("/").at(-1) ?? `session-${String(++nextSessionIndex)}`);
       return Response.json({

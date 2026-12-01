@@ -1,4 +1,4 @@
-import { defineChannel, POST } from "eve/channels";
+import { defineChannel, POST } from "arckhe-eve/channels";
 
 const STREAMED_ACTION_TOOL = "streamed-action";
 

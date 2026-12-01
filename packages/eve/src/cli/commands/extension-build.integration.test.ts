@@ -54,7 +54,7 @@ describe("runExtensionBuildCommand", () => {
     );
     await mkdir(join(root, "node_modules"), { recursive: true });
     await symlink(
-      dirname(createRequire(import.meta.url).resolve("eve/package.json")),
+      dirname(createRequire(import.meta.url).resolve("arckhe-eve/package.json")),
       join(root, "node_modules", "eve"),
       "dir",
     );
@@ -62,7 +62,7 @@ describe("runExtensionBuildCommand", () => {
     await writeFile(
       join(root, "extension", "extension.ts"),
       [
-        'import { defineExtension } from "eve/extension";',
+        'import { defineExtension } from "arckhe-eve/extension";',
         "export default defineExtension();",
         "",
       ].join("\n"),

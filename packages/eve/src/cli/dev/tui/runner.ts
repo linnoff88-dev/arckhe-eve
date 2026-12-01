@@ -550,7 +550,7 @@ export class EveTUIRunner {
 
   /**
    * Fetches the agent inspection payload (best-effort) and renders the startup
-   * header. Never throws: a missing or unauthorized `/eve/v1/info` simply
+   * header. Never throws: a missing or unauthorized `/arckhe-eve/v1/info` simply
    * yields a header without the agent's configuration detail.
    */
   async #renderAgentHeader(): Promise<void> {

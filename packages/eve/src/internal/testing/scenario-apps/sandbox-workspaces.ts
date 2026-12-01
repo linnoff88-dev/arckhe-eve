@@ -7,7 +7,7 @@ import type { ScenarioAppDescriptor } from "#internal/testing/scenario-app.js";
  */
 export const SANDBOX_WORKSPACES_DESCRIPTOR: ScenarioAppDescriptor = {
   files: {
-    "agent/sandbox/sandbox.ts": `import { defineSandbox } from "eve/sandbox";
+    "agent/sandbox/sandbox.ts": `import { defineSandbox } from "arckhe-eve/sandbox";
 
 export default defineSandbox({});
 `,

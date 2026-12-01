@@ -45,7 +45,7 @@ afterEach(() => {
 });
 
 describe("parent development Workflow World", () => {
-  it("stores local Workflow state under .eve/.workflow-data", async () => {
+  it("stores local Workflow state under .arckhe-eve/.workflow-data", async () => {
     const appRoot = await createScratchDirectory("eve-parent-workflow-data-dir-");
     const world = createWorld({ activeGenerationId: () => "generation-a", appRoot });
 

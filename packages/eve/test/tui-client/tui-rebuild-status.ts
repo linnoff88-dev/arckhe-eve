@@ -1,4 +1,4 @@
-import { Client } from "eve/client";
+import { Client } from "arckhe-eve/client";
 import {
   AUTHORED_ARTIFACTS_UPDATED_LOG_LINE,
   EveTUIRunner,

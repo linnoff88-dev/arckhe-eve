@@ -52,7 +52,7 @@ describe("createApplicationBuildProfile", () => {
         output: {
           files: 3,
           functionBundles: [
-            { files: 2, gzipBytes: 18, path: "functions/eve/__server.func", rawBytes: 42 },
+            { files: 2, gzipBytes: 18, path: "functions/arckhe-eve/__server.func", rawBytes: 42 },
           ],
           gzipBytes: 27,
           rawBytes: 64,
@@ -69,7 +69,7 @@ describe("createApplicationBuildProfile", () => {
       output: {
         files: 3,
         functionBundles: [
-          { files: 2, gzipBytes: 18, path: "functions/eve/__server.func", rawBytes: 42 },
+          { files: 2, gzipBytes: 18, path: "functions/arckhe-eve/__server.func", rawBytes: 42 },
         ],
         gzipBytes: 27,
         rawBytes: 64,

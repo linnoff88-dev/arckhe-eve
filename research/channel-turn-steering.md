@@ -1,5 +1,5 @@
 ---
-issue: https://github.com/vercel/eve/issues/867
+issue: https://github.com/vercel/arckhe-eve/issues/867
 status: proposed
 last_updated: "2026-07-16"
 ---
@@ -42,7 +42,7 @@ export interface SendOptions<TState> {
 }
 ```
 
-`TurnPolicy` is exported from `eve/channels`. `SendOptions.turnPolicy` is
+`TurnPolicy` is exported from `arckhe-eve/channels`. `SendOptions.turnPolicy` is
 optional and defaults to `"queue"`.
 
 ```ts

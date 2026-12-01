@@ -29,9 +29,9 @@ describe("resolveVercelProductionCallbackBaseUrl", () => {
     vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "secret value");
 
     expect(
-      createWorkflowCallbackUrl("https://agent.example.com", "/eve/v1/callback/eve%3Aparent-token"),
+      createWorkflowCallbackUrl("https://agent.example.com", "/arckhe-eve/v1/callback/eve%3Aparent-token"),
     ).toBe(
-      "https://agent.example.com/eve/v1/callback/eve%3Aparent-token?x-vercel-protection-bypass=secret+value",
+      "https://agent.example.com/arckhe-eve/v1/callback/eve%3Aparent-token?x-vercel-protection-bypass=secret+value",
     );
   });
 
@@ -41,10 +41,10 @@ describe("resolveVercelProductionCallbackBaseUrl", () => {
     expect(
       createWorkflowCallbackUrl(
         "https://agent.example.com",
-        "/eve/v1/connections/linear/callback/tok123?code=abc",
+        "/arckhe-eve/v1/connections/linear/callback/tok123?code=abc",
       ),
     ).toBe(
-      "https://agent.example.com/eve/v1/connections/linear/callback/tok123?code=abc&x-vercel-protection-bypass=secret",
+      "https://agent.example.com/arckhe-eve/v1/connections/linear/callback/tok123?code=abc&x-vercel-protection-bypass=secret",
     );
   });
 });

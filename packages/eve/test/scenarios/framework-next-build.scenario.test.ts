@@ -82,7 +82,7 @@ describe("framework-next build", () => {
         expect.objectContaining({ middlewarePath: "/_middleware" }),
         expect.objectContaining({
           destination: { service: "eve", type: "service" },
-          src: "^/eve/v1/(.*)$",
+          src: "^/arckhe-eve/v1/(.*)$",
         }),
       ]),
     );

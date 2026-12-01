@@ -1,4 +1,4 @@
-import { defineDynamic, defineSkill } from "eve/skills";
+import { defineDynamic, defineSkill } from "arckhe-eve/skills";
 
 export const DYNAMIC_SKILL_TOKEN = "dynamic-skill-ok-P4K9";
 

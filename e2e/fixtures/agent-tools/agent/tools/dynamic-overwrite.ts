@@ -1,5 +1,5 @@
-import { defineDynamic, defineTool } from "eve/tools";
-import { defineState } from "eve/context";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
+import { defineState } from "arckhe-eve/context";
 
 const turnCount = defineState("dynamic-overwrite.turnCount", () => 0);
 

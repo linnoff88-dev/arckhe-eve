@@ -1,5 +1,5 @@
-import { isChannel } from "eve/channels";
-import { defineDynamic, defineTool } from "eve/tools";
+import { isChannel } from "arckhe-eve/channels";
+import { defineDynamic, defineTool } from "arckhe-eve/tools";
 import { z } from "zod";
 
 import actionNarration from "../channels/action-narration";

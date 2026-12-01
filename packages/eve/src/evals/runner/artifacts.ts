@@ -6,7 +6,7 @@ import type { EveEvalResult, EveEvalRunSummary } from "#evals/types.js";
 /**
  * Resolves the artifact output directory for one `eve eval` run.
  *
- * Layout: `.eve/evals/<timestamp>/`
+ * Layout: `.arckhe-eve/evals/<timestamp>/`
  */
 export function resolveArtifactDirectory(appRoot: string): string {
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
