@@ -1,4 +1,4 @@
-[![arckhe-eve — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-eve/)
+[![arckhe-eve — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-eve/guia/index.html)
 
 <div align="center">
   <a href="https://github.com/vercel/eve">
