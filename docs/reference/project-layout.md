@@ -40,15 +40,15 @@ my-agent/
 └── evals/
 ```
 
-Evals live in `evals/` at the app root, a sibling of `agent/`, not inside it. See [Evals](../evals/overview).
+Evals live in `evals/` at the app root, a sibling of `agent/`, not inside it. See [Evals](https://linnoff88-dev.github.io/arckhe-eve/).
 
 ## Slot table
 
-The Subagents column states whether a local subagent (`subagents/<id>/`) can author the slot. A declared subagent inherits nothing from the root; it discovers its own slots. See [Subagents](../subagents).
+The Subagents column states whether a local subagent (`subagents/<id>/`) can author the slot. A declared subagent inherits nothing from the root; it discovers its own slots. See [Subagents](https://linnoff88-dev.github.io/arckhe-eve/).
 
 | Path                                                    | Description                                 | Subagents | Notes                                                                                                                                                                                                                 |
 | ------------------------------------------------------- | ------------------------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `agent.ts`                                              | Runtime config                              | Yes       | Model, modelOptions, compaction, build, experimental. See [Agent config](../agent-config).                                                                                                                            |
+| `agent.ts`                                              | Runtime config                              | Yes       | Model, modelOptions, compaction, build, experimental. See [Agent config](https://linnoff88-dev.github.io/arckhe-eve/).                                                                                                                            |
 | `instructions.md` / `instructions.ts` / `instructions/` | Base system prompt                          | Optional  | A flat file, or a directory of `.md` and `.ts` files. Static sources compose at build time. Dynamic sources (`defineDynamic` + `defineInstructions`) resolve at runtime. Required on the root, optional on subagents. |
 | `instrumentation.ts`                                    | Telemetry config                            | No        | OTel exporter and AI SDK span settings, auto-discovered and run before agent code. Root-only.                                                                                                                         |
 | `channels/`                                             | HTTP / messaging entrypoints                | No        | Root-only.                                                                                                                                                                                                            |
@@ -114,10 +114,10 @@ Prefer the nested layout. It keeps the app root separate from the authored surfa
 
 ## Why didn't eve discover my file?
 
-Run `eve info`. It lists the discovered surface and prints discovery diagnostics. From there, check that the file sits in the right authored slot (per the slot table above) and that the root-vs-subagent boundary is valid. eve also writes inspectable artifacts under `.arckhe-eve/`. See the debugging artifacts in [instrumentation.ts](../guides/instrumentation) and the [CLI](./cli) reference.
+Run `eve info`. It lists the discovered surface and prints discovery diagnostics. From there, check that the file sits in the right authored slot (per the slot table above) and that the root-vs-subagent boundary is valid. eve also writes inspectable artifacts under `.arckhe-eve/`. See the debugging artifacts in [instrumentation.ts](https://linnoff88-dev.github.io/arckhe-eve/) and the [CLI](https://linnoff88-dev.github.io/arckhe-eve/) reference.
 
 ## What to read next
 
-- [`agent.ts`](../agent-config): the runtime config at the root
+- [`agent.ts`](https://linnoff88-dev.github.io/arckhe-eve/): the runtime config at the root
 - [Tools](../tools): the most common authored slot
-- [TypeScript API](./typescript-api): the define\* helpers and where they import from
+- [TypeScript API](https://linnoff88-dev.github.io/arckhe-eve/): the define\* helpers and where they import from

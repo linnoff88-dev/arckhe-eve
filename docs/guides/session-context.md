@@ -72,7 +72,7 @@ Behavior:
 
 `SandboxSession` also exposes `resolvePath(path)`, which returns the live backend-native path for a logical `/workspace/...` location. Use it when authored code needs that path before passing it to shell code or a child process.
 
-See [Sandbox](../sandbox) for lifecycle details.
+See [Sandbox](https://linnoff88-dev.github.io/arckhe-eve/) for lifecycle details.
 
 ## `ctx.getSkill(identifier)`
 
@@ -92,7 +92,7 @@ Behavior:
 - A missing skill surfaces when a file accessor reads a missing sandbox path.
 - The returned handle exposes `name` and `file(relativePath)`.
 
-See [Skills](../skills) for the full authoring model.
+See [Skills](https://linnoff88-dev.github.io/arckhe-eve/) for the full authoring model.
 
 ## Custom state with `defineState`
 
@@ -112,7 +112,7 @@ export const budget = defineState<BudgetState>("myapp.budget", () => ({
 }));
 ```
 
-`get()` reads the current value (returning `initial()` on first access), and `update(fn)` applies a function to it. Both throw outside a managed scope. See [State](./state) for the full read/write model and examples from tools and hooks.
+`get()` reads the current value (returning `initial()` on first access), and `update(fn)` applies a function to it. Both throw outside a managed scope. See [State](https://linnoff88-dev.github.io/arckhe-eve/) for the full read/write model and examples from tools and hooks.
 
 ## Where these APIs work
 
@@ -144,7 +144,7 @@ The framework manages this lifecycle. Authored code only uses `ctx` and the publ
 
 ## What to read next
 
-- [State](./state)
-- [Sessions, runs & streaming](../concepts/sessions-runs-and-streaming)
-- [Subagents](../subagents)
-- [Skills](../skills)
+- [State](https://linnoff88-dev.github.io/arckhe-eve/)
+- [Sessions, runs & streaming](https://linnoff88-dev.github.io/arckhe-eve/)
+- [Subagents](https://linnoff88-dev.github.io/arckhe-eve/)
+- [Skills](https://linnoff88-dev.github.io/arckhe-eve/)

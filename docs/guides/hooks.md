@@ -26,7 +26,7 @@ The slug is the path-relative basename. `agent/hooks/audit.ts` becomes `"audit"`
 
 `defineHook`, `HookDefinition`, and `HookContext` live on `arckhe-eve/hooks`.
 
-A hook file declares stream-event subscribers under the `events` map, keyed by event type, with `*` matching every event. Subscribe to any event in the runtime stream vocabulary documented in [Sessions, runs and streaming](../concepts/sessions-runs-and-streaming), including the lifecycle events `session.started`, `turn.completed`, `message.completed`, and `action.result`. Handlers are observe-only. They cannot inject model context. To contribute runtime model messages, use `defineDynamic` and `defineInstructions` in `agent/instructions/`.
+A hook file declares stream-event subscribers under the `events` map, keyed by event type, with `*` matching every event. Subscribe to any event in the runtime stream vocabulary documented in [Sessions, runs and streaming](https://linnoff88-dev.github.io/arckhe-eve/), including the lifecycle events `session.started`, `turn.completed`, `message.completed`, and `action.result`. Handlers are observe-only. They cannot inject model context. To contribute runtime model messages, use `defineDynamic` and `defineInstructions` in `agent/instructions/`.
 
 ## Hook structure and context
 
@@ -112,6 +112,6 @@ Stream-event hooks and channel adapter event handlers are structurally identical
 ## What to read next
 
 - [Tools](../tools)
-- [Context control](../concepts/context-control)
-- [Session context](../reference/typescript-api)
-- [Sessions, runs and streaming](../concepts/sessions-runs-and-streaming)
+- [Context control](https://linnoff88-dev.github.io/arckhe-eve/)
+- [Session context](https://linnoff88-dev.github.io/arckhe-eve/)
+- [Sessions, runs and streaming](https://linnoff88-dev.github.io/arckhe-eve/)

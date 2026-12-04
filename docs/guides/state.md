@@ -46,7 +46,7 @@ export default defineTool({
 
 ## Reset state between turns
 
-State is durable by default and does not reset between turns. If you want a clean slate every turn, overwrite it from a lifecycle [hook](./hooks) on `turn.started`:
+State is durable by default and does not reset between turns. If you want a clean slate every turn, overwrite it from a lifecycle [hook](https://linnoff88-dev.github.io/arckhe-eve/) on `turn.started`:
 
 ```ts title="agent/hooks/reset-budget.ts"
 import { defineHook } from "arckhe-eve/hooks";
@@ -65,7 +65,7 @@ The hook imports the same module-scope `budget` handle as the tool, so both read
 
 ## State is never shared with subagents
 
-Every [subagent](../subagents) starts with its own fresh state, whether it's a built-in `agent` copy or a declared specialist. `defineState` values never cross the parent/child boundary, even when the child is a copy of the same agent.
+Every [subagent](https://linnoff88-dev.github.io/arckhe-eve/) starts with its own fresh state, whether it's a built-in `agent` copy or a declared specialist. `defineState` values never cross the parent/child boundary, even when the child is a copy of the same agent.
 
 ## State vs. connection-side storage
 
@@ -73,6 +73,6 @@ Every [subagent](../subagents) starts with its own fresh state, whether it's a b
 
 ## What to read next
 
-- Read state inside dynamic resolvers → [Dynamic capabilities](./dynamic-capabilities)
-- How step durability works → [Execution model & durability](../concepts/execution-model-and-durability)
-- The `ctx` accessors available alongside state → [TypeScript API](../reference/typescript-api)
+- Read state inside dynamic resolvers → [Dynamic capabilities](https://linnoff88-dev.github.io/arckhe-eve/)
+- How step durability works → [Execution model & durability](https://linnoff88-dev.github.io/arckhe-eve/)
+- The `ctx` accessors available alongside state → [TypeScript API](https://linnoff88-dev.github.io/arckhe-eve/)

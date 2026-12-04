@@ -3,7 +3,7 @@ title: "Dynamic Capabilities"
 description: "Resolve models, tools, skills, and instructions at runtime: dynamic model selection, defineDynamic resolver events, execution order, and durable dynamic tools."
 ---
 
-`defineDynamic` resolves the model, tools, skills, and instructions at runtime from a session event instead of declaring them up front. Reach for it when the right capability isn't known until the session starts, because it hinges on who the caller is, what tenant they belong to, feature flags, or external data. The [tools](../tools), [skills](../skills), and [instructions](../instructions) guides each point here for their dynamic form.
+`defineDynamic` resolves the model, tools, skills, and instructions at runtime from a session event instead of declaring them up front. Reach for it when the right capability isn't known until the session starts, because it hinges on who the caller is, what tenant they belong to, feature flags, or external data. The [tools](../tools), [skills](https://linnoff88-dev.github.io/arckhe-eve/), and [instructions](https://linnoff88-dev.github.io/arckhe-eve/) guides each point here for their dynamic form.
 
 ## Dynamic models
 
@@ -13,7 +13,7 @@ Resolvers run at `session.started`, `turn.started`, or `step.started`
 and failures degrade to the next scope. Prefer `session.started` — prompt
 caches are per model, so switching mid-session re-ingests the conversation at
 uncached prices. See
-[agent configuration](../agent-config#choose-the-model-dynamically) for the
+[agent configuration](https://linnoff88-dev.github.io/arckhe-eve/) for the
 full contract.
 
 `fallback` is model-only: the agent always needs exactly one model, and the
@@ -51,7 +51,7 @@ export default defineDynamic({
 
 ### `execute` must be an inline function
 
-Write `execute` as an inline function expression, arrow, or method shorthand placed directly as the property value. The bundler transform does not detect `execute: myFn` or `execute: makeFn()`, so those tools work on the first step but do not survive replay (re-running a step after a crash or resume; see [Execution model & durability](../concepts/execution-model-and-durability)). On later steps the transform reconstructs each `execute` from its stored closure variables instead of re-running the resolver, which is why it has to be inline.
+Write `execute` as an inline function expression, arrow, or method shorthand placed directly as the property value. The bundler transform does not detect `execute: myFn` or `execute: makeFn()`, so those tools work on the first step but do not survive replay (re-running a step after a crash or resume; see [Execution model & durability](https://linnoff88-dev.github.io/arckhe-eve/)). On later steps the transform reconstructs each `execute` from its stored closure variables instead of re-running the resolver, which is why it has to be inline.
 
 ### Naming
 
@@ -79,7 +79,7 @@ A dynamic tool or skill whose name matches an **authored** one **overrides** it 
 When a stream event fires, three things happen in order.
 
 1. The channel adapter handler runs and the event is written to the durable stream.
-2. Stream-event [hooks](./hooks) fire.
+2. Stream-event [hooks](https://linnoff88-dev.github.io/arckhe-eve/) fire.
 3. Dynamic tool resolvers subscribed to that event run and update the tool set.
 
 The tool loop reads the current set right before each model call, so a mid-turn update is visible on the next call.
@@ -116,7 +116,7 @@ Resolvers across files run concurrently.
 
 ## Dynamic skills
 
-A dynamic skills file resolves which [skill](../skills) a caller can load, keyed on the principal. It resolves on `session.started` and `turn.started` only (`step.started` is reserved for dynamic tools). Read `ctx.session.auth` or channel metadata and return a `defineSkill(...)` (named after the file slug) or `null`:
+A dynamic skills file resolves which [skill](https://linnoff88-dev.github.io/arckhe-eve/) a caller can load, keyed on the principal. It resolves on `session.started` and `turn.started` only (`step.started` is reserved for dynamic tools). Read `ctx.session.auth` or channel metadata and return a `defineSkill(...)` (named after the file slug) or `null`:
 
 ```ts title="agent/skills/team_playbook.ts"
 import { defineDynamic, defineSkill } from "arckhe-eve/skills";
@@ -161,6 +161,6 @@ Both resolve before the prompt is assembled, so the model sees the right instruc
 ## What to read next
 
 - The static tool basics this builds on → [Tools](../tools)
-- The built-in tools and how to override them → [Default harness](../concepts/default-harness)
-- Authenticate a tool or connection to an external service → [Auth & route protection](./auth-and-route-protection)
-- Durable per-session memory for resolvers to read → [State](./state)
+- The built-in tools and how to override them → [Default harness](https://linnoff88-dev.github.io/arckhe-eve/)
+- Authenticate a tool or connection to an external service → [Auth & route protection](https://linnoff88-dev.github.io/arckhe-eve/)
+- Durable per-session memory for resolvers to read → [State](https://linnoff88-dev.github.io/arckhe-eve/)

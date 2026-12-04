@@ -78,7 +78,7 @@ await cancel({ continuationToken: threadId, turnId });
 ```
 
 The continuation-addressed cancellation helper is specified separately in
-[Turn cancellation for custom channel routes](./turn-cancellation-channel-ops.md).
+[Turn cancellation for custom channel routes](https://linnoff88-dev.github.io/arckhe-eve/).
 
 ### Other channel surfaces
 

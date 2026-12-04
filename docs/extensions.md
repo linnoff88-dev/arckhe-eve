@@ -174,7 +174,7 @@ Overrides only work here — the `<namespace>__` prefix is reserved, so an agent
 
 ### Typed tool results
 
-A consuming agent can narrow a mounted extension's tool result in a hook: import the tool from the extension's `./tools` export and pass it to [`toolResultFrom`](/guides/hooks#narrowing-tool-results). It matches the namespaced result (`crm__search`) because identity keys off the tool definition, not its name.
+A consuming agent can narrow a mounted extension's tool result in a hook: import the tool from the extension's `./tools` export and pass it to [`toolResultFrom`](/). It matches the namespaced result (`crm__search`) because identity keys off the tool definition, not its name.
 
 ```ts title="agent/hooks/narrow-crm.ts"
 import { defineHook } from "arckhe-eve/hooks";

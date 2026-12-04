@@ -51,7 +51,7 @@ Each `tools.analyst(...)` call dispatches a child subagent, so the parent stream
 
 ## What a workflow can orchestrate
 
-A workflow reaches only this agent's own agents: the built-in `agent` (a copy of itself), declared [subagents](../subagents), and [remote agents](./remote-agents). That is the whole list. No files, network, shell, skills, or connections. A workflow is a coordination layer over subagents, not a place to do other work. Each call can still request structured output via `outputSchema`, exactly like a direct subagent delegation.
+A workflow reaches only this agent's own agents: the built-in `agent` (a copy of itself), declared [subagents](https://linnoff88-dev.github.io/arckhe-eve/), and [remote agents](https://linnoff88-dev.github.io/arckhe-eve/). That is the whole list. No files, network, shell, skills, or connections. A workflow is a coordination layer over subagents, not a place to do other work. Each call can still request structured output via `outputSchema`, exactly like a direct subagent delegation.
 
 ## Caps on workflow-spawned subagents
 
@@ -65,7 +65,7 @@ import { experimental_workflow } from "arckhe-eve/tools";
 export default experimental_workflow({ maxSubagents: 4 });
 ```
 
-**Root-only orchestration.** Only the root session receives `Workflow`. Children started by a workflow receive neither `Workflow` nor the built-in `agent`, so Workflow programs cannot recurse. A declared child can still call subagents defined in its own directory (see [Subagents](../subagents)).
+**Root-only orchestration.** Only the root session receives `Workflow`. Children started by a workflow receive neither `Workflow` nor the built-in `agent`, so Workflow programs cannot recurse. A declared child can still call subagents defined in its own directory (see [Subagents](https://linnoff88-dev.github.io/arckhe-eve/)).
 
 ## Where the JavaScript runs
 
@@ -75,12 +75,12 @@ That is an allowlist, not a denylist. The sandbox cannot read files, open a sock
 
 ## Durability, approvals, and observability
 
-- **Durable.** The whole orchestration counts as one step. Subagents dispatched together run concurrently, and if a run parks (suspends durably without holding compute; see [Execution model & durability](../concepts/execution-model-and-durability)) on a long-running or human-gated child, it resumes where it left off after a restart.
+- **Durable.** The whole orchestration counts as one step. Subagents dispatched together run concurrently, and if a run parks (suspends durably without holding compute; see [Execution model & durability](https://linnoff88-dev.github.io/arckhe-eve/)) on a long-running or human-gated child, it resumes where it left off after a restart.
 - **Approval-safe.** A subagent that needs human approval (HITL, human-in-the-loop) mid-run surfaces its request to the user, and the workflow picks back up once that is answered, same as direct delegation.
 - **Observable.** Every orchestrated subagent emits the usual `subagent.called` / `subagent.completed` events on the parent stream and gets its own child session and stream. The telemetry matches direct delegation, so existing dashboards and cost attribution keep working.
 
 ## What to read next
 
-- Declare the subagents a workflow orchestrates → [Subagents](../subagents)
-- Call another deployment as one of those agents → [Remote agents](./remote-agents)
-- The `agent/tools/` opt-in mechanism → [Default harness](../concepts/default-harness)
+- Declare the subagents a workflow orchestrates → [Subagents](https://linnoff88-dev.github.io/arckhe-eve/)
+- Call another deployment as one of those agents → [Remote agents](https://linnoff88-dev.github.io/arckhe-eve/)
+- The `agent/tools/` opt-in mechanism → [Default harness](https://linnoff88-dev.github.io/arckhe-eve/)

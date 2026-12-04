@@ -20,7 +20,7 @@ commits need both.
 
 ## Prerequisites
 
-- **Node.js 24+** — see [`.nvmrc`](./.nvmrc) (`nvm use` or `fnm use`)
+- **Node.js 24+** — see [`.nvmrc`](https://linnoff88-dev.github.io/arckhe-eve/) (`nvm use` or `fnm use`)
 - **pnpm** — the version pinned in [`package.json`](./package.json) (`corepack enable` handles this automatically)
 
 ## Getting started
@@ -35,7 +35,7 @@ pnpm build
 The repo is a pnpm workspace orchestrated with [Turborepo](https://turborepo.com):
 
 - [`packages/eve`](./packages/eve) — the framework and `eve` CLI
-- [`packages/eve-scaffold`](./packages/eve-scaffold) / [`packages/eve-catalog`](./packages/eve-catalog) — internal (unpublished) scaffolding libraries
+- [`packages/eve-scaffold`](https://linnoff88-dev.github.io/arckhe-eve/) / [`packages/eve-catalog`](./packages/eve-catalog) — internal (unpublished) scaffolding libraries
 - [`apps/fixtures`](./apps/fixtures) — shared agent fixtures used by e2e tests, TUI smoke tests, local dev, and bundle analysis
 - [`apps/frameworks`](./apps/frameworks) — framework integration apps for Next.js, Nuxt, and SvelteKit
 - [`apps/templates`](./apps/templates) — source apps for generated templates

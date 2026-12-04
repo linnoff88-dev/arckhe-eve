@@ -13,7 +13,7 @@ eve runs the same way locally, on Vercel, and on a long-running Node host, so ta
 eve build
 ```
 
-When `VERCEL` is set (every hosted Vercel build sets it), `eve build` writes the [Vercel Build Output](https://vercel.com/docs/build-output-api) bundle under `.vercel/output`. A plain local `eve build` skips that bundle. Either way you get eve's compiled framework artifacts under `.arckhe-eve/`, including the discovery manifest, compiled manifest, diagnostics, and module map. Open those to see which authored surface a deployment will load. For the artifact guide and what to do when `eve build` fails, see [Observability](./instrumentation).
+When `VERCEL` is set (every hosted Vercel build sets it), `eve build` writes the [Vercel Build Output](https://vercel.com/docs/build-output-api) bundle under `.vercel/output`. A plain local `eve build` skips that bundle. Either way you get eve's compiled framework artifacts under `.arckhe-eve/`, including the discovery manifest, compiled manifest, diagnostics, and module map. Open those to see which authored surface a deployment will load. For the artifact guide and what to do when `eve build` fails, see [Observability](https://linnoff88-dev.github.io/arckhe-eve/).
 
 ### How portability works
 
@@ -43,7 +43,7 @@ The world package should read credentials and host-specific options from runtime
 Set these in your deployment environment or secret manager, never in source or compiled artifacts:
 
 - **A model credential.** The lowest-setup Vercel option is the Vercel AI Gateway. Link a Vercel project, and gateway model ids like `anthropic/claude-opus-4.8` authenticate through Vercel OIDC, with no provider keys to manage. Outside Vercel, either set `AI_GATEWAY_API_KEY` for gateway-routed models or configure a direct provider model with an [AI SDK provider package](https://ai-sdk.dev/docs/foundations/providers-and-models) and set that provider's key, for example `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`.
-- **Route-auth secrets**, for example `ROUTE_AUTH_BASIC_PASSWORD` and any JWT/OIDC signing keys referenced by your channel's `auth` (see [Auth and route protection](./auth-and-route-protection)).
+- **Route-auth secrets**, for example `ROUTE_AUTH_BASIC_PASSWORD` and any JWT/OIDC signing keys referenced by your channel's `auth` (see [Auth and route protection](https://linnoff88-dev.github.io/arckhe-eve/)).
 
 Route-auth secrets are never serialized into the compiled discovery or module-map artifacts. The runtime re-materializes them from the authored channel definition instead. If your deployment sits behind Vercel preview protection and you want to drive it with `eve dev`, set `VERCEL_AUTOMATION_BYPASS_SECRET` locally before launching.
 
@@ -82,7 +82,7 @@ With that shape, the model call goes directly to Anthropic and the runtime reads
 
 ## 4. Sandbox backend
 
-On Vercel, the [sandbox](../sandbox) runs on hosted [Vercel Sandbox](https://vercel.com/docs/sandbox) infrastructure. Attach the backend on the sandbox definition:
+On Vercel, the [sandbox](https://linnoff88-dev.github.io/arckhe-eve/) runs on hosted [Vercel Sandbox](https://vercel.com/docs/sandbox) infrastructure. Attach the backend on the sandbox definition:
 
 ```ts title="agent/sandbox/sandbox.ts"
 import { defineSandbox } from "arckhe-eve/sandbox";
@@ -113,7 +113,7 @@ Local builds must be linked to a Vercel project with credentials that can provis
 
 ## 6. Auth
 
-Swap any scaffolded `placeholderAuth()` for your real policy before the first production browser request hits the app. Both the framework default and the placeholder reject production browser traffic, so an unconfigured app fails closed rather than serving open routes. The production policy can be a shipped helper (`httpBasic()`, `jwtHmac()`, `jwtEcdsa()`, `oidc()`, `vercelOidc()`) or a custom `AuthFn` that validates your own sessions, API keys, or identity provider. See [Auth and route protection](./auth-and-route-protection) for the ordered auth walk and the fail-closed guarantee.
+Swap any scaffolded `placeholderAuth()` for your real policy before the first production browser request hits the app. Both the framework default and the placeholder reject production browser traffic, so an unconfigured app fails closed rather than serving open routes. The production policy can be a shipped helper (`httpBasic()`, `jwtHmac()`, `jwtEcdsa()`, `oidc()`, `vercelOidc()`) or a custom `AuthFn` that validates your own sessions, API keys, or identity provider. See [Auth and route protection](https://linnoff88-dev.github.io/arckhe-eve/) for the ordered auth walk and the fail-closed guarantee.
 
 If you self-deploy outside Vercel, do not rely on `vercelOidc()` as the only production authenticator. Use your own route policy, such as Basic auth, JWT/OIDC verification for your identity provider, or a custom verifier.
 
@@ -187,11 +187,11 @@ Once the agent is deployed, the platform auto-detects `eve` as the framework and
 
 > The Agent Runs tab is currently gated. Your Vercel team needs the feature enabled before it appears. If you don't see it, reach out to your Vercel contact to get your team enabled.
 
-Agent Runs is separate from the OpenTelemetry exporters configured in [Observability](./instrumentation). Those still work and are the recommended path if you want spans in Braintrust, Datadog, or another third-party backend.
+Agent Runs is separate from the OpenTelemetry exporters configured in [Observability](https://linnoff88-dev.github.io/arckhe-eve/). Those still work and are the recommended path if you want spans in Braintrust, Datadog, or another third-party backend.
 
 ## How eve sits behind a host framework
 
-You can deploy an eve app on its own, or mount it inside a host web framework that owns the rest of the site (marketing pages, a dashboard, other API routes). The host keeps its own routing and serves eve's routes through the framework integration. Either way, the agent surface and HTTP contract are identical. For mounting eve in Next.js (`withEve`) and the other supported frameworks, see [Frontend](./frontend/nextjs).
+You can deploy an eve app on its own, or mount it inside a host web framework that owns the rest of the site (marketing pages, a dashboard, other API routes). The host keeps its own routing and serves eve's routes through the framework integration. Either way, the agent surface and HTTP contract are identical. For mounting eve in Next.js (`withEve`) and the other supported frameworks, see [Frontend](https://linnoff88-dev.github.io/arckhe-eve/).
 
 ## Checklist
 
@@ -205,6 +205,6 @@ You can deploy an eve app on its own, or mount it inside a host web framework th
 
 ## What to read next
 
-- [Auth and route protection](./auth-and-route-protection): secure the routes you deployed
-- [Observability](./instrumentation): tracing, run tags, and common failures
-- [Sandbox](../sandbox): backends, lifecycle, and credential brokering
+- [Auth and route protection](https://linnoff88-dev.github.io/arckhe-eve/): secure the routes you deployed
+- [Observability](https://linnoff88-dev.github.io/arckhe-eve/): tracing, run tags, and common failures
+- [Sandbox](https://linnoff88-dev.github.io/arckhe-eve/): backends, lifecycle, and credential brokering

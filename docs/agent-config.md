@@ -66,7 +66,7 @@ export default defineAgent({
 ```
 
 Handlers receive the shared [dynamic resolver
-context](./guides/dynamic-capabilities) (`ctx.session`, `ctx.channel`,
+context](https://linnoff88-dev.github.io/arckhe-eve/) (`ctx.session`, `ctx.channel`,
 `ctx.messages`) and return a gateway model id, an AI SDK `LanguageModel`, a
 selection object, or `null` to leave the scope unset.
 
@@ -117,7 +117,7 @@ export default defineAgent({
 });
 ```
 
-See [Default harness](./concepts/default-harness#compaction) for how the loop applies it.
+See [Default harness](https://linnoff88-dev.github.io/arckhe-eve/) for how the loop applies it.
 
 ## Runtime limits
 
@@ -201,7 +201,7 @@ installed package must stay external in hosted output, list it in
 
 ## Other defineAgent fields
 
-`defineAgent` takes a few more fields, all optional. For the exported types, see the [TypeScript API](./reference/typescript-api).
+`defineAgent` takes a few more fields, all optional. For the exported types, see the [TypeScript API](https://linnoff88-dev.github.io/arckhe-eve/).
 
 | Field          | Type                                    | Default          | Description                                                                                                                                                                                                                                                                |
 | -------------- | --------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -220,14 +220,14 @@ During `eve dev`, ordinary dependencies are bundled into each retained runtime g
 
 | Concern                       | Lives in                                                                         |
 | ----------------------------- | -------------------------------------------------------------------------------- |
-| Instructions prompt           | `agent/instructions.md`, [Instructions](./instructions)                          |
+| Instructions prompt           | `agent/instructions.md`, [Instructions](https://linnoff88-dev.github.io/arckhe-eve/)                          |
 | Per-tool approval (HITL)      | `agent/tools/*.ts`, [Tools](./tools)                                             |
-| Inbound auth & network policy | the channel layer, [Auth & route protection](./guides/auth-and-route-protection) |
-| Sandbox / workspace           | `agent/sandbox/`, [Sandbox](./sandbox)                                           |
-| Telemetry & debugging         | `agent/instrumentation.ts`, [Instrumentation](./guides/instrumentation)          |
+| Inbound auth & network policy | the channel layer, [Auth & route protection](https://linnoff88-dev.github.io/arckhe-eve/) |
+| Sandbox / workspace           | `agent/sandbox/`, [Sandbox](https://linnoff88-dev.github.io/arckhe-eve/)                                           |
+| Telemetry & debugging         | `agent/instrumentation.ts`, [Instrumentation](https://linnoff88-dev.github.io/arckhe-eve/)          |
 
 ## What to read next
 
-- [Default harness](./concepts/default-harness) for the loop and built-in tools this config drives
-- [TypeScript API](./reference/typescript-api) for every `defineAgent` field and type
-- [Subagents](./subagents) for the `description` requirement and child-agent config
+- [Default harness](https://linnoff88-dev.github.io/arckhe-eve/) for the loop and built-in tools this config drives
+- [TypeScript API](https://linnoff88-dev.github.io/arckhe-eve/) for every `defineAgent` field and type
+- [Subagents](https://linnoff88-dev.github.io/arckhe-eve/) for the `description` requirement and child-agent config

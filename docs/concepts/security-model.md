@@ -46,7 +46,7 @@ eve stores durable session and workflow state needed to resume conversations, st
 
 ## Credential brokering
 
-Credential brokering gives the model _authenticated_ network access from inside the sandbox, like a `git clone` of a private repo or an authenticated `curl`, when there's no [tool](../tools) or [connection](../connections) to route it through. On the Vercel Sandbox backend, auth headers get injected at the sandbox's network firewall for matching domains. The secret stays in the app runtime; the sandbox process only ever sees the response. See [Vercel Sandbox Credential Brokering](https://vercel.com/docs/sandbox/concepts/firewall#credentials-brokering) for the platform mechanism, and [Sandbox](../sandbox) for the eve policy API.
+Credential brokering gives the model _authenticated_ network access from inside the sandbox, like a `git clone` of a private repo or an authenticated `curl`, when there's no [tool](../tools) or [connection](../connections) to route it through. On the Vercel Sandbox backend, auth headers get injected at the sandbox's network firewall for matching domains. The secret stays in the app runtime; the sandbox process only ever sees the response. See [Vercel Sandbox Credential Brokering](https://vercel.com/docs/sandbox/concepts/firewall#credentials-brokering) for the platform mechanism, and [Sandbox](https://linnoff88-dev.github.io/arckhe-eve/) for the eve policy API.
 
 ## Connection credentials
 
@@ -54,7 +54,7 @@ Credential brokering gives the model _authenticated_ network access from inside 
 
 ## Channel verification
 
-A [channel](../channels/overview) is your agent's front door, so authenticating inbound traffic is its job. The built-in platform channels follow two rules, and so must any channel you write yourself:
+A [channel](https://linnoff88-dev.github.io/arckhe-eve/) is your agent's front door, so authenticating inbound traffic is its job. The built-in platform channels follow two rules, and so must any channel you write yourself:
 
 - **Verify signatures in constant time.** Platform channels (Slack, GitHub,
   Telegram, Twilio) verify the platform's HMAC signature over the raw request body
@@ -70,11 +70,11 @@ A custom channel that accepts dashboard-style webhooks should follow the same sh
 
 ## Authored markdown is data
 
-[Skill](../skills) and [schedule](../schedules) files are markdown with YAML frontmatter, and eve treats that frontmatter strictly as data. The code-capable engines (`---js` / `---javascript`, which would `eval()` the frontmatter body the moment the file is parsed) are disabled, so such a fence throws rather than running. Frontmatter has to parse to a plain YAML object.
+[Skill](https://linnoff88-dev.github.io/arckhe-eve/) and [schedule](https://linnoff88-dev.github.io/arckhe-eve/) files are markdown with YAML frontmatter, and eve treats that frontmatter strictly as data. The code-capable engines (`---js` / `---javascript`, which would `eval()` the frontmatter body the moment the file is parsed) are disabled, so such a fence throws rather than running. Frontmatter has to parse to a plain YAML object.
 
 ## Auth fails closed
 
-Routes reject unauthenticated traffic by default. If no `AuthFn` in the walk accepts the request, it gets a `401`, and admitting anonymous callers takes an explicit `none()`. The scaffold's `placeholderAuth()` keeps a half-configured app closed in production until you replace it. See [Auth & route protection](../guides/auth-and-route-protection) for the full walk and verifiers.
+Routes reject unauthenticated traffic by default. If no `AuthFn` in the walk accepts the request, it gets a `401`, and admitting anonymous callers takes an explicit `none()`. The scaffold's `placeholderAuth()` keeps a half-configured app closed in production until you replace it. See [Auth & route protection](https://linnoff88-dev.github.io/arckhe-eve/) for the full walk and verifiers.
 
 ## Pre-production checklist
 
@@ -97,7 +97,7 @@ Before exposing an agent to real traffic:
 
 ## What to read next
 
-- [Auth & route protection](../guides/auth-and-route-protection): the full auth walk and verifier helpers
-- [Sandbox](../sandbox): backends, network policy, and brokering config
-- [Execution model and durability](./execution-model-and-durability): how durable sessions run
+- [Auth & route protection](https://linnoff88-dev.github.io/arckhe-eve/): the full auth walk and verifier helpers
+- [Sandbox](https://linnoff88-dev.github.io/arckhe-eve/): backends, network policy, and brokering config
+- [Execution model and durability](https://linnoff88-dev.github.io/arckhe-eve/): how durable sessions run
 - [Connections](../connections): static-token and OAuth connections

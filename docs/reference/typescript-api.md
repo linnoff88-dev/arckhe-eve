@@ -32,31 +32,31 @@ export default defineTool({
 
 | Helper                                                | Import from                                   | Authored at                          | Guide                                                  |
 | ----------------------------------------------------- | --------------------------------------------- | ------------------------------------ | ------------------------------------------------------ |
-| `defineAgent`                                         | `eve`                                         | `agent/agent.ts`                     | [agent.ts](../agent-config)                            |
+| `defineAgent`                                         | `eve`                                         | `agent/agent.ts`                     | [agent.ts](https://linnoff88-dev.github.io/arckhe-eve/)                            |
 | `defineTool`                                          | `arckhe-eve/tools`                                   | `agent/tools/<name>.ts`              | [Tools](../tools)                                      |
-| `defineDynamic`                                       | `arckhe-eve/tools`, `arckhe-eve/skills`, `arckhe-eve/instructions` | `agent/{tools,skills,instructions}/` | [Dynamic capabilities](../guides/dynamic-capabilities) |
-| `defineMcpClientConnection`                           | `arckhe-eve/connections`                             | `agent/connections/<name>.ts`        | [MCP connections](../connections/mcp)                  |
-| `defineOpenAPIConnection`                             | `arckhe-eve/connections`                             | `agent/connections/<name>.ts`        | [OpenAPI connections](../connections/openapi)          |
-| `defineChannel`                                       | `arckhe-eve/channels`                                | `agent/channels/<name>.ts`           | [Custom channels](../channels/custom)                  |
-| `eveChannel`, `slackChannel`, and the other platforms | `arckhe-eve/channels/<platform>`                     | `agent/channels/<platform>.ts`       | [Channels](../channels/overview)                       |
-| `defineSkill`                                         | `arckhe-eve/skills`                                  | `agent/skills/<name>.ts`             | [Skills](../skills)                                    |
-| `defineInstructions`                                  | `arckhe-eve/instructions`                            | `agent/instructions.ts`              | [Instructions](../instructions)                        |
-| `defineHook`                                          | `arckhe-eve/hooks`                                   | `agent/hooks/<slug>.ts`              | [Hooks](../guides/hooks)                               |
-| `defineSchedule`                                      | `arckhe-eve/schedules`                               | `agent/schedules/<name>.ts`          | [Schedules](../schedules)                              |
-| `defineState`                                         | `arckhe-eve/context`                                 | tools, hooks, lifecycle              | [Session context](../guides/session-context)           |
-| `defineSandbox`                                       | `arckhe-eve/sandbox`                                 | `agent/sandbox.ts`                   | [Sandbox](../sandbox)                                  |
-| `defineInstrumentation`                               | `arckhe-eve/instrumentation`                         | `agent/instrumentation.ts`           | [instrumentation.ts](../guides/instrumentation)        |
-| `defineRemoteAgent`                                   | `eve`                                         | `agent/subagents/<id>/agent.ts`      | [Remote agents](../guides/remote-agents)               |
-| `defineEval`                                          | `arckhe-eve/evals`                                   | `evals/*.eval.ts`                    | [Evals](../evals/overview)                             |
-| `defineEvalConfig`                                    | `arckhe-eve/evals`                                   | `evals/evals.config.ts`              | [Evals](../evals/overview)                             |
-| `mockModel`                                           | `arckhe-eve/evals`                                   | Deterministic fixture agent models   | [Evals](../evals/overview)                             |
-| `useEveAgent`                                         | `arckhe-eve/react`, `arckhe-eve/vue`, `arckhe-eve/svelte`          | frontend                             | [Frontend](../guides/frontend/overview)                |
+| `defineDynamic`                                       | `arckhe-eve/tools`, `arckhe-eve/skills`, `arckhe-eve/instructions` | `agent/{tools,skills,instructions}/` | [Dynamic capabilities](https://linnoff88-dev.github.io/arckhe-eve/) |
+| `defineMcpClientConnection`                           | `arckhe-eve/connections`                             | `agent/connections/<name>.ts`        | [MCP connections](https://linnoff88-dev.github.io/arckhe-eve/)                  |
+| `defineOpenAPIConnection`                             | `arckhe-eve/connections`                             | `agent/connections/<name>.ts`        | [OpenAPI connections](https://linnoff88-dev.github.io/arckhe-eve/)          |
+| `defineChannel`                                       | `arckhe-eve/channels`                                | `agent/channels/<name>.ts`           | [Custom channels](https://linnoff88-dev.github.io/arckhe-eve/)                  |
+| `eveChannel`, `slackChannel`, and the other platforms | `arckhe-eve/channels/<platform>`                     | `agent/channels/<platform>.ts`       | [Channels](https://linnoff88-dev.github.io/arckhe-eve/)                       |
+| `defineSkill`                                         | `arckhe-eve/skills`                                  | `agent/skills/<name>.ts`             | [Skills](https://linnoff88-dev.github.io/arckhe-eve/)                                    |
+| `defineInstructions`                                  | `arckhe-eve/instructions`                            | `agent/instructions.ts`              | [Instructions](https://linnoff88-dev.github.io/arckhe-eve/)                        |
+| `defineHook`                                          | `arckhe-eve/hooks`                                   | `agent/hooks/<slug>.ts`              | [Hooks](https://linnoff88-dev.github.io/arckhe-eve/)                               |
+| `defineSchedule`                                      | `arckhe-eve/schedules`                               | `agent/schedules/<name>.ts`          | [Schedules](https://linnoff88-dev.github.io/arckhe-eve/)                              |
+| `defineState`                                         | `arckhe-eve/context`                                 | tools, hooks, lifecycle              | [Session context](https://linnoff88-dev.github.io/arckhe-eve/)           |
+| `defineSandbox`                                       | `arckhe-eve/sandbox`                                 | `agent/sandbox.ts`                   | [Sandbox](https://linnoff88-dev.github.io/arckhe-eve/)                                  |
+| `defineInstrumentation`                               | `arckhe-eve/instrumentation`                         | `agent/instrumentation.ts`           | [instrumentation.ts](https://linnoff88-dev.github.io/arckhe-eve/)        |
+| `defineRemoteAgent`                                   | `eve`                                         | `agent/subagents/<id>/agent.ts`      | [Remote agents](https://linnoff88-dev.github.io/arckhe-eve/)               |
+| `defineEval`                                          | `arckhe-eve/evals`                                   | `evals/*.eval.ts`                    | [Evals](https://linnoff88-dev.github.io/arckhe-eve/)                             |
+| `defineEvalConfig`                                    | `arckhe-eve/evals`                                   | `evals/evals.config.ts`              | [Evals](https://linnoff88-dev.github.io/arckhe-eve/)                             |
+| `mockModel`                                           | `arckhe-eve/evals`                                   | Deterministic fixture agent models   | [Evals](https://linnoff88-dev.github.io/arckhe-eve/)                             |
+| `useEveAgent`                                         | `arckhe-eve/react`, `arckhe-eve/vue`, `arckhe-eve/svelte`          | frontend                             | [Frontend](https://linnoff88-dev.github.io/arckhe-eve/)                |
 
-A few non-`define*` helpers round out the set: `disableTool` and `experimental_workflow` from `arckhe-eve/tools` (see [Default harness](../concepts/default-harness)), the route verbs `GET`/`POST`/`PUT`/`PATCH`/`DELETE`/`WS` from `arckhe-eve/channels`, the approval policies `always`/`once`/`never` from `arckhe-eve/tools/approval`, and the channel auth helpers `localDev`/`vercelOidc`/`placeholderAuth` from `arckhe-eve/channels/auth`. To wrap a built-in tool, import its default value from `arckhe-eve/tools/defaults` (`bash`, `readFile`, `writeFile`, `glob`, `grep`, `webFetch`, `webSearch`, `todo`, `loadSkill`). `AgentReasoningDefinition` is exported from `eve` for the top-level `defineAgent({ reasoning })` setting. `AgentLimitsDefinition` is exported for `defineAgent({ limits })`. `AgentWorkflowDefinition` and `AgentWorkflowWorldDefinition` are exported from `eve` for the `defineAgent({ experimental: { workflow } })` config shape. `ExperimentalWorkflowToolInput` is exported from `arckhe-eve/tools` for the `experimental_workflow(...)` config shape.
+A few non-`define*` helpers round out the set: `disableTool` and `experimental_workflow` from `arckhe-eve/tools` (see [Default harness](https://linnoff88-dev.github.io/arckhe-eve/)), the route verbs `GET`/`POST`/`PUT`/`PATCH`/`DELETE`/`WS` from `arckhe-eve/channels`, the approval policies `always`/`once`/`never` from `arckhe-eve/tools/approval`, and the channel auth helpers `localDev`/`vercelOidc`/`placeholderAuth` from `arckhe-eve/channels/auth`. To wrap a built-in tool, import its default value from `arckhe-eve/tools/defaults` (`bash`, `readFile`, `writeFile`, `glob`, `grep`, `webFetch`, `webSearch`, `todo`, `loadSkill`). `AgentReasoningDefinition` is exported from `eve` for the top-level `defineAgent({ reasoning })` setting. `AgentLimitsDefinition` is exported for `defineAgent({ limits })`. `AgentWorkflowDefinition` and `AgentWorkflowWorldDefinition` are exported from `eve` for the `defineAgent({ experimental: { workflow } })` config shape. `ExperimentalWorkflowToolInput` is exported from `arckhe-eve/tools` for the `experimental_workflow(...)` config shape.
 
 ## Runtime context (`ctx`)
 
-`ctx` is passed to your tool `execute`, hook handlers, channel event handlers, and connection auth/header resolvers. It is live only while authored code is running, so reaching for it at module top level throws. See [Session context](../guides/session-context) for the full model.
+`ctx` is passed to your tool `execute`, hook handlers, channel event handlers, and connection auth/header resolvers. It is live only while authored code is running, so reaching for it at module top level throws. See [Session context](https://linnoff88-dev.github.io/arckhe-eve/) for the full model.
 
 | Member                      | Use                                                                          |
 | --------------------------- | ---------------------------------------------------------------------------- |
@@ -93,7 +93,7 @@ A few non-`define*` helpers round out the set: `disableTool` and `experimental_w
 | `arckhe-eve/evals/loaders`                                         | `loadJson`, `loadYaml`                                                |
 | `arckhe-eve/react`, `arckhe-eve/vue`, `arckhe-eve/svelte`                        | `useEveAgent`                                                         |
 | `arckhe-eve/next`, `arckhe-eve/nuxt`, `arckhe-eve/sveltekit`                     | framework bundler plugins                                             |
-| [`arckhe-eve/client`](../guides/client/overview)                   | `Client`, `ClientSession`                                             |
+| [`arckhe-eve/client`](https://linnoff88-dev.github.io/arckhe-eve/)                   | `Client`, `ClientSession`                                             |
 
 Exported types ship from the same entrypoint as the helper they describe (for example `ToolDefinition` and `ToolContext` from `arckhe-eve/tools`). For the exhaustive list, read `packages/arckhe-eve/src/public/index.ts`.
 
@@ -115,6 +115,6 @@ Pass another bare OpenAI model slug to override the default. The helper reads cr
 
 ## What to read next
 
-- [`agent.ts`](../agent-config): the agent config these helpers configure
+- [`agent.ts`](https://linnoff88-dev.github.io/arckhe-eve/): the agent config these helpers configure
 - [Tools](../tools): `defineTool`, the most-used helper
-- [Project layout](./project-layout): where each define\* lives on disk
+- [Project layout](https://linnoff88-dev.github.io/arckhe-eve/): where each define\* lives on disk

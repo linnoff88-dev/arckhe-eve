@@ -54,23 +54,23 @@ remaining uncertainty.
 
 Packaged skills are useful when you also want sibling files such as `references/`, `assets/`, or `scripts/` under the same skill directory. Those files are available under the runtime skill root, normally `$HOME/.agents/skills/<skill>/`. Relative references inside a `SKILL.md` resolve from that specific skill directory, so `references/checklist.md` means `$HOME/.agents/skills/<skill>/references/checklist.md` unless eve has fallen back to `/workspace/skills/<skill>/`.
 
-See [Skills](../skills) for the full authoring model and install notes.
+See [Skills](https://linnoff88-dev.github.io/arckhe-eve/) for the full authoring model and install notes.
 
 ## Put runtime files in the workspace, not the prompt
 
 eve does not inline the entire authored surface into the prompt. Instead, it gives the model a shallow workspace hint, a separate skill-root hint, and runtime tools to inspect deeper when needed. Skill package files are outside `/workspace` in the normal case, and the model inspects them with the shared `bash` tool, which keeps prompts smaller and makes file and command work explicit.
 
-See [Sandbox](../sandbox) for the workspace and sandbox model.
+See [Sandbox](https://linnoff88-dev.github.io/arckhe-eve/) for the workspace and sandbox model.
 
 ## Delegate to a specialist with a subagent
 
 If a task deserves its own prompt and tool surface, use a local subagent instead of overloading the root agent. Subagents are a context-control lever too. They get their own `instructions.md`, tools, and sandbox, and they run inside their own delegated context instead of extending the root agent inline.
 
-See [Subagents](../subagents).
+See [Subagents](https://linnoff88-dev.github.io/arckhe-eve/).
 
 ## Dynamic context with `defineDynamic`
 
-The levers above are static, authored once and the same on every session. When the right context depends on who is calling (their team, tenant, plan, or feature flags), resolve it at runtime instead. `defineDynamic` in `agent/instructions/` returns the per-session system prompt, and `defineDynamic` in `agent/skills/` returns the set of skills a caller can load. Both read `ctx.session.auth` or channel metadata, so a caller on the billing team gets the billing instructions and playbook while no one else sees them. See [Dynamic capabilities](../guides/dynamic-capabilities) for the resolver API and when each event fires.
+The levers above are static, authored once and the same on every session. When the right context depends on who is calling (their team, tenant, plan, or feature flags), resolve it at runtime instead. `defineDynamic` in `agent/instructions/` returns the per-session system prompt, and `defineDynamic` in `agent/skills/` returns the set of skills a caller can load. Both read `ctx.session.auth` or channel metadata, so a caller on the billing team gets the billing instructions and playbook while no one else sees them. See [Dynamic capabilities](https://linnoff88-dev.github.io/arckhe-eve/) for the resolver API and when each event fires.
 
 ## Recommended context layout
 
@@ -86,7 +86,7 @@ Pick the lever by what the context is for:
 ## What to read next
 
 - [Tools](../tools): expose typed integrations the model can call.
-- [Skills](../skills): the full authoring model for on-demand procedures.
-- [Subagents](../subagents): delegate to a specialist with its own prompt and tools.
-- [Dynamic capabilities](../guides/dynamic-capabilities): resolve per-session instructions and skills with `defineDynamic`.
-- [Hooks](../guides/hooks): run code on session events to update the channel state that dynamic resolvers read.
+- [Skills](https://linnoff88-dev.github.io/arckhe-eve/): the full authoring model for on-demand procedures.
+- [Subagents](https://linnoff88-dev.github.io/arckhe-eve/): delegate to a specialist with its own prompt and tools.
+- [Dynamic capabilities](https://linnoff88-dev.github.io/arckhe-eve/): resolve per-session instructions and skills with `defineDynamic`.
+- [Hooks](https://linnoff88-dev.github.io/arckhe-eve/): run code on session events to update the channel state that dynamic resolvers read.

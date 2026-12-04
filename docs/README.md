@@ -33,7 +33,7 @@ Casing convention:
 
 Read in this order:
 
-1. [Introduction](./introduction.md)
+1. [Introduction](https://linnoff88-dev.github.io/arckhe-eve/)
 2. [Getting Started](./getting-started.mdx)
 3. [Project Layout](./reference/project-layout.md)
 4. [`agent.ts`](./agent-config.md)
@@ -46,12 +46,12 @@ Read in this order:
 11. [Channels](./channels/overview.mdx)
 12. [Session Context](./reference/typescript-api.md)
 13. [Sessions And Streaming](./concepts/sessions-runs-and-streaming.md)
-14. [TypeScript SDK](./clients/typescript-sdk/overview.mdx)
+14. [TypeScript SDK](https://linnoff88-dev.github.io/arckhe-eve/)
 15. [Subagents](./subagents.mdx)
 16. [Schedules](./schedules.mdx)
 17. [Evals](./evals/overview.mdx)
-18. [Auth And Route Protection](./develop/auth-and-route-protection.md)
-19. [Vercel Deployment](./develop/deployment.md)
+18. [Auth And Route Protection](https://linnoff88-dev.github.io/arckhe-eve/)
+19. [Vercel Deployment](https://linnoff88-dev.github.io/arckhe-eve/)
 20. [CLI, Build, And Debugging](./reference/cli.md)
 
 ## The public mental model
@@ -104,5 +104,5 @@ That is why eve exposes two identifiers:
 
 ## Good companions in this repo
 
-- Weather-focused smoke/dev fixture: [`../../apps/fixtures/weather-fixture`](../../apps/fixtures/weather-fixture)
-- Public API source of truth: [`../../packages/arckhe-eve/src/public/index.ts`](../../packages/arckhe-eve/src/public/index.ts)
+- Weather-focused smoke/dev fixture: [`https://linnoff88-dev.github.io/arckhe-eve/`](https://linnoff88-dev.github.io/arckhe-eve/)
+- Public API source of truth: [`https://linnoff88-dev.github.io/arckhe-eve/`](https://linnoff88-dev.github.io/arckhe-eve/)

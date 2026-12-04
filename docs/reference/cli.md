@@ -47,7 +47,7 @@ After scaffolding, a human terminal usually continues into `eve dev` (or a codin
 
 ## `eve extension`
 
-Commands for reusable [extension](/docs/extensions) packages. An extension declares distinct authoring and distribution roots in `package.json#eve.extension` (for example `"eve": { "extension": { "source": "./extension", "dist": "./dist/extension" } }`).
+Commands for reusable [extension](/docs) packages. An extension declares distinct authoring and distribution roots in `package.json#eve.extension` (for example `"eve": { "extension": { "source": "./extension", "dist": "./dist/extension" } }`).
 
 ### `eve extension init`
 
@@ -65,7 +65,7 @@ Creates a new extension package, installs dependencies, and initializes Git. Pri
 
 Create-only: cannot target an existing project that already has a `package.json`.
 
-See [Extensions](/docs/extensions) for authoring and mount details.
+See [Extensions](/docs) for authoring and mount details.
 
 ### `eve extension build`
 
@@ -210,7 +210,7 @@ Runs all discovered evals when no eval ids are given; ids match exactly or by di
 | `--skip-report`         | flag   | off     | Skip eval-defined reporters (e.g. Braintrust)  |
 | `--verbose`             | flag   | off     | Stream per-eval `t.log` lines to stdout        |
 
-See [Evals](../evals/overview) for authoring evals.
+See [Evals](https://linnoff88-dev.github.io/arckhe-eve/) for authoring evals.
 
 ## `eve channels add`
 
@@ -245,10 +245,10 @@ Lists the user-authored channels in the current project.
 4. `eve build` before shipping.
 5. `eve start` to smoke-test the built output locally.
 
-Related: [Project layout](./project-layout) · [instrumentation.ts](../guides/instrumentation).
+Related: [Project layout](https://linnoff88-dev.github.io/arckhe-eve/) · [instrumentation.ts](https://linnoff88-dev.github.io/arckhe-eve/).
 
 ## What to read next
 
-- [Project layout](./project-layout): what `eve info` discovers
-- [instrumentation.ts](../guides/instrumentation): tracing and the error catalog
-- [Deployment](../guides/deployment): `eve build` and `eve start` in production
+- [Project layout](https://linnoff88-dev.github.io/arckhe-eve/): what `eve info` discovers
+- [instrumentation.ts](https://linnoff88-dev.github.io/arckhe-eve/): tracing and the error catalog
+- [Deployment](https://linnoff88-dev.github.io/arckhe-eve/): `eve build` and `eve start` in production

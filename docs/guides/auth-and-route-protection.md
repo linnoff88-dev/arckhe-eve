@@ -216,7 +216,7 @@ Inside runtime code, `ctx.session.auth` carries the result of the channel's rout
 - A follow-up message updates `auth.current` but leaves `auth.initiator` alone. When a different caller follows up on the same session, `auth.current` tracks the new caller for that turn while `auth.initiator` stays pinned to whoever started it.
 - Both are `null` only on internal runtime paths (subagents, for instance) that never went through an authored route. HTTP traffic always populates `auth.current`, since the walk either accepts with a `SessionAuthContext` or returns `401`.
 
-Use the principal on `auth.current` (or `auth.initiator`) to scope tools, resolve [dynamic capabilities](./dynamic-capabilities) per principal, or enforce tenant boundaries. There's no second per-session ownership ACL stacked on top of route auth. Access is decided at the HTTP boundary, and the durable session carries the caller snapshot forward into your runtime code.
+Use the principal on `auth.current` (or `auth.initiator`) to scope tools, resolve [dynamic capabilities](https://linnoff88-dev.github.io/arckhe-eve/) per principal, or enforce tenant boundaries. There's no second per-session ownership ACL stacked on top of route auth. Access is decided at the HTTP boundary, and the durable session carries the caller snapshot forward into your runtime code.
 
 Route auth does not enforce session ownership. If multiple users or tenants can reach the same route, you must implement the per-user, per-tenant, or per-session authorization your application requires.
 
@@ -371,6 +371,6 @@ Inline providers derive a stable tool-qualified auth key from Vercel Connect met
 
 ## What to read next
 
-- [Security model](../concepts/security-model): trust boundaries and the pre-production checklist
+- [Security model](https://linnoff88-dev.github.io/arckhe-eve/): trust boundaries and the pre-production checklist
 - [Connections](../connections): connection auth shapes (`connect()` vs static token)
-- [Deployment](./deployment): where route-auth secrets live in production
+- [Deployment](https://linnoff88-dev.github.io/arckhe-eve/): where route-auth secrets live in production

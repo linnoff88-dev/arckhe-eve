@@ -3,7 +3,7 @@ title: "Sessions, Runs & Streaming"
 description: "The session and run contract you touch: continuation tokens, stream handles, the NDJSON event stream, and reconnecting."
 ---
 
-Every eve app speaks the same stable HTTP API to a [durable session](./execution-model-and-durability). This page is the contract you hold: the handles you get back, the events you stream, and how to reconnect.
+Every eve app speaks the same stable HTTP API to a [durable session](https://linnoff88-dev.github.io/arckhe-eve/). This page is the contract you hold: the handles you get back, the events you stream, and how to reconnect.
 
 ## The two handles
 
@@ -14,7 +14,7 @@ Two handles do two jobs, and mixing them up is the most common mistake. One hand
 
 A session has one active continuation at a time: each follow-up uses the current `continuationToken`, and a stale one is rejected.
 
-React, Vue, and Svelte apps reach for [`useEveAgent()`](../guides/frontend/overview) instead of calling these routes by hand. Next.js and Nuxt apps can proxy them to the eve runtime from the same origin.
+React, Vue, and Svelte apps reach for [`useEveAgent()`](https://linnoff88-dev.github.io/arckhe-eve/) instead of calling these routes by hand. Next.js and Nuxt apps can proxy them to the eve runtime from the same origin.
 
 ## Start a session
 
@@ -42,7 +42,7 @@ The stream is newline-delimited JSON (NDJSON), one event per line:
 | `step.started`            | A model step began.                                                                                              |
 | `actions.requested`       | The model requested one or more actions, including tool calls; calls stream before execution.                    |
 | `action.result`           | A tool call returned.                                                                                            |
-| `input.requested`         | The run paused for human input ([HITL](/docs/human-in-the-loop) approval or `ask_question`); carries `requests`. |
+| `input.requested`         | The run paused for human input ([HITL](/docs) approval or `ask_question`); carries `requests`. |
 | `subagent.called`         | A subagent was delegated; carries `childSessionId` to attach to.                                                 |
 | `subagent.completed`      | A delegated subagent finished.                                                                                   |
 | `reasoning.appended`      | A reasoning delta (incremental, with cumulative text so far).                                                    |
@@ -93,7 +93,7 @@ A response is stale when its request is no longer pending: the question or appro
 
 Responses match pending requests by request ID, so a response to an older request stays a plain user message even while a different question or approval is pending. Like any follow-up message, a stale response clears a pending question and is held while an approval is pending.
 
-For deterministic ordering, send one follow-up at a time and wait for the next `session.waiting` event before sending another message to the same session. See [message delivery and queueing](./execution-model-and-durability#message-delivery-and-queueing) for the current runtime contract.
+For deterministic ordering, send one follow-up at a time and wait for the next `session.waiting` event before sending another message to the same session. See [message delivery and queueing](https://linnoff88-dev.github.io/arckhe-eve/#message-delivery-and-queueing) for the current runtime contract.
 
 ## Cancel the in-flight turn
 
@@ -104,9 +104,9 @@ curl -X POST http://127.0.0.1:3000/arckhe-eve/v1/session/<sessionId>/cancel
 # {"ok":true,"sessionId":"<sessionId>","status":"accepted"}
 ```
 
-`"accepted"` means a cancellation hook accepted the request. Confirm cancellation on the stream as `turn.cancelled` followed by `session.waiting`; the session then accepts the next message normally. If the turn is waiting on active local or remote subagents, eve also requests cancellation of every adopted child, recursively, before settling the parent. Each child reports its own cancellation boundary on its child-session stream; the parent does not emit `subagent.completed` for cancelled work. `"no_active_turn"` means no resumable cancellation target exists, including an unknown session or an already-settled turn. Both statuses are success, so clients can fire and forget. See the [eve channel](../channels/eve) for the full route contract.
+`"accepted"` means a cancellation hook accepted the request. Confirm cancellation on the stream as `turn.cancelled` followed by `session.waiting`; the session then accepts the next message normally. If the turn is waiting on active local or remote subagents, eve also requests cancellation of every adopted child, recursively, before settling the parent. Each child reports its own cancellation boundary on its child-session stream; the parent does not emit `subagent.completed` for cancelled work. `"no_active_turn"` means no resumable cancellation target exists, including an unknown session or an already-settled turn. Both statuses are success, so clients can fire and forget. See the [eve channel](https://linnoff88-dev.github.io/arckhe-eve/) for the full route contract.
 
-Custom channel routes request the same cancellation without knowing the session id: the `cancel` route helper is addressed by the channel-local continuation token, and `Session.cancel()` by session id. See [custom channels](../channels/custom#cancel-a-turn).
+Custom channel routes request the same cancellation without knowing the session id: the `cancel` route helper is addressed by the channel-local continuation token, and `Session.cancel()` by session id. See [custom channels](https://linnoff88-dev.github.io/arckhe-eve/).
 
 ## Reconnect and rewind
 
@@ -128,7 +128,7 @@ This gives a consumer that only persisted `sessionId` a lightweight way to recov
 
 For scripts, server-to-server calls, tests, evals, and custom UIs, `arckhe-eve/client` wraps these routes in a typed client so you don't hand-roll the POST and NDJSON stream loop.
 
-Start with the [TypeScript SDK](../guides/client/overview) guide. It covers basic usage, sending messages, continuations, streaming, and per-turn `outputSchema` results.
+Start with the [TypeScript SDK](https://linnoff88-dev.github.io/arckhe-eve/) guide. It covers basic usage, sending messages, continuations, streaming, and per-turn `outputSchema` results.
 
 ## Inspect the agent over HTTP
 
@@ -138,7 +138,7 @@ Start with the [TypeScript SDK](../guides/client/overview) guide. It covers basi
 curl http://127.0.0.1:3000/arckhe-eve/v1/info
 ```
 
-With the default auth chain (`[vercelOidc(), localDev()]`), a local Vercel OIDC bearer takes precedence and other local requests fall back to development access. A deployed Vercel target requires a valid OIDC bearer, with a same-project bypass for in-deployment callers. See [auth & route protection](../guides/auth-and-route-protection).
+With the default auth chain (`[vercelOidc(), localDev()]`), a local Vercel OIDC bearer takes precedence and other local requests fall back to development access. A deployed Vercel target requires a valid OIDC bearer, with a same-project bypass for in-deployment callers. See [auth & route protection](https://linnoff88-dev.github.io/arckhe-eve/).
 
 ## Dispatch order
 
@@ -146,14 +146,14 @@ Every stream event runs four steps, in this order:
 
 1. **Channel handler**: the channel's event handler runs and can mutate adapter state.
 2. **Metadata projection**: the framework re-evaluates the channel's `metadata(state)` and stores the result.
-3. **Hooks**: authored [hooks](../guides/hooks) subscribed to the event fire.
-4. **Dynamic resolvers**: [dynamic](../guides/dynamic-capabilities) tool, skill, and instruction resolvers fire, and `ctx.channel.metadata` already holds the freshly projected metadata from step 2.
+3. **Hooks**: authored [hooks](https://linnoff88-dev.github.io/arckhe-eve/) subscribed to the event fire.
+4. **Dynamic resolvers**: [dynamic](https://linnoff88-dev.github.io/arckhe-eve/) tool, skill, and instruction resolvers fire, and `ctx.channel.metadata` already holds the freshly projected metadata from step 2.
 
 The order is structural, not incidental. By the time a resolver or hook reads channel metadata, the channel has already updated its state and the projection is current.
 
 ## What to read next
 
-- [Execution model & durability](./execution-model-and-durability): what makes a session durable and how parked work resumes.
-- [Channels](../channels/overview): what owns the continuation token and delivery.
-- [TypeScript SDK](../guides/client/overview): call these routes from scripts and server-side code.
-- [Frontend](../guides/frontend/overview): `useEveAgent` instead of raw routes.
+- [Execution model & durability](https://linnoff88-dev.github.io/arckhe-eve/): what makes a session durable and how parked work resumes.
+- [Channels](https://linnoff88-dev.github.io/arckhe-eve/): what owns the continuation token and delivery.
+- [TypeScript SDK](https://linnoff88-dev.github.io/arckhe-eve/): call these routes from scripts and server-side code.
+- [Frontend](https://linnoff88-dev.github.io/arckhe-eve/): `useEveAgent` instead of raw routes.
