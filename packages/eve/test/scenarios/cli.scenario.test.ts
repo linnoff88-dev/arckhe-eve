@@ -445,7 +445,7 @@ describe("runCli", () => {
       join(workspaceRoot, "agent", "agent.mjs"),
       'export default { model: "openai/gpt-5.4" };\n',
     );
-    // No instructions.md or instructions.ts â discovery should fail with
+    // No instructions.md or instructions.ts — discovery should fail with
     // DISCOVER_REQUIRED_INSTRUCTIONS_MISSING.
 
     process.chdir(workspaceRoot);
